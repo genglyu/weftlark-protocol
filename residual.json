@@ -1,0 +1,22 @@
+{
+  "version":"1",
+  "input":{"prediction":"prediction","current":"digest|null","now_ns":"ns","write":"write|null","frame":"frame|null"},
+  "prediction":{
+    "residual":"1","pin":"digest","task":"token","generation":"positive","seq":"positive",
+    "model":"digest","basis":"digest","action":"digest","clock":"token","stream":"token","calibration":"digest",
+    "issued_ns":"ns","at_ns":"ns","ends_ns":"ns","from_ns":"ns","through_ns":"ns","until_ns":"ns","bands":"band[]"
+  },
+  "write":{
+    "prediction":"digest","pin":"digest","task":"token","generation":"positive","seq":"positive","action":"digest",
+    "at_ns":"ns","ends_ns":"ns","ack_ns":"ns|null"
+  },
+  "frame":{
+    "pin":"digest","task":"token","generation":"positive","after_seq":"positive","stream":"token",
+    "clock":"token","calibration":"digest","evidence":"digest","sampled_ns":"ns","error_ns":"ns",
+    "ready_ns":"ns","quality":"grade","bands":"band[]|null"
+  },
+  "band":{"name":"token","unit":"token","low":"i32","high":"i32"},
+  "output":{"error":"error|null","state":"pending|consistent|contradicted|inconclusive|null",
+            "reason":"no_write|unconfirmed|missing|late|timing|quality|overlap|null"},
+  "errors":["invalid_residual","invalid_bands","obsolete_prediction","invalid_window","wrong_write","wrong_frame","wrong_channels","invalid_timeline"]
+}

@@ -326,18 +326,28 @@ def forecast_traces():
 
 def sampling_traces():
     """Connect sampling identities. Each expected verdict comes from its test author."""
-    spec, vectors = read("sampling.json"), read("sampling-cases.json")
+    yield from _linked_traces("sampling", "intent", "frame")
+
+
+def residual_traces():
+    """Freeze the pre-action prediction ID. Never derive outcome from values."""
+    yield from _linked_traces("residual", "prediction", "write")
+
+
+def _linked_traces(profile, source, reference):
+    spec, vectors = read(profile + ".json"), read(profile + "-cases.json")
     seen = set()
     for name, description, changes, error, state, reason in vectors["cases"]:
         if name in seen or (error is not None and error not in spec["errors"]):
-            raise ValueError(f"invalid sampling case {name}")
+            raise ValueError(f"invalid {profile} case {name}")
         seen.add(name)
         data = copy.deepcopy(vectors["sample"])
         _patch(data, changes)
-        key = _id(data["intent"])
+        key = _id(data[source])
         data.setdefault("current", key)
-        if isinstance(data.get("frame"), dict):
-            data["frame"].setdefault("intent", key)
+        if isinstance(data.get(reference), dict):
+            old_key = _id(vectors["sample"][source]) if changes.get("$old") else key
+            data[reference].setdefault(source, old_key)
         line = dump(data)
         if "$raw" in changes:
             before, after = changes["$raw"]
@@ -466,6 +476,7 @@ def main():
     profile.add_argument("--learning", action="store_true", help="test Learning 1 choices")
     profile.add_argument("--authoring", action="store_true", help="test Authoring 1 deliveries")
     profile.add_argument("--sampling", action="store_true", help="test Sampling 1 decisions")
+    profile.add_argument("--residual", action="store_true", help="test Residual 1 comparisons")
     profile.add_argument("--transition", action="store_true", help="test Transition 1 consultations")
     profile.add_argument("--forecast", action="store_true", help="test Forecast 1 advice")
     profile.add_argument("--collective", action="store_true", help="test Collective 1 sharing")
@@ -479,6 +490,8 @@ def main():
         parser.error("supply an adapter after --")
     if args.transition:
         suite, label = transition_traces(), " Transition 1"
+    elif args.residual:
+        suite, label = residual_traces(), " Residual 1"
     elif args.sampling:
         suite, label = sampling_traces(), " Sampling 1"
     elif args.forecast:
@@ -516,6 +529,7 @@ def main():
                         args.forecast,
                         args.collective,
                         args.sampling,
+                        args.residual,
                         args.transition,
                     )
                 )
