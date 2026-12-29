@@ -1,0 +1,62 @@
+{
+  "sample": {
+    "offer": {
+      "authoring": "1",
+      "parent": "be7f906b93b0c43c9c10d094c2594884a1fccfb0d5c6016e1ad3d6f338d1360b",
+      "part": "memory",
+      "format": "bench.sequence.v1",
+      "brief": "6868e83de35c465d84d347493ccc23d12b3bfacb9809d30292d21fc4701224d1",
+      "inputs": "c1c864f13525f9450dd5147425cab3b1fa2996261795373ed3660996aba14a0e"
+    },
+    "proposal": {
+      "authoring": "1",
+      "offer": "dfd29b85634539b8880297cfccde550b793ca6cba59630bb1205590df3c2b1eb",
+      "format": "bench.sequence.v1",
+      "payload": "3497a8d1a34483c59920257d477a21cd2e5bbfc03786627741c4a939421d0741",
+      "tools": {
+        "fit.py": "144d3136f0041950a0915989b643bf932d066f394a84ec50033a127f362ab7c5"
+      },
+      "knowledge": {
+        "lag.md": "f55342c731db0f908a03c18029ca463798a3a336e4bc4c76c46ff264bdbe88ba"
+      }
+    },
+    "current": "be7f906b93b0c43c9c10d094c2594884a1fccfb0d5c6016e1ad3d6f338d1360b",
+    "inventory": [
+      "144d3136f0041950a0915989b643bf932d066f394a84ec50033a127f362ab7c5",
+      "3497a8d1a34483c59920257d477a21cd2e5bbfc03786627741c4a939421d0741",
+      "f55342c731db0f908a03c18029ca463798a3a336e4bc4c76c46ff264bdbe88ba"
+    ]
+  },
+  "cases": [
+    ["A-01", "tools, hypothesis and motion candidate", {}, null, "75eab9cf85b65d228a5c9a9b2fede925935a72cf7869f93903c179abe42c6541"],
+    ["A-02", "order of received blobs is irrelevant", {"inventory": ["f55342c731db0f908a03c18029ca463798a3a336e4bc4c76c46ff264bdbe88ba", "144d3136f0041950a0915989b643bf932d066f394a84ec50033a127f362ab7c5", "3497a8d1a34483c59920257d477a21cd2e5bbfc03786627741c4a939421d0741"]}, null, "75eab9cf85b65d228a5c9a9b2fede925935a72cf7869f93903c179abe42c6541"],
+    ["A-03", "no tool or knowledge required", {"proposal.tools": {}, "proposal.knowledge": {}, "inventory": ["3497a8d1a34483c59920257d477a21cd2e5bbfc03786627741c4a939421d0741"]}, null, "ca91d603b9ab89c52dc8214ac17e32d0970fcb5f25c6be43f6a67e8d6d0ad7d9"],
+    ["A-04", "same bytes referenced by two names", {"proposal.knowledge": {"note": "144d3136f0041950a0915989b643bf932d066f394a84ec50033a127f362ab7c5"}, "inventory": ["3497a8d1a34483c59920257d477a21cd2e5bbfc03786627741c4a939421d0741", "144d3136f0041950a0915989b643bf932d066f394a84ec50033a127f362ab7c5"]}, null, "7dbab9f974b5a3aeeac79b8f0790466fd6d0bd5618d7d7104db881225750c3cc"],
+    ["A-05", "stale even after returning to a previous release", {"current": "e5fe9ba32db24a3de14afbcd158191b0baf03705298556686c7fb4335e00bf56"}, "stale_selection", null],
+    ["A-06", "response to different sensor bundle", {"offer.inputs": "63968830d2ca26ab971eff6682e56a4c6cc9b00804ddfa18053d4295b7f1eb00"}, "wrong_offer", null],
+    ["A-07", "different allowed component", {"offer.part": "skill"}, "wrong_offer", null],
+    ["A-08", "different brief", {"offer.brief": "ffc544fd84f30cb5bf3a8b2ea9659d230375ffb5314cc8c9a7e0eb65efe00425"}, "wrong_offer", null],
+    ["A-09", "unsupported payload for this receiver", {"proposal.format": "code.v2"}, "wrong_format", null],
+    ["A-10", "missing source", {"inventory.0": "$delete"}, "artifact_mismatch", null],
+    ["A-11", "additional blob", {"inventory": ["3497a8d1a34483c59920257d477a21cd2e5bbfc03786627741c4a939421d0741", "144d3136f0041950a0915989b643bf932d066f394a84ec50033a127f362ab7c5", "f55342c731db0f908a03c18029ca463798a3a336e4bc4c76c46ff264bdbe88ba", "be7f906b93b0c43c9c10d094c2594884a1fccfb0d5c6016e1ad3d6f338d1360b"]}, "artifact_mismatch", null],
+    ["A-12", "repeated blob", {"inventory": ["3497a8d1a34483c59920257d477a21cd2e5bbfc03786627741c4a939421d0741", "144d3136f0041950a0915989b643bf932d066f394a84ec50033a127f362ab7c5", "f55342c731db0f908a03c18029ca463798a3a336e4bc4c76c46ff264bdbe88ba", "144d3136f0041950a0915989b643bf932d066f394a84ec50033a127f362ab7c5"]}, "artifact_mismatch", null],
+    ["A-13", "changed bytes at receipt", {"inventory.1": "b31087bb077992314c6daca3f5a81774c63aed0857f65d92d63c6f147db3958c"}, "artifact_mismatch", null],
+    ["A-14", "untrusted actor asks for promotion", {"proposal.promote": true}, "invalid_authoring", null],
+    ["A-15", "cannot replace the independent verifier", {"offer.part": "verifier"}, "invalid_authoring", null],
+    ["A-16", "unrecognized version", {"proposal.authoring": "2"}, "invalid_authoring", null],
+    ["A-17", "invalid digest", {"proposal.payload": "a"}, "invalid_authoring", null],
+    ["A-18", "field required even when no tools are sent", {"proposal.tools": "$delete"}, "invalid_authoring", null],
+    ["A-19", "no paths", {"proposal.tools": {"../fit": "144d3136f0041950a0915989b643bf932d066f394a84ec50033a127f362ab7c5"}}, "invalid_authoring", null],
+    ["A-20", "invalid knowledge label", {"proposal.knowledge": {"..": "f55342c731db0f908a03c18029ca463798a3a336e4bc4c76c46ff264bdbe88ba"}}, "invalid_authoring", null],
+    ["A-21", "case-sensitive digests", {"current": "BE7F906B93B0C43C9C10D094C2594884A1FCCFB0D5C6016E1AD3D6F338D1360B"}, "invalid_authoring", null],
+    ["A-22", "array required", {"inventory": {}}, "invalid_authoring", null],
+    ["A-23", "no extra top-level authority", {"activate": true}, "invalid_authoring", null],
+    ["A-24", "version is a string", {"offer.authoring": 1}, "invalid_authoring", null],
+    ["A-25", "duplicate nested field", {"$raw": ["\"authoring\":\"1\"", "\"authoring\":\"1\",\"authoring\":\"1\""]}, "invalid_authoring", null],
+    ["A-26", "shape before freshness", {"current": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437", "proposal.format": null}, "invalid_authoring", null],
+    ["A-27", "binding before format", {"offer.format": "table.v2", "inventory": []}, "wrong_offer", null],
+    ["A-28", "format before content", {"proposal.format": "other", "inventory": []}, "wrong_format", null],
+    ["A-29", "freshness before binding", {"current": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437", "offer.inputs": "95713e9cbdd1dfcb2d4080c2537f418d43ca0da25f0d7d6631f4f7c97b89dc47"}, "stale_selection", null],
+    ["A-30", "explicitly distinct tool versions", {"proposal.tools": {"fit.v2": "144d3136f0041950a0915989b643bf932d066f394a84ec50033a127f362ab7c5"}}, null, "73f708fa025dc6b6a3feb3ad18d33d7399ed463c40bb5e71105a9f6997a424e9"]
+  ]
+}

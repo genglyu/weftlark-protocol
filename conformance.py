@@ -247,6 +247,26 @@ def _id(obj):
     return hashlib.sha256(raw).hexdigest()
 
 
+def authoring_traces():
+    """Keep the original offer and the delivered bytes independent of the author."""
+    spec, vectors = read("authoring.json"), read("authoring-cases.json")
+    seen = set()
+    for name, description, changes, error, proposal_id in vectors["cases"]:
+        if (name in seen or (error is not None and error not in spec["errors"])
+                or (error is None) == (proposal_id is None)):
+            raise ValueError(f"invalid authoring case {name}")
+        seen.add(name)
+        data = copy.deepcopy(vectors["sample"])
+        _patch(data, changes)
+        line = dump(data)
+        if "$raw" in changes:
+            before, after = changes["$raw"]
+            if before not in line or "\n" in after or "\r" in after:
+                raise ValueError(f"invalid raw change {name}")
+            line = line.replace(before, after, 1)
+        yield name, description, [line], [{"error": error, "proposal_id": proposal_id}]
+
+
 def learning_traces():
     """Link the input records. Acceptance and error codes come from the fixtures."""
     spec, vectors = read("learning.json"), read("learning-cases.json")
@@ -444,6 +464,7 @@ def main():
     )
     profile.add_argument("--lock", action="store_true", help="test Lock 1 preflight")
     profile.add_argument("--learning", action="store_true", help="test Learning 1 choices")
+    profile.add_argument("--authoring", action="store_true", help="test Authoring 1 deliveries")
     profile.add_argument("--sampling", action="store_true", help="test Sampling 1 decisions")
     profile.add_argument("--transition", action="store_true", help="test Transition 1 consultations")
     profile.add_argument("--forecast", action="store_true", help="test Forecast 1 advice")
@@ -464,6 +485,8 @@ def main():
         suite, label = forecast_traces(), " Forecast 1"
     elif args.collective:
         suite, label = collective_traces(), " Collective 1"
+    elif args.authoring:
+        suite, label = authoring_traces(), " Authoring 1"
     elif args.learning:
         suite, label = learning_traces(), " Learning 1"
     elif args.lock:
@@ -489,6 +512,7 @@ def main():
                     (
                         args.lock,
                         args.learning,
+                        args.authoring,
                         args.forecast,
                         args.collective,
                         args.sampling,

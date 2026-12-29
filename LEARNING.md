@@ -1,6 +1,6 @@
 # 学习记录 Learning 1
 
-[版本锁](LOCK.md) · [字段](learning.json) · [选择案例](learning-cases.json)
+[工作区交付](AUTHORING.md) · [版本锁](LOCK.md) · [字段](learning.json) · [选择案例](learning-cases.json)
 
 **学习可以改变以后遇到同类问题时的行为。** 小车在门口打滑，产生一条提前减速的候选规则。需要能查出它从哪次打滑学到什么、当时能看到什么、怎样判断新办法更好，谁批准哪几台车在什么条件下采用了它。仅保存源代码的提交号无法回答这些问题。
 

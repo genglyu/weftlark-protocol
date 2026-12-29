@@ -1,0 +1,9 @@
+{
+  "authoring": "1",
+  "input": ["offer", "proposal", "current", "inventory"],
+  "offer": ["authoring", "parent", "part", "format", "brief", "inputs"],
+  "proposal": ["authoring", "offer", "format", "payload", "tools", "knowledge"],
+  "output": ["error", "proposal_id"],
+  "part": ["skill", "memory", "model", "planner", "arbiter"],
+  "errors": ["invalid_authoring", "stale_selection", "wrong_offer", "wrong_format", "artifact_mismatch"]
+}

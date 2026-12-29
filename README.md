@@ -21,6 +21,8 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [内部推演 Forecast 1](FORECAST.md)允许将解析模型、仿真器和世界模型用于决策前比较或中途复核。每条分支只产生预测。用 `python3 -B conformance.py --forecast --list` 查看推演检查案例。
 
+[工作区交付 Authoring 1](AUTHORING.md)让编程智能体自行制作工具、提出知识假设和局部技能方案。接收方核对原始委托、当前选择与交付的实际内容。交付不授予控制权。用 `python3 -B conformance.py --authoring --list` 查看案例。
+
 [学习记录 Learning 1](LEARNING.md)跟踪经验怎样改变默认行为。它把候选、独立复测和采纳或回退分开，允许保留多条探索分支。Git 是可选存储。用 `python3 -B conformance.py --learning --list` 查看选择与回滚案例。
 
 [个体与集合学习 Collective 1](COLLECTIVE.md) 规定同构复用、镜像适配、多来源合并及成员组合的独立复测。用 `python3 -B conformance.py --collective --list` 查看案例。[工业 AGV 应用约束](INDUSTRIAL.md)规定默认使用确定性行为树，迭代能力需经独立人工审核后才能使用。
