@@ -21,7 +21,7 @@
 
 ## 2　输入、时钟与来源
 
-[wire.json](wire.json) 是字段清单。每行一个 UTF-8 JSON 对象。不得有重复键、额外字段、缺项或隐式类型转换。`operations[op]` 给出授权角色和操作专有字段。输入均含 `common`。除 `configure` 外都含 `timed`。不在 `resource_only` 中的操作还须含 `key`。`measured` 中的操作再加上 `measurement`。例如一条建议是
+[wire.json](wire.json) 是字段清单。每行一个 UTF-8 JSON 对象，不含字节顺序标记和原始空字节。不得有重复键、额外字段、缺项或隐式类型转换。`operations[op]` 给出授权角色和操作专有字段。输入均含 `common`。除 `configure` 外都含 `timed`。不在 `resource_only` 中的操作还须含 `key`。`measured` 中的操作再加上 `measurement`。例如一条建议是
 
 ```json
 {"v":"0.1","op":"advise","resource":"R","at_ns":"50","by":"advisor","task":"T42","generation":7,"request":9,"context":"M12","goal":"K","hint":"pose.9"}
@@ -32,7 +32,7 @@
 | `version` | 精确字符串 `"0.1"`。其他字符串返回 `unsupported_version`。 |
 | `token` | 1 至 32 个 ASCII 字符，限定为英文字母、数字、`_`、`-`、`.`，区分大小写。 |
 | `ns` | 从 0 到 2⁶³−1 的十进制字符串，单位 ns。除 `"0"` 外无前导零。计算时间和或差时不得溢出或转为浮点数。 |
-| `i32`、`u32`、`positive`、`step` | JSON 整数字面量。依次为有符号 32 位、无符号 32 位、非零无符号 32 位和正有符号 32 位。禁止小数、指数和布尔代数值。计数器不得回绕。 |
+| `i32`、`u32`、`positive`、`step` | JSON 整数字面量。依次为有符号 32 位、无符号 32 位、非零无符号 32 位和正有符号 32 位。整数 `-0` 按 0 处理。禁止小数、指数和用布尔值代替数值。计数器不得回绕。 |
 | `bool`、枚举 | JSON 布尔值，或 `enums` 中对应的字符串。 |
 | `axes`、`vector` | 1 至 32 项，前者由 `axis` 记录组成，后者为 `i32` 向量。均按能力声明中的固定轴序。 |
 | `optional_write` | `null` 或 `write` 指定的完整记录。 |

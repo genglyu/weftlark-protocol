@@ -113,8 +113,10 @@ def traces():
             raw = obj if isinstance(obj, str) else dump(obj)
             if "\n" in raw or "\r" in raw:
                 raise ValueError(f"{frame} contains multiple lines")
+            parsed = None
             try:
-                valid = valid_input(load(raw))
+                parsed = load(raw)
+                valid = valid_input(parsed)
             except ValueError:
                 valid = False
             if valid != (code not in ("invalid_event", "unsupported_version")):
@@ -127,7 +129,7 @@ def traces():
             }
             if len(writes) > 1 or not record(WIRE["result"], reply):
                 raise ValueError(f"invalid expectation for {name} {frame}")
-            if bool(writes) != (code == "ok" and obj["op"] == "commit"):
+            if bool(writes) != (code == "ok" and parsed["op"] == "commit"):
                 raise ValueError(f"missing or unexpected write for {name} {frame}")
             inputs.append(raw)
             outputs.append(reply)
