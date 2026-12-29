@@ -1,0 +1,35 @@
+{
+  "version": "1",
+  "input": {"intent":"intent","checks":"check[]"},
+  "with_transfer": {"intent":"intent","checks":"check[]","transfer":"step[]"},
+  "step": {"write":"write","check":"check"},
+  "write": {"seq":"positive","starts_ns":"ns","ends_ns":"ns"},
+  "intent": {
+    "transition":"1","pin":"digest","run":"token","resource":"token","clock":"token",
+    "task":"token","generation":"positive","goal":"token","consult":"token",
+    "source":"token","target":"token","contract":"digest",
+    "opened_ns":"ns","until_ns":"ns","limit_ns":"ns","deadline_ns":"ns",
+    "tick_ns":"ns","ttl_ns":"ns","review_ns":"ns","transfer_ns":"ns","recovery_ns":"ns"
+  },
+  "check": {"now_ns":"ns","current":"digest|null","phase":"phase","reply":"reply|null","frame":"frame|null"},
+  "reply": {"intent":"digest","arrived_ns":"ns","recommend":"bool"},
+  "frame": {
+    "sample":"positive","sampled_ns":"ns","error_ns":"ns","clear":"bool","evidence":"digest",
+    "recovery":"finding","maintain":"finding","entry":"finding","path":"finding","release":"finding"
+  },
+  "output": {"error":"error|null","decisions":"decision[]|null"},
+  "decision": {"state":"keep|offer|advance|admit|protect|inactive","reason":"reason|null"},
+  "reasons": {
+    "inactive":["authority"],
+    "keep":["pending","reobserve","entry","path","release"],
+    "offer":[null],
+    "advance":["await_effect","await_entry","await_release"],
+    "admit":["observed"],
+    "protect":["monitor_gap","reserve_lost","expired","declined","missing","stale","blocked",
+               "no_recovery","transfer_late","cannot_maintain","last_review",
+               "transfer_timeout","path_lost","in_flight"]
+  },
+  "errors":["invalid_transition","invalid_window","closed_transition","clock_regression",
+            "obsolete_consult","wrong_consult","duplicate_reply","invalid_arrival","invalid_timeline","sample_order",
+            "invalid_dispatch"]
+}

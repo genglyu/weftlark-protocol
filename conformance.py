@@ -327,6 +327,46 @@ def sampling_traces():
         yield name, description, [line], [{"error": error, "state": state, "reason": reason}]
 
 
+def transition_traces():
+    """Expand authored decision sequences, keeping expected outcomes independent of timing."""
+    spec, vectors = read("transition.json"), read("transition-cases.json")
+    seen = set()
+    states = {r: k for k, reasons in spec["reasons"].items() for r in reasons}
+    for name, description, size, changes, expected in vectors["cases"]:
+        if name in seen or not 1 <= size <= len(vectors["sample"]["checks"]):
+            raise ValueError(f"invalid transition case {name}")
+        seen.add(name)
+        data = copy.deepcopy(vectors["sample"])
+        data["checks"] = data["checks"][:size]
+        count = changes.get("$steps", 0)
+        if not 0 <= count <= len(vectors["transfer"]):
+            raise ValueError(f"invalid transfer size {name}")
+        if count:
+            data["transfer"] = copy.deepcopy(vectors["transfer"][:count])
+        _patch(data, changes)
+        key = _id(data["intent"])
+        checks = data["checks"] + [s["check"] for s in data.get("transfer", [])]
+        for step in checks:
+            if isinstance(step, dict):
+                step.setdefault("current", key)
+                if isinstance(step.get("reply"), dict):
+                    step["reply"].setdefault("intent", key)
+        line = dump(data)
+        if "$raw" in changes:
+            before, after = changes["$raw"]
+            if before not in line or "\n" in after or "\r" in after:
+                raise ValueError(f"invalid raw change {name}")
+            line = line.replace(before, after, 1)
+        if isinstance(expected, list) and len(expected) == size + count:
+            records = [{"state": states[r], "reason": r} for r in expected]
+            reply = {"error": None, "decisions": records}
+        elif expected in spec["errors"]:
+            reply = {"error": expected, "decisions": None}
+        else:
+            raise ValueError(f"invalid transition result {name}")
+        yield name, description, [line], [reply]
+
+
 def collective_traces():
     """Collective 1 extends a Learning 1 promotion with target and source records."""
     from collective_vectors import vectors
@@ -405,6 +445,7 @@ def main():
     profile.add_argument("--lock", action="store_true", help="test Lock 1 preflight")
     profile.add_argument("--learning", action="store_true", help="test Learning 1 choices")
     profile.add_argument("--sampling", action="store_true", help="test Sampling 1 decisions")
+    profile.add_argument("--transition", action="store_true", help="test Transition 1 consultations")
     profile.add_argument("--forecast", action="store_true", help="test Forecast 1 advice")
     profile.add_argument("--collective", action="store_true", help="test Collective 1 sharing")
     parser.add_argument("--timeout", type=float, default=10, help="seconds per trace")
@@ -415,7 +456,9 @@ def main():
         parser.error("--emit and --expect require --case")
     if not (args.emit or args.expect or args.list or args.lint or cmd):
         parser.error("supply an adapter after --")
-    if args.sampling:
+    if args.transition:
+        suite, label = transition_traces(), " Transition 1"
+    elif args.sampling:
         suite, label = sampling_traces(), " Sampling 1"
     elif args.forecast:
         suite, label = forecast_traces(), " Forecast 1"
@@ -443,7 +486,14 @@ def main():
         elif not args.lint:
             try:
                 offline = any(
-                    (args.lock, args.learning, args.forecast, args.collective, args.sampling)
+                    (
+                        args.lock,
+                        args.learning,
+                        args.forecast,
+                        args.collective,
+                        args.sampling,
+                        args.transition,
+                    )
                 )
                 check(cmd, inputs, outputs, args.timeout, args.scope, offline)
             except (ValueError, subprocess.TimeoutExpired, OSError) as exc:
