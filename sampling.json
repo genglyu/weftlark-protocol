@@ -1,0 +1,21 @@
+{
+  "version": "1",
+  "input": {"intent":"intent","current":"digest|null","frame":"frame|null","now_ns":"ns","used":"bool"},
+  "intent": {
+    "sampling":"1","pin":"digest","run":"token","task":"token","generation":"positive",
+    "opportunity":"token","stream":"token","clock":"token","calibration":"digest",
+    "opened_ns":"ns","decide_by_ns":"ns","effect_by_ns":"ns","response_ns":"ns","ttl_ns":"ns",
+    "request":"bool","reason":"token","help":"positive|null","estimate":"estimate"
+  },
+  "estimate": {"quality":"grade","arrival":"grade","useful":"grade","risks":"digest|null"},
+  "frame": {
+    "intent":"digest","id":"token","stream":"token","clock":"token","calibration":"digest",
+    "sampled_ns":"ns","error_ns":"ns","arrived_ns":"ns|null","ready_ns":"ns|null",
+    "quality":"grade","evidence":"digest"
+  },
+  "output": {
+    "error":"error|null","state":"skipped|pending|available|used|fallback|null",
+    "reason":"decision_late|effect_late|stale|missing|not_ready|quality|null"
+  },
+  "errors":["invalid_sampling","obsolete_intent","invalid_window","unexpected_frame","wrong_intent","wrong_source","invalid_timeline","ineligible_use"]
+}

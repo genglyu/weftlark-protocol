@@ -304,6 +304,29 @@ def forecast_traces():
         yield name, description, [line], [{"error": error, "stage": stage, "hint": hint}]
 
 
+def sampling_traces():
+    """Connect sampling identities. Each expected verdict comes from its test author."""
+    spec, vectors = read("sampling.json"), read("sampling-cases.json")
+    seen = set()
+    for name, description, changes, error, state, reason in vectors["cases"]:
+        if name in seen or (error is not None and error not in spec["errors"]):
+            raise ValueError(f"invalid sampling case {name}")
+        seen.add(name)
+        data = copy.deepcopy(vectors["sample"])
+        _patch(data, changes)
+        key = _id(data["intent"])
+        data.setdefault("current", key)
+        if isinstance(data.get("frame"), dict):
+            data["frame"].setdefault("intent", key)
+        line = dump(data)
+        if "$raw" in changes:
+            before, after = changes["$raw"]
+            if before not in line or "\n" in after or "\r" in after:
+                raise ValueError(f"invalid raw change {name}")
+            line = line.replace(before, after, 1)
+        yield name, description, [line], [{"error": error, "state": state, "reason": reason}]
+
+
 def collective_traces():
     """Collective 1 extends a Learning 1 promotion with target and source records."""
     from collective_vectors import vectors
@@ -381,6 +404,7 @@ def main():
     )
     profile.add_argument("--lock", action="store_true", help="test Lock 1 preflight")
     profile.add_argument("--learning", action="store_true", help="test Learning 1 choices")
+    profile.add_argument("--sampling", action="store_true", help="test Sampling 1 decisions")
     profile.add_argument("--forecast", action="store_true", help="test Forecast 1 advice")
     profile.add_argument("--collective", action="store_true", help="test Collective 1 sharing")
     parser.add_argument("--timeout", type=float, default=10, help="seconds per trace")
@@ -391,7 +415,9 @@ def main():
         parser.error("--emit and --expect require --case")
     if not (args.emit or args.expect or args.list or args.lint or cmd):
         parser.error("supply an adapter after --")
-    if args.forecast:
+    if args.sampling:
+        suite, label = sampling_traces(), " Sampling 1"
+    elif args.forecast:
         suite, label = forecast_traces(), " Forecast 1"
     elif args.collective:
         suite, label = collective_traces(), " Collective 1"
@@ -416,7 +442,9 @@ def main():
             print(*(dump(obj) for obj in outputs), sep="\n")
         elif not args.lint:
             try:
-                offline = args.lock or args.learning or args.forecast or args.collective
+                offline = any(
+                    (args.lock, args.learning, args.forecast, args.collective, args.sampling)
+                )
                 check(cmd, inputs, outputs, args.timeout, args.scope, offline)
             except (ValueError, subprocess.TimeoutExpired, OSError) as exc:
                 failures += 1
