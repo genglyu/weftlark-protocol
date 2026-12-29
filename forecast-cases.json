@@ -1,0 +1,96 @@
+{
+  "sample": {
+    "query": {
+      "forecast": "1",
+      "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "run": "test.1",
+      "task": "rail",
+      "generation": 7,
+      "request": 2,
+      "goal": "station",
+      "snapshot": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "method": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "issued_ns": "100",
+      "until_ns": "200",
+      "jobs": [
+        {
+          "branch": "m.fast",
+          "candidate": "fast",
+          "condition": "near"
+        },
+        {
+          "branch": "m.slow",
+          "candidate": "slow",
+          "condition": "near"
+        },
+        {
+          "branch": "p.slow",
+          "candidate": "slow",
+          "condition": "far"
+        }
+      ]
+    },
+    "now_ns": "133",
+    "reply": {
+      "forecast": "1",
+      "choice": "slow",
+      "predictions": [
+        {
+          "branch": "m.fast",
+          "grade": "fail",
+          "trace": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        {
+          "branch": "m.slow",
+          "grade": "pass",
+          "trace": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        {
+          "branch": "p.slow",
+          "grade": "pass",
+          "trace": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ]
+    }
+  },
+  "cases": [
+    ["F-01","中途复核选择在两种条件均通过的程序",{},null,"review","slow"],
+    ["F-02","委托前的计划不会产生答复",{"query.request":0},null,"plan","slow"],
+    ["F-03","放弃推演允许没有结果",{"reply.choice":null,"reply.predictions":[]},null,"review",null],
+    ["F-04","不同假设的到达顺序可交换",{"reply.predictions":[{"branch":"p.slow","grade":"pass","trace":"1111111111111111111111111111111111111111111111111111111111111111"},{"branch":"m.slow","grade":"pass","trace":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"},{"branch":"m.fast","grade":"fail","trace":"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"}]},null,"review","slow"],
+    ["F-05","不确定的其他候选",{"reply.predictions.0.grade":"unknown"},null,"review","slow"],
+    ["F-06","下一拍开始时仍有效",{"now_ns":"100"},null,"review","slow"],
+    ["F-07","窗口内最后一纳秒",{"now_ns":"199"},null,"review","slow"],
+    ["F-08","内部模拟器可用长候选名",{"query.jobs.0.candidate":"planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.","reply.choice":"planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.","reply.predictions.0.grade":"pass"},null,"review","planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method.planner.method."],
+    ["F-09","未声明分支表",{"query.jobs":"$delete"},"invalid_forecast",null,null],
+    ["F-10","不支持的版本",{"query.forecast":"2"},"invalid_forecast",null,null],
+    ["F-11","求助号不能用布尔值",{"query.request":true},"invalid_forecast",null,null],
+    ["F-12","禁止输出动作",{"reply.write":[0]},"invalid_forecast",null,null],
+    ["F-13","不能把仿真真值伪装成测量",{"reply.predictions.1.measurement":true},"invalid_forecast",null,null],
+    ["F-14","没有快照摘要",{"query.snapshot":""},"invalid_forecast",null,null],
+    ["F-15","时间来自接收侧且须规范化",{"now_ns":"0100"},"invalid_forecast",null,null],
+    ["F-16","禁止非标准的分支结论",{"reply.predictions.0.grade":"ok"},"invalid_forecast",null,null],
+    ["F-17","重复字段",{"$raw":["\"choice\":\"slow\"","\"choice\":\"fast\",\"choice\":\"slow\""]},"invalid_forecast",null,null],
+    ["F-18","至少有一条分支",{"query.jobs":[]},"invalid_jobs",null,null],
+    ["F-19","不能复用原执行身份",{"query.jobs.1.branch":"test.1"},"invalid_jobs",null,null],
+    ["F-20","分支重名",{"query.jobs.2.branch":"m.fast"},"invalid_jobs",null,null],
+    ["F-21","同一候选的条件重复",{"query.jobs.2.condition":"near"},"invalid_jobs",null,null],
+    ["F-22","不属于原问题",{"reply.query":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"wrong_query",null,null],
+    ["F-23","已经撤销",{"current":null},"obsolete_forecast",null,null],
+    ["F-24","已被新快照替代",{"current":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"obsolete_forecast",null,null],
+    ["F-25","空窗口",{"query.until_ns":"100"},"invalid_window",null,null],
+    ["F-26","执行时钟早于请求",{"now_ns":"99"},"invalid_window",null,null],
+    ["F-27","恰到截止，拒绝迟到建议",{"now_ns":"200"},"expired_forecast",null,null],
+    ["F-28","超时不可续期",{"now_ns":"999"},"expired_forecast",null,null],
+    ["F-29","预测来自未知分支",{"reply.predictions.0.branch":"phantom"},"invalid_predictions",null,null],
+    ["F-30","同一分支重复使用",{"reply.predictions.2.branch":"m.slow"},"invalid_predictions",null,null],
+    ["F-31","没有发问的程序",{"reply.choice":"reset"},"unknown_candidate",null,null],
+    ["F-32","不可隐藏其他分支",{"reply.predictions.0":"$delete"},"incomplete_forecast",null,null],
+    ["F-33","少一项必要条件",{"reply.predictions.2":"$delete"},"incomplete_forecast",null,null],
+    ["F-34","不能选择失败分支",{"reply.choice":"fast"},"inadmissible",null,null],
+    ["F-35","未知不等于通过",{"reply.predictions.2.grade":"unknown"},"inadmissible",null,null],
+    ["F-36","作废早于超时检查",{"current":null,"now_ns":"205"},"obsolete_forecast",null,null],
+    ["F-37","迟到的空选",{"reply.choice":null,"now_ns":"201"},"expired_forecast",null,null],
+    ["F-38","不能以旧问题预测替换新条件",{"query.jobs.2.condition":"changed","$old":true},"wrong_query",null,null]
+  ]
+}

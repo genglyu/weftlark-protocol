@@ -281,6 +281,29 @@ def learning_traces():
         yield name, description, [dump(data)], [{"error": error, "accepted": accepted}]
 
 
+def forecast_traces():
+    """Link question IDs. Expected decisions are supplied by the fixture."""
+    spec, vectors = read("forecast.json"), read("forecast-cases.json")
+    seen = set()
+    for name, description, changes, error, stage, hint in vectors["cases"]:
+        if name in seen or (error is not None and error not in spec["errors"]):
+            raise ValueError(f"invalid forecast case {name}")
+        seen.add(name)
+        data = copy.deepcopy(vectors["sample"])
+        _patch(data, changes)
+        key = _id(data["query"])
+        data.setdefault("current", key)
+        old = _id(vectors["sample"]["query"])
+        data["reply"].setdefault("query", old if changes.get("$old") else key)
+        line = dump(data)
+        if "$raw" in changes:
+            before, after = changes["$raw"]
+            if before not in line or "\n" in after or "\r" in after:
+                raise ValueError(f"invalid raw change {name}")
+            line = line.replace(before, after, 1)
+        yield name, description, [line], [{"error": error, "stage": stage, "hint": hint}]
+
+
 def lock_traces():
     """Expand the independent preflight cases without running a lock implementation."""
     spec, vectors = read("lock.json"), read("lock-cases.json")
@@ -351,6 +374,7 @@ def main():
     )
     profile.add_argument("--lock", action="store_true", help="test Lock 1 preflight")
     profile.add_argument("--learning", action="store_true", help="test Learning 1 choices")
+    profile.add_argument("--forecast", action="store_true", help="test Forecast 1 advice")
     parser.add_argument("--timeout", type=float, default=10, help="seconds per trace")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="-- adapter [args ...]")
     args = parser.parse_args()
@@ -359,7 +383,9 @@ def main():
         parser.error("--emit and --expect require --case")
     if not (args.emit or args.expect or args.list or args.lint or cmd):
         parser.error("supply an adapter after --")
-    if args.learning:
+    if args.forecast:
+        suite, label = forecast_traces(), " Forecast 1"
+    elif args.learning:
         suite, label = learning_traces(), " Learning 1"
     elif args.lock:
         suite, label = lock_traces(), " Lock 1"
@@ -380,7 +406,7 @@ def main():
             print(*(dump(obj) for obj in outputs), sep="\n")
         elif not args.lint:
             try:
-                check(cmd, inputs, outputs, args.timeout, args.scope, args.lock or args.learning)
+                check(cmd, inputs, outputs, args.timeout, args.scope, args.lock or args.learning or args.forecast)
             except (ValueError, subprocess.TimeoutExpired, OSError) as exc:
                 failures += 1
                 print(f"FAIL {name} {exc}", file=sys.stderr)

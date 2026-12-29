@@ -1,0 +1,16 @@
+{
+  "version": "1",
+  "input": {"query":"query","current":"digest|null","now_ns":"ns","reply":"reply"},
+  "query": {
+    "forecast":"1","pin":"digest","run":"token","task":"token","generation":"positive",
+    "request":"u32","goal":"token","snapshot":"digest","method":"digest",
+    "issued_ns":"ns","until_ns":"ns","jobs":"job[]"
+  },
+  "job": {"branch":"token","candidate":"token","condition":"token"},
+  "reply": {"forecast":"1","query":"digest","choice":"token|null","predictions":"prediction[]"},
+  "prediction": {"branch":"token","grade":"pass|fail|unknown","trace":"digest"},
+  "output": {"error":"error|null","stage":"plan|review|null","hint":"token|null"},
+  "errors": ["invalid_forecast","invalid_jobs","wrong_query","obsolete_forecast",
+             "invalid_window","expired_forecast","invalid_predictions","unknown_candidate",
+             "incomplete_forecast","inadmissible"]
+}
