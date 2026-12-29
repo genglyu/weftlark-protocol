@@ -1,0 +1,15 @@
+{
+  "lock": "1",
+  "scope": "1",
+  "base": "0.1",
+  "input": ["release", "binding", "pin", "installed"],
+  "release": ["lock", "base", "scope", "parent", "contract", "artifacts"],
+  "binding": ["lock", "release_id", "world", "run", "configure", "artifacts"],
+  "contract": ["profile", "skill", "revision", "mode", "criterion", "frame", "tick_ns", "ttl_ns", "axes"],
+  "axis": ["name", "unit", "min", "max", "max_step"],
+  "behavior": ["skill", "monitor", "verifier"],
+  "optional": ["planner", "arbiter", "model", "memory"],
+  "environment": ["runtime", "adapter", "transport", "plant", "calibration", "scenario"],
+  "output": ["error", "release_id", "binding_id"],
+  "errors": ["invalid_lock", "unsupported_lock", "incompatible_profile", "wrong_release", "wrong_binding", "artifact_mismatch"]
+}

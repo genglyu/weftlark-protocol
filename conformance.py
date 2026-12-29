@@ -4,6 +4,7 @@ This runner checks recorded answers. It contains no control policy or state mach
 """
 
 import argparse
+import copy
 import json
 import re
 import subprocess
@@ -177,6 +178,40 @@ def scoped_traces():
         yield case["id"], case["description"], inputs, outputs
 
 
+def lock_traces():
+    """Expand the independent preflight cases without running a lock implementation."""
+    spec, vectors = read("lock.json"), read("lock-cases.json")
+    seen = set()
+    for name, description, changes, error in vectors["cases"]:
+        if name in seen or (error is not None and error not in spec["errors"]):
+            raise ValueError(f"invalid lock case {name}")
+        seen.add(name)
+        data = copy.deepcopy(vectors["sample"])
+        for path, value in changes.items():
+            if path == "$raw":
+                continue
+            *parts, key = path.split(".")
+            target = data
+            for step in parts:
+                target = target[int(step) if isinstance(target, list) else step]
+            if value == "$delete":
+                del target[key]
+            else:
+                target[key] = value
+        line = dump(data)
+        if "$raw" in changes:
+            before, after = changes["$raw"]
+            if before not in line or "\n" in after or "\r" in after:
+                raise ValueError(f"invalid raw change {name}")
+            line = line.replace(before, after, 1)
+        reply = {
+            "error": error,
+            "release_id": data["binding"]["release_id"] if error is None else None,
+            "binding_id": data["pin"] if error is None else None,
+        }
+        yield name, description, [line], [reply]
+
+
 def valid_output(obj, scoped):
     if scoped:
         if not isinstance(obj, dict):
@@ -187,7 +222,7 @@ def valid_output(obj, scoped):
     return record(WIRE["result"], obj)
 
 
-def check(command, inputs, outputs, timeout, scoped=False):
+def check(command, inputs, outputs, timeout, scoped=False, locked=False):
     proc = subprocess.run(
         command,
         input="\n".join(inputs) + "\n",
@@ -203,7 +238,7 @@ def check(command, inputs, outputs, timeout, scoped=False):
         raise ValueError(f"got {len(lines)} replies, expected {len(outputs)}")
     for n, (line, want) in enumerate(zip(lines, outputs, strict=True), start=1):
         got = load(line)
-        if not valid_output(got, scoped) or got != want:
+        if got != want or (not locked and not valid_output(got, scoped)):
             raise ValueError(
                 f"step {n}\n  input {inputs[n - 1]}\n  want  {dump(want)}\n  got   {line[:500]}"
             )
@@ -217,9 +252,11 @@ def main():
     action.add_argument("--expect", action="store_true", help="print replies for one case")
     action.add_argument("--lint", action="store_true", help="check the corpus only")
     parser.add_argument("--case", help="one case ID, e.g. C2-01")
-    parser.add_argument(
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument(
         "--scope", action="store_true", help="test Scope 1 (simulation, trial.1)"
     )
+    profile.add_argument("--lock", action="store_true", help="test Lock 1 preflight")
     parser.add_argument("--timeout", type=float, default=10, help="seconds per trace")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="-- adapter [args ...]")
     args = parser.parse_args()
@@ -228,7 +265,7 @@ def main():
         parser.error("--emit and --expect require --case")
     if not (args.emit or args.expect or args.list or args.lint or cmd):
         parser.error("supply an adapter after --")
-    suite = scoped_traces() if args.scope else traces()
+    suite = lock_traces() if args.lock else scoped_traces() if args.scope else traces()
     selected = [trace for trace in suite if args.case in (None, trace[0])]
     if not selected:
         parser.error("no such case")
@@ -242,17 +279,17 @@ def main():
             print(*(dump(obj) for obj in outputs), sep="\n")
         elif not args.lint:
             try:
-                check(cmd, inputs, outputs, args.timeout, args.scope)
+                check(cmd, inputs, outputs, args.timeout, args.scope, args.lock)
             except (ValueError, subprocess.TimeoutExpired, OSError) as exc:
                 failures += 1
                 print(f"FAIL {name} {exc}", file=sys.stderr)
     if not (args.list or args.emit or args.expect):
         count = len(selected)
         events = sum(len(case[2]) for case in selected)
-        label = "well-formed" if args.lint else "passed"
-        profile = " Scope 1" if args.scope else ""
+        label = " Lock 1" if args.lock else " Scope 1" if args.scope else ""
         print(
-            f"Weftlark {WIRE['version']}{profile}  {count - failures}/{count} cases {label}, {events} events"
+            f"Weftlark {WIRE['version']}{label}  {count - failures}/{count} cases "
+            f"{'well-formed' if args.lint else 'passed'}, {events} events"
         )
     return int(bool(failures))
 

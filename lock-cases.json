@@ -1,0 +1,141 @@
+{
+  "sample": {
+    "release": {
+      "lock": "1",
+      "base": "0.1",
+      "scope": "1",
+      "parent": null,
+      "contract": {
+        "profile": "base.1",
+        "skill": "dock",
+        "revision": "1",
+        "mode": "velocity",
+        "criterion": "station.1",
+        "frame": "base",
+        "tick_ns": "2",
+        "ttl_ns": "10",
+        "axes": [
+          {
+            "name": "forward",
+            "unit": "mm_s",
+            "min": -100,
+            "max": 100,
+            "max_step": 20
+          }
+        ]
+      },
+      "artifacts": {
+        "skill": "9c53c074d7ac6a2728b638ac1f376c5fa9eb8f71603017c3ea638c2fd40548df",
+        "monitor": "7de97367c9cdc3c6db31aa114057b65cea1a7bafc71cf0595a2931011526a0a3",
+        "verifier": "88c9eae68eb300b2971a2bec9e5a26ff4179fd661d6b7d861e4c6557b9aaee14",
+        "planner": null,
+        "arbiter": null,
+        "model": null,
+        "memory": null
+      }
+    },
+    "binding": {
+      "lock": "1",
+      "release_id": "101a8120f9afb1ac1cc2a339b64ccc79b0c412fb1ca15d4d5c12705fab777a3f",
+      "world": "simulation",
+      "run": "trial.1",
+      "configure": {
+        "v": "0.1",
+        "op": "configure",
+        "resource": "R",
+        "profile": "base.1",
+        "epoch": 3,
+        "context": "M12",
+        "skill": "dock",
+        "revision": "1",
+        "mode": "velocity",
+        "criterion": "station.1",
+        "frame": "base",
+        "clock": "mono",
+        "floor": 6,
+        "tick_ns": "2",
+        "ttl_ns": "10",
+        "axes": [
+          {
+            "name": "forward",
+            "unit": "mm_s",
+            "min": -100,
+            "max": 100,
+            "max_step": 20,
+            "initial": 0
+          }
+        ]
+      },
+      "artifacts": {
+        "runtime": "d92c6a81b2ff50096bcda80885427d1f59a25b5f483f7055523504925d16ab23",
+        "adapter": "ae1eae1d76e5b7c865c4122ce366a08025842566d2d96c75cc13e6353a73db0d",
+        "transport": "6694ea8075001f6628da20f1afdafc74a763e2098bafc633b057534792db6aad",
+        "plant": "96044d9734b6044127dea24e9447d6230ed522668773f12934b5e8b66b9d707a",
+        "calibration": "e152337e4e85aa3e81482f0ce329aec7bfad531413fe53fef84f1f0d4165caee",
+        "scenario": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+      }
+    },
+    "pin": "70b60f41113b6a3bb83d70230898d28639a6b0f57e9cd6c577f42b02446f7e7b",
+    "installed": {
+      "skill": "9c53c074d7ac6a2728b638ac1f376c5fa9eb8f71603017c3ea638c2fd40548df",
+      "monitor": "7de97367c9cdc3c6db31aa114057b65cea1a7bafc71cf0595a2931011526a0a3",
+      "verifier": "88c9eae68eb300b2971a2bec9e5a26ff4179fd661d6b7d861e4c6557b9aaee14",
+      "planner": null,
+      "arbiter": null,
+      "model": null,
+      "memory": null,
+      "runtime": "d92c6a81b2ff50096bcda80885427d1f59a25b5f483f7055523504925d16ab23",
+      "adapter": "ae1eae1d76e5b7c865c4122ce366a08025842566d2d96c75cc13e6353a73db0d",
+      "transport": "6694ea8075001f6628da20f1afdafc74a763e2098bafc633b057534792db6aad",
+      "plant": "96044d9734b6044127dea24e9447d6230ed522668773f12934b5e8b66b9d707a",
+      "calibration": "e152337e4e85aa3e81482f0ce329aec7bfad531413fe53fef84f1f0d4165caee",
+      "scenario": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+    }
+  },
+  "cases": [
+    ["L-01", "A fixed skill without a learned model", {}, null],
+    ["L-02", "Same release over a different approved transport", {
+      "binding.run": "trial.2",
+      "binding.artifacts.transport": "00b109cf1123a591253cc534b17e5268eb8fc2fbb7d6772de7a55c135ef1282f",
+      "installed.transport": "00b109cf1123a591253cc534b17e5268eb8fc2fbb7d6772de7a55c135ef1282f",
+      "pin": "214287ef52b5425f9caa50a5f965fb0a1e1f6a1686e5447768aa420551849cd0"
+    }, null],
+    ["L-03", "New revision with a recorded parent and new weights", {
+      "binding.run": "trial.3",
+      "release.parent": "101a8120f9afb1ac1cc2a339b64ccc79b0c412fb1ca15d4d5c12705fab777a3f",
+      "release.contract.revision": "2",
+      "binding.configure.revision": "2",
+      "release.artifacts.model": "9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c",
+      "installed.model": "9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c",
+      "binding.release_id": "c51f778916a2d0a8f926884378031ee6903ed2b3028b7682061796ba0b3ed341",
+      "pin": "9d8d72a1982267951fb766c480b1c137270c854b774baec288c5f5523aa419eb"
+    }, null],
+    ["L-04", "Model added under an unchanged name", {"installed.model":"9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c"}, "artifact_mismatch"],
+    ["L-05", "Substituted verifier", {"installed.verifier":"9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c"}, "artifact_mismatch"],
+    ["L-06", "Different arbitration policy", {"release.artifacts.arbiter":"9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c"}, "wrong_release"],
+    ["L-07", "A previous grant cannot move to another run", {"binding.run":"trial.2"}, "wrong_binding"],
+    ["L-08", "Simulation binding relabelled physical", {"binding.world":"physical"}, "wrong_binding"],
+    ["L-09", "Different calibration", {"installed.calibration":"9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c"}, "artifact_mismatch"],
+    ["L-10", "Different unit", {"binding.configure.axes.0.unit":"m_s"}, "incompatible_profile"],
+    ["L-11", "Incorrect skill revision", {"binding.configure.revision":"2"}, "incompatible_profile"],
+    ["L-12", "Invalid initial position", {"binding.configure.axes.0.initial":101}, "incompatible_profile"],
+    ["L-13", "Rolled back generation floor", {"binding.configure.floor":0}, "wrong_binding"],
+    ["L-14", "Transport changed without a new pin", {"binding.artifacts.transport":"00b109cf1123a591253cc534b17e5268eb8fc2fbb7d6772de7a55c135ef1282f"}, "wrong_binding"],
+    ["L-15", "Base version mismatch", {"release.base":"0.2"}, "unsupported_lock"],
+    ["L-16", "No implicit scope upgrade", {"release.scope":"2"}, "unsupported_lock"],
+    ["L-17", "Unknown binding version", {"binding.lock":"2"}, "unsupported_lock"],
+    ["L-18", "Missing optional key", {"installed.memory":"$delete"}, "invalid_lock"],
+    ["L-19", "Incomplete content identifier", {"release.parent":"latest"}, "invalid_lock"],
+    ["L-20", "An extra key", {"binding.topic":"arm"}, "invalid_lock"],
+    ["L-21", "Verifier cannot be absent", {"release.artifacts.verifier":null}, "invalid_lock"],
+    ["L-22", "Digest case is exact", {"pin":"70B60f41113b6a3bb83d70230898d28639a6b0f57e9cd6c577f42b02446f7e7b"}, "invalid_lock"],
+    ["L-23", "Control tick must be shorter than lifetime", {"binding.configure.tick_ns":"10","release.contract.tick_ns":"10"}, "incompatible_profile"],
+    ["L-24", "Integer and boolean are distinct", {"release.contract.axes.0.max_step":true,"binding.configure.axes.0.max_step":1}, "incompatible_profile"],
+    ["L-25", "Floating point is not an integer", {"release.contract.axes.0.max_step":20.0}, "incompatible_profile"],
+    ["L-26", "Missing consent pin", {"pin":"$delete"}, "invalid_lock"],
+    ["L-27", "Reject duplicate keys at depth", {"$raw":["\"revision\":\"1\"","\"revision\":\"1\",\"revision\":\"1\""]}, "invalid_lock"],
+    ["L-28", "Whitespace and key order carry no meaning", {"$raw":["\"lock\":\"1\",\"base\":\"0.1\""," \"base\": \"0.1\", \"lock\":\"1\" "]}, null],
+    ["L-29", "Signed zero normalizes to zero", {"$raw":["\"initial\":0","\"initial\":-0"]}, null],
+    ["L-30", "Context no longer matches approval", {"binding.configure.context":"M13"}, "wrong_binding"]
+  ]
+}
