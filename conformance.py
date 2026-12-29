@@ -1,0 +1,209 @@
+"""Run the portable Weftlark traces against a JSON Lines adapter (Python 3.10+).
+
+This runner checks recorded answers. It contains no control policy or state machine.
+"""
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def unique(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate field")
+    return obj
+
+
+def load(text):
+    return json.loads(text, object_pairs_hook=unique)
+
+
+def read(name):
+    return load((ROOT / name).read_text(encoding="utf-8"))
+
+
+def dump(value):
+    return json.dumps(value, separators=(",", ":"), allow_nan=False)
+
+
+WIRE = read("wire.json")
+
+
+def matches(kind, value):
+    if kind in WIRE["enums"]:
+        return value in WIRE["enums"][kind]
+    if kind == "version":
+        return value == WIRE["version"]
+    if kind == "token":
+        return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,32}", value)
+    if kind == "ns":
+        return (
+            isinstance(value, str)
+            and re.fullmatch(r"0|[1-9][0-9]{0,18}", value)
+            and int(value) < 2**63
+        )
+    if kind == "bool":
+        return type(value) is bool
+    if kind in ("positive", "u32", "i32", "step"):
+        lo, hi = {
+            "positive": (1, 2**32),
+            "u32": (0, 2**32),
+            "i32": (-(2**31), 2**31),
+            "step": (1, 2**31),
+        }[kind]
+        return type(value) is int and lo <= value < hi
+    if kind in ("axes", "vector"):
+        return (
+            isinstance(value, list)
+            and 1 <= len(value) <= 32
+            and all(
+                record(WIRE["axis"], x) if kind == "axes" else matches("i32", x) for x in value
+            )
+        )
+    if kind == "optional_write":
+        return value is None or record(WIRE["write"], value)
+    raise ValueError(f"undefined wire type {kind}")
+
+
+def record(fields, obj):
+    return (
+        isinstance(obj, dict)
+        and fields.keys() == obj.keys()
+        and all(matches(kind, obj[key]) for key, kind in fields.items())
+    )
+
+
+def valid_input(obj):
+    if not isinstance(obj, dict) or not isinstance(obj.get("op"), str):
+        return False
+    op = obj["op"]
+    if op not in WIRE["operations"]:
+        return False
+    fields = WIRE["common"] | WIRE["operations"][op][1]
+    if op != "configure":
+        fields.update(WIRE["timed"])
+    if op not in WIRE["resource_only"]:
+        fields.update(WIRE["key"])
+    if op in WIRE["measured"]:
+        fields.update(WIRE["measurement"])
+    return record(fields, obj)
+
+
+def traces():
+    if WIRE["version"] != (ROOT / "VERSION").read_text().strip():
+        raise ValueError("VERSION and wire.json disagree")
+    suite = read("suite.json")
+    used, ids = set(), set()
+    for case in suite["cases"]:
+        name = case["id"]
+        if name in ids or not case["steps"]:
+            raise ValueError(f"duplicate or empty case {name}")
+        ids.add(name)
+        inputs, outputs = [], []
+        for step in case["steps"]:
+            frame, state, code, *writes = step
+            used.add(frame)
+            obj = suite["frames"][frame]
+            raw = obj if isinstance(obj, str) else dump(obj)
+            if "\n" in raw or "\r" in raw:
+                raise ValueError(f"{frame} contains multiple lines")
+            try:
+                valid = valid_input(load(raw))
+            except ValueError:
+                valid = False
+            if valid != (code not in ("invalid_event", "unsupported_version")):
+                raise ValueError(f"unexpected wire shape for {frame}")
+            reply = {
+                **suite["states"][state],
+                "ok": code == "ok",
+                "code": code,
+                "write": writes[0] if writes else None,
+            }
+            if len(writes) > 1 or not record(WIRE["result"], reply):
+                raise ValueError(f"invalid expectation for {name} {frame}")
+            if bool(writes) != (code == "ok" and obj["op"] == "commit"):
+                raise ValueError(f"missing or unexpected write for {name} {frame}")
+            inputs.append(raw)
+            outputs.append(reply)
+        yield name, case["description"], inputs, outputs
+    if used != suite["frames"].keys():
+        raise ValueError(f"unused frames {suite['frames'].keys() - used}")
+    if not set(WIRE["operations"]).issubset(
+        obj["op"] for obj in suite["frames"].values() if isinstance(obj, dict)
+    ):
+        raise ValueError("operations missing from the suite")
+
+
+def check(command, inputs, outputs, timeout):
+    proc = subprocess.run(
+        command,
+        input="\n".join(inputs) + "\n",
+        encoding="utf-8",
+        capture_output=True,
+        timeout=timeout,
+        check=False,
+    )
+    if proc.returncode:
+        raise ValueError(f"exit {proc.returncode}, stderr {proc.stderr[:500]}")
+    lines = proc.stdout.splitlines()
+    if len(lines) != len(outputs):
+        raise ValueError(f"got {len(lines)} replies, expected {len(outputs)}")
+    for n, (line, want) in enumerate(zip(lines, outputs, strict=True), start=1):
+        got = load(line)
+        if not record(WIRE["result"], got) or got != want:
+            raise ValueError(
+                f"step {n}\n  input {inputs[n - 1]}\n  want  {dump(want)}\n  got   {line[:500]}"
+            )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--list", action="store_true", help="show cases")
+    action.add_argument("--emit", action="store_true", help="print inputs for one case")
+    action.add_argument("--expect", action="store_true", help="print replies for one case")
+    action.add_argument("--lint", action="store_true", help="check the corpus only")
+    parser.add_argument("--case", help="one case ID, e.g. C2-01")
+    parser.add_argument("--timeout", type=float, default=10, help="seconds per trace")
+    parser.add_argument("command", nargs=argparse.REMAINDER, help="-- adapter [args ...]")
+    args = parser.parse_args()
+    cmd = args.command[1:] if args.command[:1] == ["--"] else args.command
+    if (args.emit or args.expect) and not args.case:
+        parser.error("--emit and --expect require --case")
+    if not (args.emit or args.expect or args.list or args.lint or cmd):
+        parser.error("supply an adapter after --")
+    selected = [trace for trace in traces() if args.case in (None, trace[0])]
+    if not selected:
+        parser.error("no such case")
+    failures = 0
+    for name, description, inputs, outputs in selected:
+        if args.list:
+            print(name, description)
+        elif args.emit:
+            print(*inputs, sep="\n")
+        elif args.expect:
+            print(*(dump(obj) for obj in outputs), sep="\n")
+        elif not args.lint:
+            try:
+                check(cmd, inputs, outputs, args.timeout)
+            except (ValueError, subprocess.TimeoutExpired, OSError) as exc:
+                failures += 1
+                print(f"FAIL {name} {exc}", file=sys.stderr)
+    if not (args.list or args.emit or args.expect):
+        count = len(selected)
+        events = sum(len(case[2]) for case in selected)
+        label = "well-formed" if args.lint else "passed"
+        print(
+            f"Weftlark {WIRE['version']}  {count - failures}/{count} cases {label}, {events} events"
+        )
+    return int(bool(failures))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
