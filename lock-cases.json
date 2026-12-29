@@ -2,7 +2,7 @@
   "sample": {
     "release": {
       "lock": "1",
-      "base": "0.1",
+      "base": "0.2",
       "scope": "1",
       "parent": null,
       "contract": {
@@ -22,6 +22,12 @@
             "max": 100,
             "max_step": 20
           }
+        ],
+        "inputs": [
+          {
+            "name": "forward.measured",
+            "unit": "mm_s"
+          }
         ]
       },
       "artifacts": {
@@ -36,11 +42,11 @@
     },
     "binding": {
       "lock": "1",
-      "release_id": "101a8120f9afb1ac1cc2a339b64ccc79b0c412fb1ca15d4d5c12705fab777a3f",
+      "release_id": "a267635f01e2946e6eb741d77d36ca80f3c9352d5d603bb7e930a6ca460748e6",
       "world": "simulation",
       "run": "trial.1",
       "configure": {
-        "v": "0.1",
+        "v": "0.2",
         "op": "configure",
         "resource": "R",
         "profile": "base.1",
@@ -64,6 +70,12 @@
             "max_step": 20,
             "initial": 0
           }
+        ],
+        "inputs": [
+          {
+            "name": "forward.measured",
+            "unit": "mm_s"
+          }
         ]
       },
       "artifacts": {
@@ -75,7 +87,7 @@
         "scenario": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
       }
     },
-    "pin": "70b60f41113b6a3bb83d70230898d28639a6b0f57e9cd6c577f42b02446f7e7b",
+    "pin": "dfcbb4b54441032e056fffab7ebe0e56789ebd74d02f4f87fc5ef850e54fb60a",
     "installed": {
       "skill": "9c53c074d7ac6a2728b638ac1f376c5fa9eb8f71603017c3ea638c2fd40548df",
       "monitor": "7de97367c9cdc3c6db31aa114057b65cea1a7bafc71cf0595a2931011526a0a3",
@@ -98,17 +110,17 @@
       "binding.run": "trial.2",
       "binding.artifacts.transport": "00b109cf1123a591253cc534b17e5268eb8fc2fbb7d6772de7a55c135ef1282f",
       "installed.transport": "00b109cf1123a591253cc534b17e5268eb8fc2fbb7d6772de7a55c135ef1282f",
-      "pin": "214287ef52b5425f9caa50a5f965fb0a1e1f6a1686e5447768aa420551849cd0"
+      "pin": "57d114a7efbdfc42707c79f9b8de32509d075d0ec0e166f27d0aa2c957266f4b"
     }, null],
     ["L-03", "New revision with a recorded parent and new weights", {
       "binding.run": "trial.3",
-      "release.parent": "101a8120f9afb1ac1cc2a339b64ccc79b0c412fb1ca15d4d5c12705fab777a3f",
+      "release.parent": "a267635f01e2946e6eb741d77d36ca80f3c9352d5d603bb7e930a6ca460748e6",
       "release.contract.revision": "2",
       "binding.configure.revision": "2",
       "release.artifacts.model": "9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c",
       "installed.model": "9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c",
-      "binding.release_id": "c51f778916a2d0a8f926884378031ee6903ed2b3028b7682061796ba0b3ed341",
-      "pin": "9d8d72a1982267951fb766c480b1c137270c854b774baec288c5f5523aa419eb"
+      "binding.release_id": "9076f0545b398bca1c853776a0422a47e6f3cfe4962af5f0b77fac51af5b4329",
+      "pin": "4d2c4e1169c86d71a1b47428de6dec2cbcbbb166f0902853bbf6c46ba920ec05"
     }, null],
     ["L-04", "Model added under an unchanged name", {"installed.model":"9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c"}, "artifact_mismatch"],
     ["L-05", "Substituted verifier", {"installed.verifier":"9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c"}, "artifact_mismatch"],
@@ -121,7 +133,7 @@
     ["L-12", "Invalid initial position", {"binding.configure.axes.0.initial":101}, "incompatible_profile"],
     ["L-13", "Rolled back generation floor", {"binding.configure.floor":0}, "wrong_binding"],
     ["L-14", "Transport changed without a new pin", {"binding.artifacts.transport":"00b109cf1123a591253cc534b17e5268eb8fc2fbb7d6772de7a55c135ef1282f"}, "wrong_binding"],
-    ["L-15", "Base version mismatch", {"release.base":"0.2"}, "unsupported_lock"],
+    ["L-15", "Base version mismatch", {"release.base":"0.1"}, "unsupported_lock"],
     ["L-16", "No implicit scope upgrade", {"release.scope":"2"}, "unsupported_lock"],
     ["L-17", "Unknown binding version", {"binding.lock":"2"}, "unsupported_lock"],
     ["L-18", "Missing optional key", {"installed.memory":"$delete"}, "invalid_lock"],
@@ -134,7 +146,7 @@
     ["L-25", "Floating point is not an integer", {"release.contract.axes.0.max_step":20.0}, "incompatible_profile"],
     ["L-26", "Missing consent pin", {"pin":"$delete"}, "invalid_lock"],
     ["L-27", "Reject duplicate keys at depth", {"$raw":["\"revision\":\"1\"","\"revision\":\"1\",\"revision\":\"1\""]}, "invalid_lock"],
-    ["L-28", "Whitespace and key order carry no meaning", {"$raw":["\"lock\":\"1\",\"base\":\"0.1\""," \"base\": \"0.1\", \"lock\":\"1\" "]}, null],
+    ["L-28", "Whitespace and key order carry no meaning", {"$raw":["\"lock\":\"1\",\"base\":\"0.2\""," \"base\": \"0.2\", \"lock\":\"1\" "]}, null],
     ["L-29", "Signed zero normalizes to zero", {"$raw":["\"initial\":0","\"initial\":-0"]}, null],
     ["L-30", "Context no longer matches approval", {"binding.configure.context":"M13"}, "wrong_binding"]
   ]

@@ -1,6 +1,6 @@
 {
   "scope": "1",
-  "base": "0.1",
+  "base": "0.2",
   "input": ["scope", "world", "run", "source", "event"],
   "output": ["scope", "world", "run", "error", "result"],
   "worlds": ["simulation", "physical"],

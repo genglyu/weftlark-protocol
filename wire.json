@@ -1,18 +1,19 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "common": {"v":"version", "op":"token", "resource":"token"},
   "timed": {"at_ns":"ns", "by":"role"},
   "key": {"task":"token", "generation":"positive"},
   "measurement": {"clock":"token", "context":"token", "sampled_ns":"ns", "error_ns":"ns"},
+  "input": {"name":"token", "unit":"token"},
   "axis": {"name":"token", "unit":"token", "min":"i32", "max":"i32", "max_step":"step", "initial":"i32"},
   "operations": {
-    "configure": ["local", {"profile":"token", "clock":"token", "frame":"token", "context":"token", "epoch":"positive", "floor":"u32", "skill":"token", "revision":"token", "mode":"token", "criterion":"token", "tick_ns":"ns", "ttl_ns":"ns", "axes":"axes"}],
+    "configure": ["local", {"profile":"token", "clock":"token", "frame":"token", "context":"token", "epoch":"positive", "floor":"u32", "skill":"token", "revision":"token", "mode":"token", "criterion":"token", "tick_ns":"ns", "ttl_ns":"ns", "inputs":"inputs", "axes":"axes"}],
     "tick": ["platform", {}],
     "veto": ["platform", {"active":"bool"}],
     "reconnect": ["platform", {"epoch":"positive"}],
     "context": ["platform", {"context":"token"}],
     "delegate": ["issuer", {"profile":"token", "epoch":"positive", "context":"token", "skill":"token", "revision":"token", "mode":"token", "criterion":"token", "goal":"token", "deadline_ns":"ns", "lower":"vector", "upper":"vector"}],
-    "observe": ["observer", {"sample":"positive", "clear":"bool", "values":"vector"}],
+    "observe": ["observer", {"sample":"positive", "clear":"bool", "values":"readings"}],
     "ask": ["provider", {"request":"positive", "reason":"token", "until_ns":"ns"}],
     "advise": ["advisor", {"request":"positive", "context":"token", "goal":"token", "hint":"token"}],
     "resume": ["provider", {"request":"positive", "sample":"positive"}],
@@ -37,7 +38,7 @@
     "code": [
       "ok","invalid_event","unsupported_version","unconfigured","already_configured","invalid_profile",
       "wrong_resource","clock_regression","wrong_role","busy","vetoed","wrong_epoch","wrong_generation","wrong_task",
-      "unsupported","wrong_context","wrong_goal","invalid_window","axis_count","out_of_scope","step_limit",
+      "unsupported","wrong_context","wrong_goal","invalid_window","axis_count","input_count","out_of_scope","step_limit",
       "wrong_phase","wrong_request","request_order","untrusted_time","unavailable_sample","sample_order",
       "missing_sample","stale_sample","blocked","reobserve","sequence_order","no_candidate","overlap",
       "write_failed","no_dispatch","proof_order","missing_proof","stale_proof","early_proof","not_exited","already_verified"

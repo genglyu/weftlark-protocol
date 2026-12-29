@@ -1,11 +1,11 @@
 {
   "lock": "1",
   "scope": "1",
-  "base": "0.1",
+  "base": "0.2",
   "input": ["release", "binding", "pin", "installed"],
   "release": ["lock", "base", "scope", "parent", "contract", "artifacts"],
   "binding": ["lock", "release_id", "world", "run", "configure", "artifacts"],
-  "contract": ["profile", "skill", "revision", "mode", "criterion", "frame", "tick_ns", "ttl_ns", "axes"],
+  "contract": ["profile", "skill", "revision", "mode", "criterion", "frame", "tick_ns", "ttl_ns", "inputs", "axes"],
   "axis": ["name", "unit", "min", "max", "max_step"],
   "behavior": ["skill", "monitor", "verifier"],
   "optional": ["planner", "arbiter", "model", "memory"],

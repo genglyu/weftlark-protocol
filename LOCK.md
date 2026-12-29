@@ -1,6 +1,6 @@
 # 版本锁 Lock 1
 
-[基础行为 0.1](SPEC.md) · [运行与来源 Scope 1](SCOPE.md) · [字段清单](lock.json) · [独立样例](lock-cases.json)
+[基础行为 0.2](SPEC.md) · [运行与来源 Scope 1](SCOPE.md) · [字段清单](lock.json) · [独立样例](lock-cases.json)
 
 同一只手昨天练出的动作，今天换了标定还能用吗？动作程序可能仍然适用。昨天批准的写入、昨天的测量和昨天的验收都不能沿用。要解释一次决定，需要能同时找回两件东西。
 
@@ -25,7 +25,7 @@
 
 [lock.json](lock.json) 给出封闭字段。基础类型沿用 [wire.json](wire.json)。`digest` 为原始字节的 SHA-256，用 64 位小写十六进制表示。若构件有多个文件，可以对一份固定字节的索引取摘要。索引必须含每项内容标识，装载时逐项核对实际字节。摘要只用于辨认内容。批准人、可信安装、归档、通道身份以及防止检查后调包由平台负责。
 
-**行为清单**含 `lock / base / scope / parent / contract / artifacts`。`parent` 是本次修订所依据的上一份 `release_id`，首次建立时为 `null`。多来源训练可在训练记录里另列数据和父模型。`contract` 复用 `configure` 中的能力、技能、模式、验收、坐标系、周期和寿命。轴必须保留原顺序及除 `initial` 外的全部字段。`artifacts` 中 `skill / monitor / verifier` 必填摘要。`planner / arbiter / model / memory` 未使用时显式为 `null`。固定规则也有版本。影响决策的默认值、预处理和适用条件要纳入对应构件。
+**行为清单**含 `lock / base / scope / parent / contract / artifacts`。`parent` 是本次修订所依据的上一份 `release_id`，首次建立时为 `null`。多来源训练可在训练记录里另列数据和父模型。`contract` 复用 `configure` 中的能力、技能、模式、验收、坐标系、周期、寿命及完整的有序 `inputs`。轴必须保留原顺序及除 `initial` 外的全部字段。`artifacts` 中 `skill / monitor / verifier` 必填摘要。`planner / arbiter / model / memory` 未使用时显式为 `null`。固定规则也有版本。影响决策的默认值、预处理和适用条件要纳入对应构件。
 
 **运行清单**含 `lock / release_id / world / run / configure / artifacts`。`configure` 是一份完整、有效的基础配置。`world / run` 沿用 Scope 1。六种运行构件均须有摘要。
 
@@ -49,8 +49,8 @@
 `installed` 是两份 `artifacts` 按名称合并后的实际摘要表，包含未使用的 `null`。按以下顺序返回第一处错误。拒绝时不建立资源或时钟，不改变已有运行。
 
 1. 解析与外形检查。重复键、缺项、多项、错误类型、未知环境或非法摘要等返回 `invalid_lock`。版本字段先检查字符串类型。此步对 `contract` 与 `configure` 只要求是对象。二者的内部字段、类型和取值统一在第 3 步检查。
-2. 两份 `lock` 必须都是 `"1"`，`base` 和 `scope` 分别为 `"0.1"`、`"1"`，否则 `unsupported_lock`。
-3. `configure` 必须是基础 0.1 可接受的完整初始配置。`contract` 必须严格等于其规定投影，否则 `incompatible_profile`。
+2. 两份 `lock` 必须都是 `"1"`，`base` 和 `scope` 分别为 `"0.2"`、`"1"`，否则 `unsupported_lock`。
+3. `configure` 必须是基础 0.2 可接受的完整初始配置。`contract` 必须严格等于其规定投影，否则 `incompatible_profile`。
 4. 行为清单摘要必须等于 `binding.release_id`，否则 `wrong_release`。
 5. 运行清单摘要必须等于批准的 `pin`，否则 `wrong_binding`。
 6. `installed` 中每一项必须与清单一致，否则 `artifact_mismatch`。

@@ -9,7 +9,7 @@
       "domain": "c0d9368cde83385230f01526b95c4b0ead6ede5095b2062c315f37c8ac9096a3",
       "previous": null,
       "action": "seed",
-      "release_id": "101a8120f9afb1ac1cc2a339b64ccc79b0c412fb1ca15d4d5c12705fab777a3f",
+      "release_id": "a267635f01e2946e6eb741d77d36ca80f3c9352d5d603bb7e930a6ca460748e6",
       "review": null,
       "actor": "operator",
       "reason": "cced28c6dc3f99c2396a5eaad732bf6b28142335892b1cd0e6af6cdb53f5ccfa"
@@ -17,8 +17,8 @@
     "change": {
       "learning": "1",
       "kind": "change",
-      "parent": "a77925693e97092582d88c4c9f2ec9f0f0ed9bca43af50be96a8358ebd810f1b",
-      "candidate": "776207343077d4d6ee64a0bbf95d493cc0dfa906997f173b2bd35aef1434547d",
+      "parent": "166c993c96e77ed4c1e360346267b7859319a3eeb8d092e9df5254d3dbc93d69",
+      "candidate": "9331c5630bdfabda58cc6103f3c85005b9d8205d7b0319d9c6ca07beff1498f7",
       "part": "memory",
       "author": "provider",
       "method": "94f9131dc4a65136eb06036b6375f08ad9a7c01cdc8555a749cf435b93e81c59",
@@ -38,7 +38,7 @@
     "review": {
       "learning": "1",
       "kind": "review",
-      "change": "28daea707a5694e11c59c17fb45204493200529064db834d21151580b272a743",
+      "change": "d8f3d82c453e5a096ce965bfceb323686a70f627a05ad798e990710e2eec97ee",
       "reviewer": "inspector",
       "report": "8fad3e916b98df98caa7f0e95f9920cc0b3fc997b0518b6490157602bb072af8",
       "trials": [
@@ -74,10 +74,10 @@
       "subject": "dock",
       "world": "simulation",
       "domain": "c0d9368cde83385230f01526b95c4b0ead6ede5095b2062c315f37c8ac9096a3",
-      "previous": "a77925693e97092582d88c4c9f2ec9f0f0ed9bca43af50be96a8358ebd810f1b",
+      "previous": "166c993c96e77ed4c1e360346267b7859319a3eeb8d092e9df5254d3dbc93d69",
       "action": "promote",
-      "release_id": "776207343077d4d6ee64a0bbf95d493cc0dfa906997f173b2bd35aef1434547d",
-      "review": "f94b5909b6ef1ccf661018e71851a4b662f1cfb166ac1cbe985df2a3cb1c1b3a",
+      "release_id": "9331c5630bdfabda58cc6103f3c85005b9d8205d7b0319d9c6ca07beff1498f7",
+      "review": "551976d714742a44d120d6980525efa637ba1db74554ab022ba0f1cded97f8af",
       "actor": "operator",
       "reason": "0e7e317ecc2fc60ae795750e021f99584b90e41c7ad19c88db6d98cc62c23817"
     },
@@ -87,18 +87,18 @@
       "subject": "dock",
       "world": "simulation",
       "domain": "c0d9368cde83385230f01526b95c4b0ead6ede5095b2062c315f37c8ac9096a3",
-      "previous": "2925ed7833dbbef35a10a826c74999fef06f3b34e54b25ab3288959187404174",
+      "previous": "00beb7cd2ee0d42107de1d29b70c7f0a38681e2effb1a46a5fdc628dfb776d08",
       "action": "rollback",
-      "release_id": "101a8120f9afb1ac1cc2a339b64ccc79b0c412fb1ca15d4d5c12705fab777a3f",
+      "release_id": "a267635f01e2946e6eb741d77d36ca80f3c9352d5d603bb7e930a6ca460748e6",
       "review": null,
       "actor": "operator",
       "reason": "3c482346f375027677fa8a0d6830a32714d4f13f9e94c2d9e215e0ac205ad4e5"
     }
   },
   "accepted": {
-    "seed": "a77925693e97092582d88c4c9f2ec9f0f0ed9bca43af50be96a8358ebd810f1b",
-    "promote": "2925ed7833dbbef35a10a826c74999fef06f3b34e54b25ab3288959187404174",
-    "rollback": "2031e142a1c6b9273b8cf8173adb381a2cdf067796af90b7ef0f0ba94d7fb49b"
+    "seed": "166c993c96e77ed4c1e360346267b7859319a3eeb8d092e9df5254d3dbc93d69",
+    "promote": "00beb7cd2ee0d42107de1d29b70c7f0a38681e2effb1a46a5fdc628dfb776d08",
+    "rollback": "5c88cff5374e76f072a98afee48fec9bbf4a08c341c8ae86ff9daccd8828a106"
   },
   "cases": [
     ["M-01","Initial trusted choice","seed",{},null],
@@ -122,7 +122,7 @@
     ["M-16","No automatic transfer to physical execution","promote",{"selection.world":"physical"},"wrong_domain"],
     ["M-17","New scope needs its own qualification","promote",{"selection.domain":"5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6"},"wrong_domain"],
     ["M-18","Rollback to a never-selected release","rollback",{"selection.release_id":"5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6"},"unavailable_rollback"],
-    ["M-19","Rollback to the current release","rollback",{"selection.release_id":"776207343077d4d6ee64a0bbf95d493cc0dfa906997f173b2bd35aef1434547d"},"unavailable_rollback"],
+    ["M-19","Rollback to the current release","rollback",{"selection.release_id":"9331c5630bdfabda58cc6103f3c85005b9d8205d7b0319d9c6ca07beff1498f7"},"unavailable_rollback"],
     ["M-20","No implicit schema upgrade","seed",{"selection.learning":"2"},"invalid_learning"],
     ["M-21","No extra authority in a change","promote",{"change.write":true},"invalid_learning"],
     ["M-22","Broken prior chain","rollback",{"history.1.previous":"5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6"},"stale_selection"],

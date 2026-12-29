@@ -43,7 +43,7 @@ def matches(kind, value):
     if kind == "version":
         return value == WIRE["version"]
     if kind == "token":
-        return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,32}", value)
+        return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_.-]+", value)
     if kind == "ns":
         return (
             isinstance(value, str)
@@ -60,13 +60,12 @@ def matches(kind, value):
             "step": (1, 2**31),
         }[kind]
         return type(value) is int and lo <= value < hi
-    if kind in ("axes", "vector"):
+    if kind in ("axes", "vector", "inputs", "readings"):
+        fields = {"axes": WIRE["axis"], "inputs": WIRE["input"]}.get(kind)
         return (
             isinstance(value, list)
-            and 1 <= len(value) <= 32
-            and all(
-                record(WIRE["axis"], x) if kind == "axes" else matches("i32", x) for x in value
-            )
+            and (kind in ("inputs", "readings") or bool(value))
+            and all(record(fields, x) if fields else matches("i32", x) for x in value)
         )
     if kind == "optional_write":
         return value is None or record(WIRE["write"], value)
@@ -142,6 +141,54 @@ def traces():
         obj["op"] for obj in suite["frames"].values() if isinstance(obj, dict)
     ):
         raise ValueError("operations missing from the suite")
+
+
+    yield from dimension_traces(suite)
+
+
+def dimension_traces(suite):
+    """Expand scale samples. The expected decisions come from dimensions.json."""
+    table = read("dimensions.json")
+    frames = suite["frames"]
+    for name, m, n, description in table["cases"]:
+        prefix = "robot.cell.assembly.front.left.controller."
+        resource = prefix + "joint"
+        axes = [dict(frames["config"]["axes"][0], name=prefix + str(i)) for i in range(n)]
+        signals = [dict(name=prefix + str(i), unit="raw") for i in range(m)]
+        config = dict(frames["config"], resource=resource, axes=axes, inputs=signals)
+        grant = dict(frames["grant"], resource=resource, lower=[-50]*n, upper=[50]*n)
+        obs = dict(frames["o1"], resource=resource, values=list(range(m)))
+        values = [(i % 21) - 10 for i in range(n - 1)] + [19]
+        proposal = dict(frames["p1"], resource=resource, values=values)
+        signal = {"name": "left", "unit": "raw"}
+        records = {
+            "duplicate_axis": dict(config, axes=axes + axes[:1]),
+            "duplicate_input": dict(config, inputs=[signal, signal]),
+            "configure": config,
+            "extra_bound": dict(grant, lower=[-50]*(n+1)),
+            "grant": grant,
+            "other_resource": dict(obs, resource=prefix+"other"),
+            "extra_reading": dict(obs, values=obs["values"] + [0]),
+            "observe": obs,
+            "extra_axis": dict(proposal, values=values + [0]),
+            "last_limit": dict(proposal, values=values[:-1]+[51]),
+            "last_step": dict(proposal, values=values[:-1]+[21]),
+            "propose": proposal,
+            "commit": dict(frames["c1"], resource=resource),
+        }
+        inputs, outputs = [], []
+        for step, state, code in table["steps"]:
+            if not valid_input(records[step]):
+                raise ValueError(f"invalid dimension input {name}/{step}")
+            write = None
+            if step == "commit" and code == "ok":
+                write = {"seq": 1, "ends_ns": "5", "values": values}
+            reply = dict(suite["states"][state], code=code, ok=code=="ok", write=write)
+            if not record(WIRE["result"], reply):
+                raise ValueError(f"invalid dimension output {name}/{step}")
+            inputs.append(dump(records[step]))
+            outputs.append(reply)
+        yield name, description, inputs, outputs
 
 
 def scoped_traces():

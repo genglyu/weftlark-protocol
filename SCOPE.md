@@ -1,8 +1,8 @@
 # 来源约束 Scope 1
 
-[基础规范 0.1](SPEC.md) · [字段与允许来源](scope.json) · [案例](scope-cases.json) · [来源与运行隔离的相关工作](REFERENCES.md#scope)
+[基础规范 0.2](SPEC.md) · [字段与允许来源](scope.json) · [案例](scope-cases.json) · [来源与运行隔离的相关工作](REFERENCES.md#scope)
 
-**目的**　推演、仿真执行和物理执行可能使用完全相同的任务、代次、资源名、时钟刻度和技能版本。它们产生的证据只能在各自的运行中使用。此扩展为基础协议加上接收端事先确定的执行环境、运行标识和来源检查。保留原有 0.1 行为，使用扩展的端点必须拒绝无外层信息的输入，不自动降级。
+**目的**　推演、仿真执行和物理执行可能使用完全相同的任务、代次、资源名、时钟刻度和技能版本。它们产生的证据只能在各自的运行中使用。此扩展为基础协议加上接收端事先确定的执行环境、运行标识和来源检查。保留原有 0.2 行为，使用扩展的端点必须拒绝无外层信息的输入，不自动降级。
 
 选择[版本锁 Lock 1](LOCK.md)时，在建立运行前再核对实际装载的构件和批准的清单。不同通信方式须保留[同一套交付语义](TRANSPORT.md)。
 
@@ -21,7 +21,7 @@
 输入是包含五个字段的 JSON 对象。以下是仿真测量示例。
 
 ```json
-{"scope":"1","world":"simulation","run":"trial.1","source":"measurement","event":{"v":"0.1","op":"observe","resource":"R","task":"T42","generation":7,"by":"observer","at_ns":"1","clock":"mono","context":"M12","sampled_ns":"1","error_ns":"0","sample":1,"clear":true,"values":[0]}}
+{"scope":"1","world":"simulation","run":"trial.1","source":"measurement","event":{"v":"0.2","op":"observe","resource":"R","task":"T42","generation":7,"by":"observer","at_ns":"1","clock":"mono","context":"M12","sampled_ns":"1","error_ns":"0","sample":1,"clear":true,"values":[0]}}
 ```
 
 | `source` | 允许操作及限制 |
@@ -37,10 +37,10 @@
 
 1. 检查外层对象的精确字段集合、`scope` 字符串、`world / run / source` 的 `token` 格式及 `event` 的对象类型。格式错误、重复字段或解析失败返回 `invalid_scope`。版本不为 `"1"` 返回 `unsupported_scope`。未知环境或来源返回 `invalid_scope`。
 2. 依次检查环境和运行号，不匹配分别返回 `wrong_world` 或 `wrong_run`。两个条件都不匹配时优先报告环境。
-3. 检查内层版本和结构。基础格式错误仍用 0.1 的代码。合法操作的来源必须在 [scope.json](scope.json) 的操作表中，否则返回 `wrong_source`。以操作本身确定来源，不能由 `by` 自行改变。
+3. 检查内层版本和结构。基础格式错误仍用 0.2 的代码。合法操作的来源必须在 [scope.json](scope.json) 的操作表中，否则返回 `wrong_source`。以操作本身确定来源，不能由 `by` 自行改变。
 4. 通过后才将事件交给基础执行端。任何外层拒绝均不得推进基础时钟、消费序号、产生写入或影响验收。超时仍需由可信平台独立驱动。
 
-回复的 `scope / world / run` 始终取接收端绑定值。通过来源检查时 `error` 为 `null`，`result` 为完整的 0.1 结果，包括基础拒绝。外层拒绝时 `result` 必须为 `null`。例如本次接收器收到了另一轮实验的观测。
+回复的 `scope / world / run` 始终取接收端绑定值。通过来源检查时 `error` 为 `null`，`result` 为完整的 0.2 结果，包括基础拒绝。外层拒绝时 `result` 必须为 `null`。例如本次接收器收到了另一轮实验的观测。
 
 ```json
 {"scope":"1","world":"simulation","run":"trial.1","error":"wrong_run","result":null}

@@ -1,0 +1,26 @@
+{
+  "cases": [
+    ["D-01", 0, 1, "No numeric measurement beyond the timed supervision bit"],
+    ["D-02", 1, 52, "One signal, a single two-hand command"],
+    ["D-03", 257, 1, "Dense measurements and one actuator"],
+    ["D-04", 33, 33, "Independent tables on a non-power-of-two boundary"],
+    ["D-05", 3, 4097, "A large irregular vector, including the last element"],
+    ["D-06", 2049, 17, "More inputs than outputs"]
+  ],
+  "steps": [
+    ["duplicate_axis","idle","invalid_profile"],
+    ["duplicate_input","idle","invalid_profile"],
+    ["configure","idle","ok"],
+    ["extra_bound","idle","axis_count"],
+    ["grant","run","ok"],
+    ["other_resource","run","wrong_resource"],
+    ["extra_reading","run","input_count"],
+    ["observe","run","ok"],
+    ["extra_axis","run","axis_count"],
+    ["last_limit","run","out_of_scope"],
+    ["last_step","run","step_limit"],
+    ["propose","run","ok"],
+    ["commit","run","ok"],
+    ["commit","run","no_candidate"]
+  ]
+}
