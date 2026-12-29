@@ -1,6 +1,6 @@
 # 织翎协议 · Weftlark Protocol
 
-**0.1 · 离线互操作草案**　[行为规范](SPEC.md) · [字段定义](wire.json) · [一致性样例](suite.json) · [检查工具](conformance.py)
+**0.1 · 离线互操作草案**　[行为规范](SPEC.md) · [字段定义](wire.json) · [一致性样例](suite.json) · [检查工具](conformance.py) · [参考文献与设计对照](REFERENCES.md)
 
 织翎约定一项技能何时可以自主推进，何时应暂停和求助，谁能让动作生效，以及用哪些证据验收和交还资源。任务板位于系统外部。技能可以由固定程序、反馈控制器、学习策略或它们的组合提供。内部层数、开发语言、传输方式和训练过程由实现者选择。
 
@@ -35,5 +35,7 @@ python3 -B conformance.py -- ./my-adapter
 - 提交协议改动时同时给出行为文字、字段、正常轨迹和能推翻错误实现的轨迹。预期值独立编写，不从待测实现导出。
 
 ## For implementers
+
+[Related protocols, research and engineering references](REFERENCES.md) explain the comparisons behind this review and the limits of each mapping.
 
 The [specification](SPEC.md) defines a bounded delegation, assistance and revalidation, a single final writer per resource, and evidence-based completion. [wire.json](wire.json) declares closed input and output records. [suite.json](suite.json) contains named frames and explicit expected decisions. Use `--case C2-01 --emit` and `--expect` to obtain raw lines without interpreting the fixture format. All times are decimal nanosecond strings. Each trace starts with a fresh adapter. The checker compares one JSON reply per line including simulated writes. No framework, network service, specific control algorithm or learning system is required.
