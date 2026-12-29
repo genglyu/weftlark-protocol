@@ -5,6 +5,7 @@ This runner checks recorded answers. It contains no control policy or state mach
 
 import argparse
 import copy
+import hashlib
 import json
 import re
 import subprocess
@@ -178,6 +179,61 @@ def scoped_traces():
         yield case["id"], case["description"], inputs, outputs
 
 
+def _patch(data, changes):
+    for path, value in changes.items():
+        if path.startswith("$"):
+            continue
+        *parts, key = path.split(".")
+        target = data
+        for step in parts:
+            target = target[int(step) if isinstance(target, list) else step]
+        if isinstance(target, list):
+            key = int(key)
+        if value == "$delete":
+            del target[key]
+        else:
+            target[key] = value
+
+
+def _id(obj):
+    raw = json.dumps(obj, sort_keys=True, separators=(",", ":")).encode("ascii")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def learning_traces():
+    """Link the input records. Acceptance and error codes come from the fixtures."""
+    spec, vectors = read("learning.json"), read("learning-cases.json")
+    base = read("lock-cases.json")["sample"]["release"]
+    seen = set()
+    for name, description, action, changes, error in vectors["cases"]:
+        if name in seen or (error is not None and error not in spec["errors"]):
+            raise ValueError(f"invalid learning case {name}")
+        seen.add(name)
+        sample = copy.deepcopy(vectors["sample"])
+        past = ["seed", "promote", "rollback"]
+        index = len(past) if changes.get("$after_rollback") else past.index(action)
+        data = {
+            "history": [copy.deepcopy(sample[k]) for k in past[:index]],
+            "selection": sample[action],
+            "change": None, "review": None, "base": None, "candidate": None,
+        }
+        if action == "promote":
+            candidate = copy.deepcopy(base)
+            candidate["parent"] = _id(base)
+            candidate["artifacts"]["memory"] = sample["memory"]
+            data.update(base=copy.deepcopy(base), candidate=candidate,
+                        change=sample["change"], review=sample["review"])
+        _patch(data, changes)
+        if action == "promote" and changes:
+            # Keep all unmodified links valid so deeper counterexamples reach their checks.
+            for path, obj in (("change.candidate", "candidate"), ("selection.release_id", "candidate"),
+                              ("review.change", "change"), ("selection.review", "review")):
+                if path not in changes:
+                    _patch(data, {path: _id(data[obj])})
+        accepted = vectors["accepted"][action] if error is None else None
+        yield name, description, [dump(data)], [{"error": error, "accepted": accepted}]
+
+
 def lock_traces():
     """Expand the independent preflight cases without running a lock implementation."""
     spec, vectors = read("lock.json"), read("lock-cases.json")
@@ -187,17 +243,7 @@ def lock_traces():
             raise ValueError(f"invalid lock case {name}")
         seen.add(name)
         data = copy.deepcopy(vectors["sample"])
-        for path, value in changes.items():
-            if path == "$raw":
-                continue
-            *parts, key = path.split(".")
-            target = data
-            for step in parts:
-                target = target[int(step) if isinstance(target, list) else step]
-            if value == "$delete":
-                del target[key]
-            else:
-                target[key] = value
+        _patch(data, changes)
         line = dump(data)
         if "$raw" in changes:
             before, after = changes["$raw"]
@@ -222,7 +268,7 @@ def valid_output(obj, scoped):
     return record(WIRE["result"], obj)
 
 
-def check(command, inputs, outputs, timeout, scoped=False, locked=False):
+def check(command, inputs, outputs, timeout, scoped=False, offline=False):
     proc = subprocess.run(
         command,
         input="\n".join(inputs) + "\n",
@@ -238,7 +284,7 @@ def check(command, inputs, outputs, timeout, scoped=False, locked=False):
         raise ValueError(f"got {len(lines)} replies, expected {len(outputs)}")
     for n, (line, want) in enumerate(zip(lines, outputs, strict=True), start=1):
         got = load(line)
-        if got != want or (not locked and not valid_output(got, scoped)):
+        if got != want or (not offline and not valid_output(got, scoped)):
             raise ValueError(
                 f"step {n}\n  input {inputs[n - 1]}\n  want  {dump(want)}\n  got   {line[:500]}"
             )
@@ -257,6 +303,7 @@ def main():
         "--scope", action="store_true", help="test Scope 1 (simulation, trial.1)"
     )
     profile.add_argument("--lock", action="store_true", help="test Lock 1 preflight")
+    profile.add_argument("--learning", action="store_true", help="test Learning 1 choices")
     parser.add_argument("--timeout", type=float, default=10, help="seconds per trace")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="-- adapter [args ...]")
     args = parser.parse_args()
@@ -265,7 +312,14 @@ def main():
         parser.error("--emit and --expect require --case")
     if not (args.emit or args.expect or args.list or args.lint or cmd):
         parser.error("supply an adapter after --")
-    suite = lock_traces() if args.lock else scoped_traces() if args.scope else traces()
+    if args.learning:
+        suite, label = learning_traces(), " Learning 1"
+    elif args.lock:
+        suite, label = lock_traces(), " Lock 1"
+    elif args.scope:
+        suite, label = scoped_traces(), " Scope 1"
+    else:
+        suite, label = traces(), ""
     selected = [trace for trace in suite if args.case in (None, trace[0])]
     if not selected:
         parser.error("no such case")
@@ -279,14 +333,13 @@ def main():
             print(*(dump(obj) for obj in outputs), sep="\n")
         elif not args.lint:
             try:
-                check(cmd, inputs, outputs, args.timeout, args.scope, args.lock)
+                check(cmd, inputs, outputs, args.timeout, args.scope, args.lock or args.learning)
             except (ValueError, subprocess.TimeoutExpired, OSError) as exc:
                 failures += 1
                 print(f"FAIL {name} {exc}", file=sys.stderr)
     if not (args.list or args.emit or args.expect):
         count = len(selected)
         events = sum(len(case[2]) for case in selected)
-        label = " Lock 1" if args.lock else " Scope 1" if args.scope else ""
         print(
             f"Weftlark {WIRE['version']}{label}  {count - failures}/{count} cases "
             f"{'well-formed' if args.lint else 'passed'}, {events} events"

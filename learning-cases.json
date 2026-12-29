@@ -1,0 +1,136 @@
+{
+  "sample": {
+    "memory": "5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6",
+    "seed": {
+      "learning": "1",
+      "kind": "selection",
+      "subject": "dock",
+      "world": "simulation",
+      "domain": "c0d9368cde83385230f01526b95c4b0ead6ede5095b2062c315f37c8ac9096a3",
+      "previous": null,
+      "action": "seed",
+      "release_id": "101a8120f9afb1ac1cc2a339b64ccc79b0c412fb1ca15d4d5c12705fab777a3f",
+      "review": null,
+      "actor": "operator",
+      "reason": "cced28c6dc3f99c2396a5eaad732bf6b28142335892b1cd0e6af6cdb53f5ccfa"
+    },
+    "change": {
+      "learning": "1",
+      "kind": "change",
+      "parent": "a77925693e97092582d88c4c9f2ec9f0f0ed9bca43af50be96a8358ebd810f1b",
+      "candidate": "776207343077d4d6ee64a0bbf95d493cc0dfa906997f173b2bd35aef1434547d",
+      "part": "memory",
+      "author": "provider",
+      "method": "94f9131dc4a65136eb06036b6375f08ad9a7c01cdc8555a749cf435b93e81c59",
+      "practice": [
+        {
+          "group": "ada750e3f8464e9e1fd6a882b1a3b46cad39a1876c3fb7b85abe47a887c977fb",
+          "run": "learn",
+          "evidence": "6a8da52e920664ef15b3c36c0edb24e27e6604bb2dc2f6c7c1f1f5076ff28ee9"
+        }
+      ],
+      "plan": "1241626eb8ca542931d74f9ac0f6b294e791ff041ab106789b514331e74c9830",
+      "holdout": [
+        "22d5925ed64680ab5f3f6de713645a3d72cae7a9506b8a55a0d4fe950737711b",
+        "317b32c143692b9939c197f6a5df54f9698df9a4882fe8bf19608968662be4fa"
+      ]
+    },
+    "review": {
+      "learning": "1",
+      "kind": "review",
+      "change": "28daea707a5694e11c59c17fb45204493200529064db834d21151580b272a743",
+      "reviewer": "inspector",
+      "report": "8fad3e916b98df98caa7f0e95f9920cc0b3fc997b0518b6490157602bb072af8",
+      "trials": [
+        {
+          "group": "22d5925ed64680ab5f3f6de713645a3d72cae7a9506b8a55a0d4fe950737711b",
+          "before": {
+            "run": "heavy.1",
+            "evidence": "5d2bce9a47618228f6ea5bdb44c2baa85aa205f62709f06f11b3359f9a3d59ef"
+          },
+          "after": {
+            "run": "heavy.2",
+            "evidence": "b0a3c6430bf3da73c5332157bf7147b7f7717a7f853dca0f3900b8fc3f73d60d"
+          },
+          "finding": "pass"
+        },
+        {
+          "group": "317b32c143692b9939c197f6a5df54f9698df9a4882fe8bf19608968662be4fa",
+          "before": {
+            "run": "normal.1",
+            "evidence": "efff0f483e5a4897325833c0b0f2323e85a41c3927a93c6d95381673c059bff1"
+          },
+          "after": {
+            "run": "normal.2",
+            "evidence": "adc4a583651a9a65efd3cc743b1aa02b846a721ba2e85f36e1062f092737990a"
+          },
+          "finding": "pass"
+        }
+      ]
+    },
+    "promote": {
+      "learning": "1",
+      "kind": "selection",
+      "subject": "dock",
+      "world": "simulation",
+      "domain": "c0d9368cde83385230f01526b95c4b0ead6ede5095b2062c315f37c8ac9096a3",
+      "previous": "a77925693e97092582d88c4c9f2ec9f0f0ed9bca43af50be96a8358ebd810f1b",
+      "action": "promote",
+      "release_id": "776207343077d4d6ee64a0bbf95d493cc0dfa906997f173b2bd35aef1434547d",
+      "review": "f94b5909b6ef1ccf661018e71851a4b662f1cfb166ac1cbe985df2a3cb1c1b3a",
+      "actor": "operator",
+      "reason": "0e7e317ecc2fc60ae795750e021f99584b90e41c7ad19c88db6d98cc62c23817"
+    },
+    "rollback": {
+      "learning": "1",
+      "kind": "selection",
+      "subject": "dock",
+      "world": "simulation",
+      "domain": "c0d9368cde83385230f01526b95c4b0ead6ede5095b2062c315f37c8ac9096a3",
+      "previous": "2925ed7833dbbef35a10a826c74999fef06f3b34e54b25ab3288959187404174",
+      "action": "rollback",
+      "release_id": "101a8120f9afb1ac1cc2a339b64ccc79b0c412fb1ca15d4d5c12705fab777a3f",
+      "review": null,
+      "actor": "operator",
+      "reason": "3c482346f375027677fa8a0d6830a32714d4f13f9e94c2d9e215e0ac205ad4e5"
+    }
+  },
+  "accepted": {
+    "seed": "a77925693e97092582d88c4c9f2ec9f0f0ed9bca43af50be96a8358ebd810f1b",
+    "promote": "2925ed7833dbbef35a10a826c74999fef06f3b34e54b25ab3288959187404174",
+    "rollback": "2031e142a1c6b9273b8cf8173adb381a2cdf067796af90b7ef0f0ba94d7fb49b"
+  },
+  "cases": [
+    ["M-01","Initial trusted choice","seed",{},null],
+    ["M-02","Learn a local memory without changing skill code","promote",{},null],
+    ["M-03","Rollback appends a selection","rollback",{},null],
+    ["M-04","A failed old capability outweighs improvement","promote",{"review.trials.1.finding":"fail"},"regression"],
+    ["M-05","Missing independent confirmation","promote",{"review.trials.0.finding":"unknown"},"insufficient_evidence"],
+    ["M-06","Reused practice condition with a new run ID","promote",{
+      "change.holdout.0":"ada750e3f8464e9e1fd6a882b1a3b46cad39a1876c3fb7b85abe47a887c977fb",
+      "review.trials.0.group":"ada750e3f8464e9e1fd6a882b1a3b46cad39a1876c3fb7b85abe47a887c977fb"
+    },"invalid_split"],
+    ["M-07","Reused practice run","promote",{"review.trials.1.after.run":"learn"},"invalid_split"],
+    ["M-08","Reused evidence with a different run","promote",{"review.trials.1.after.evidence":"efff0f483e5a4897325833c0b0f2323e85a41c3927a93c6d95381673c059bff1"},"invalid_split"],
+    ["M-09","A missing group cannot be skipped","promote",{"review.trials.1":"$delete"},"invalid_split"],
+    ["M-10","Same author and reviewer","promote",{"review.reviewer":"provider"},"wrong_review"],
+    ["M-11","Review applied to a different update","promote",{"review.change":"5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6"},"wrong_review"],
+    ["M-12","Undeclared monitor change","promote",{"candidate.artifacts.monitor":"5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6"},"wrong_lineage"],
+    ["M-13","Relaxed acceptance criterion","promote",{"candidate.contract.criterion":"station.easy"},"wrong_lineage"],
+    ["M-14","Incorrectly attributed change","promote",{"change.part":"arbiter"},"wrong_lineage"],
+    ["M-15","Stale choice even after return to identical baseline","promote",{"$after_rollback":true},"stale_selection"],
+    ["M-16","No automatic transfer to physical execution","promote",{"selection.world":"physical"},"wrong_domain"],
+    ["M-17","New scope needs its own qualification","promote",{"selection.domain":"5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6"},"wrong_domain"],
+    ["M-18","Rollback to a never-selected release","rollback",{"selection.release_id":"5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6"},"unavailable_rollback"],
+    ["M-19","Rollback to the current release","rollback",{"selection.release_id":"776207343077d4d6ee64a0bbf95d493cc0dfa906997f173b2bd35aef1434547d"},"unavailable_rollback"],
+    ["M-20","No implicit schema upgrade","seed",{"selection.learning":"2"},"invalid_learning"],
+    ["M-21","No extra authority in a change","promote",{"change.write":true},"invalid_learning"],
+    ["M-22","Broken prior chain","rollback",{"history.1.previous":"5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6"},"stale_selection"],
+    ["M-23","An empty comparison cannot pass by vacuity","promote",{"change.holdout":[],"review.trials":[]},"invalid_split"],
+    ["M-24","No replacement of the initial selection","seed",{"$after_rollback":true},"stale_selection"],
+    ["M-25","A changed review needs a new decision","promote",{"selection.review":"5e0cf7bd1dfa3831788b0cf6dedcdd228fba6f34dc238d371e746567e80bc7b6"},"wrong_review"],
+    ["M-26","Failure takes precedence over unknown","promote",{"review.trials.0.finding":"fail","review.trials.1.finding":"unknown"},"regression"],
+    ["M-27","No promotion without practice evidence","promote",{"change.practice":[]},"invalid_split"],
+    ["M-28","Duplicate holdout group","promote",{"change.holdout.0":"ada750e3f8464e9e1fd6a882b1a3b46cad39a1876c3fb7b85abe47a887c977fb","change.holdout.1":"ada750e3f8464e9e1fd6a882b1a3b46cad39a1876c3fb7b85abe47a887c977fb"},"invalid_split"]
+  ]
+}

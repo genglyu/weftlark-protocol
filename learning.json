@@ -1,0 +1,15 @@
+{
+  "learning": "1",
+  "input": ["history", "selection", "base", "candidate", "change", "review"],
+  "selection": ["learning", "kind", "subject", "world", "domain", "previous", "action", "release_id", "review", "actor", "reason"],
+  "change": ["learning", "kind", "parent", "candidate", "part", "author", "method", "practice", "plan", "holdout"],
+  "practice": ["group", "run", "evidence"],
+  "review": ["learning", "kind", "change", "reviewer", "report", "trials"],
+  "trial": ["group", "before", "after", "finding"],
+  "observation": ["run", "evidence"],
+  "action": ["seed", "promote", "rollback"],
+  "part": ["skill", "memory", "model", "planner", "arbiter"],
+  "finding": ["pass", "fail", "unknown"],
+  "output": ["error", "accepted"],
+  "errors": ["invalid_learning", "stale_selection", "wrong_domain", "unavailable_rollback", "wrong_lineage", "wrong_review", "invalid_split", "regression", "insufficient_evidence"]
+}

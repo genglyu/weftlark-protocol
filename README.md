@@ -13,6 +13,8 @@ python3 -B conformance.py --lock --case L-01 --emit
 python3 -B conformance.py --lock -- ./my-preflight
 ```
 
+[学习记录 Learning 1](LEARNING.md)跟踪经验怎样改变默认行为。它把候选、独立复测和采纳或回退分开，允许保留多条探索分支。Git 是可选存储。用 `python3 -B conformance.py --learning --list` 查看选择与回滚案例。
+
 此仓库只发布规范及符合性材料。[官方推荐框架](https://github.com/genglyu/weftlark-framework)是一个使用方。其他实现可以独立读取本仓库，不需要安装官方框架。两个私有仓库分别控制读取权限。
 
 ## 从一个可复核的分歧开始
