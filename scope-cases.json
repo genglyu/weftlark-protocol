@@ -1,0 +1,17 @@
+{
+  "receiver":{"scope":"1","world":"simulation","run":"trial.1"},
+  "cases":[
+    {"id":"S-01","description":"A complete local simulation receipt is labelled as such","base":"C1-01","before":[]},
+    {"id":"S-02","description":"A different execution world cannot take over or attest","base":"C1-01","before":[["grant",{"world":"physical"},"wrong_world"],["c1",{"world":"physical"},"wrong_world"],["effect",{"world":"physical"},"wrong_world"],["verify",{"world":"physical"},"wrong_world"]]},
+    {"id":"S-03","description":"Fencing applies even when task, generation, context and clock match","base":"C1-01","before":[["o1",{"run":"trial.0"},"wrong_run"],["c1",{"run":"trial.0"},"wrong_run"],["effect",{"run":"trial.0"},"wrong_run"],["exit",{"run":"trial.0"},"wrong_run"]]},
+    {"id":"S-04","description":"Predictions are limited to advice","base":"C2-01","before":[["o1",{"source":"forecast"},"wrong_source"],["resume",{"source":"forecast"},"wrong_source"],["p2",{"source":"forecast"},"wrong_source"],["effect",{"source":"forecast"},"wrong_source"],["verify",{"source":"forecast"},"wrong_source"]]},
+    {"id":"S-05","description":"Privileged state belongs to external scoring only","base":"C1-01","before":[["o1",{"source":"truth"},"wrong_source"],["p1",{"source":"truth"},"wrong_source"],["verify",{"source":"truth"},"wrong_source"]]},
+    {"id":"S-06","description":"An archive can neither write nor acknowledge","base":"C1-01","before":[["c1",{"source":"replay"},"wrong_source"],["ack",{"source":"replay"},"wrong_source"],["exit",{"source":"replay"},"wrong_source"]]},
+    {"id":"S-07","description":"Refuse unbound or malformed envelope before clock advancement","base":"C1-01","before":[["config",{"scope":"2"},"unsupported_scope"],["config",{"world":"unknown"},"invalid_scope"],["grant",{"run":""},"invalid_scope"],["o1",{"source":"invented"},"invalid_scope"],["p1",{"extra":1},"invalid_scope"],["o1",{"run":"trial.0","event":{"op":"tick","v":"0.1","at_ns":"180","resource":"R","by":"platform"}},"wrong_run"]]},
+    {"id":"S-08","description":"A well scoped device acknowledgement cannot prove completion","base":"C4-01","before":[["ack",{"source":"measurement"},"wrong_source"],["verify",{"source":"receipt"},"wrong_source"]]},
+    {"id":"S-09","description":"The local channel cannot submit measurements or grades","base":"C4-03","before":[["violate",{"source":"local"},"wrong_source"],["effect2",{"source":"local"},"wrong_source"],["verify2",{"source":"local"},"wrong_source"]]},
+    {"id":"S-10","description":"The same request cannot be answered by an old simulator","base":"C2-01","before":[["reply",{"run":"trial.0"},"wrong_run"],["reply",{"source":"local"},"wrong_source"],["o2",{"world":"physical","source":"forecast","run":"trial.0"},"wrong_world"]]},
+    {"id":"S-11","description":"A bare event is never an implicit scoped grant","base":"C1-01","before":[["config",{"event":null},"invalid_scope"],["grant",{"scope":1},"invalid_scope"],["c1",{"run":"bad name"},"invalid_scope"],["verify",{"source":null},"invalid_scope"]]},
+    {"id":"S-12","description":"Base rejections preserve their own status and original cause","base":"C3-01","before":[["revoke",{"source":"replay"},"wrong_source"]]}
+  ]
+}

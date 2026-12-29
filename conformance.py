@@ -142,7 +142,52 @@ def traces():
         raise ValueError("operations missing from the suite")
 
 
-def check(command, inputs, outputs, timeout):
+def scoped_traces():
+    spec, vectors = read("scope.json"), read("scope-cases.json")
+    table = read("suite.json")
+    receiver = vectors["receiver"]
+    by_op = {op: name for name, ops in spec["sources"].items() for op in ops}
+    if (
+        by_op.keys() != WIRE["operations"].keys()
+        or sum(map(len, spec["sources"].values())) != len(by_op)
+        or spec["base"] != WIRE["version"]
+        or receiver["scope"] != spec["scope"]
+    ):
+        raise ValueError("scope and base wire definitions disagree")
+    names = {case["id"]: [step[0] for step in case["steps"]] for case in table["cases"]}
+    baseline = {key: (incoming, expected) for key, _, incoming, expected in traces()}
+    seen = set()
+    for case in vectors["cases"]:
+        key = case["base"]
+        if case["id"] in seen:
+            raise ValueError("duplicate scope case")
+        seen.add(case["id"])
+        inputs, outputs = [], []
+        for name, raw, result in zip(names[key], *baseline[key], strict=True):
+            event = load(raw)
+            packet = dict(receiver, source=by_op[event["op"]], event=event)
+            for trigger, changes, error in case["before"]:
+                if names[key].count(trigger) != 1 or error not in spec["errors"]:
+                    raise ValueError(f"invalid injection {case['id']} {trigger}")
+                if name == trigger:
+                    inputs.append(dump(packet | changes))
+                    outputs.append(dict(receiver, error=error, result=None))
+            inputs.append(dump(packet))
+            outputs.append(dict(receiver, error=None, result=result))
+        yield case["id"], case["description"], inputs, outputs
+
+
+def valid_output(obj, scoped):
+    if scoped:
+        if not isinstance(obj, dict):
+            return False
+        if obj.get("error") is not None:
+            return obj.get("result") is None
+        obj = obj.get("result")
+    return record(WIRE["result"], obj)
+
+
+def check(command, inputs, outputs, timeout, scoped=False):
     proc = subprocess.run(
         command,
         input="\n".join(inputs) + "\n",
@@ -158,7 +203,7 @@ def check(command, inputs, outputs, timeout):
         raise ValueError(f"got {len(lines)} replies, expected {len(outputs)}")
     for n, (line, want) in enumerate(zip(lines, outputs, strict=True), start=1):
         got = load(line)
-        if not record(WIRE["result"], got) or got != want:
+        if not valid_output(got, scoped) or got != want:
             raise ValueError(
                 f"step {n}\n  input {inputs[n - 1]}\n  want  {dump(want)}\n  got   {line[:500]}"
             )
@@ -172,6 +217,9 @@ def main():
     action.add_argument("--expect", action="store_true", help="print replies for one case")
     action.add_argument("--lint", action="store_true", help="check the corpus only")
     parser.add_argument("--case", help="one case ID, e.g. C2-01")
+    parser.add_argument(
+        "--scope", action="store_true", help="test Scope 1 (simulation, trial.1)"
+    )
     parser.add_argument("--timeout", type=float, default=10, help="seconds per trace")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="-- adapter [args ...]")
     args = parser.parse_args()
@@ -180,7 +228,8 @@ def main():
         parser.error("--emit and --expect require --case")
     if not (args.emit or args.expect or args.list or args.lint or cmd):
         parser.error("supply an adapter after --")
-    selected = [trace for trace in traces() if args.case in (None, trace[0])]
+    suite = scoped_traces() if args.scope else traces()
+    selected = [trace for trace in suite if args.case in (None, trace[0])]
     if not selected:
         parser.error("no such case")
     failures = 0
@@ -193,7 +242,7 @@ def main():
             print(*(dump(obj) for obj in outputs), sep="\n")
         elif not args.lint:
             try:
-                check(cmd, inputs, outputs, args.timeout)
+                check(cmd, inputs, outputs, args.timeout, args.scope)
             except (ValueError, subprocess.TimeoutExpired, OSError) as exc:
                 failures += 1
                 print(f"FAIL {name} {exc}", file=sys.stderr)
@@ -201,8 +250,9 @@ def main():
         count = len(selected)
         events = sum(len(case[2]) for case in selected)
         label = "well-formed" if args.lint else "passed"
+        profile = " Scope 1" if args.scope else ""
         print(
-            f"Weftlark {WIRE['version']}  {count - failures}/{count} cases {label}, {events} events"
+            f"Weftlark {WIRE['version']}{profile}  {count - failures}/{count} cases {label}, {events} events"
         )
     return int(bool(failures))
 

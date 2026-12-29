@@ -1,0 +1,17 @@
+{
+  "scope": "1",
+  "base": "0.1",
+  "input": ["scope", "world", "run", "source", "event"],
+  "output": ["scope", "world", "run", "error", "result"],
+  "worlds": ["simulation", "physical"],
+  "sources": {
+    "local": ["configure", "tick", "veto", "reconnect", "context", "delegate", "ask", "resume", "propose", "commit", "finish", "revoke", "exit"],
+    "measurement": ["observe", "effect"],
+    "forecast": ["advise"],
+    "receipt": ["ack"],
+    "assessment": ["verify", "violation"],
+    "truth": [],
+    "replay": []
+  },
+  "errors": ["invalid_scope", "unsupported_scope", "wrong_world", "wrong_run", "wrong_source"]
+}

@@ -19,6 +19,20 @@ class RunnerTests(unittest.TestCase):
         self.assertTrue(any(r["write"] for r in self.cases["C1-01"][1]))
         self.assertEqual(self.cases["C1-01"][1][-1]["outcome"], "success")
 
+    def test_scope_preserves_the_base_trace_and_labels_rejections(self):
+        cases = {k: (ins, outs) for k, _, ins, outs in c.scoped_traces()}
+        spec = c.read("scope-cases.json")
+        for case in spec["cases"]:
+            inputs, outputs = cases[case["id"]]
+            original, expected = self.cases[case["base"]]
+            self.assertEqual(len(inputs), len(original) + len(case["before"]))
+            self.assertEqual([r["result"] for r in outputs if r["error"] is None], expected)
+            for r in outputs:
+                self.assertEqual(r["run"], spec["receiver"]["run"])
+                self.assertEqual(r["world"], spec["receiver"]["world"])
+                if r["error"] is not None:
+                    self.assertIsNone(r["result"])
+
     def test_matched_pair_uses_the_same_advice(self):
         def reply(name):
             return [line for line in self.cases[name][0] if c.load(line)["op"] == "advise"]
