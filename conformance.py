@@ -304,6 +304,13 @@ def forecast_traces():
         yield name, description, [line], [{"error": error, "stage": stage, "hint": hint}]
 
 
+def collective_traces():
+    """Collective 1 extends a Learning 1 promotion with target and source records."""
+    from collective_vectors import vectors
+
+    yield from vectors(read, _id, _patch, dump)
+
+
 def lock_traces():
     """Expand the independent preflight cases without running a lock implementation."""
     spec, vectors = read("lock.json"), read("lock-cases.json")
@@ -375,6 +382,7 @@ def main():
     profile.add_argument("--lock", action="store_true", help="test Lock 1 preflight")
     profile.add_argument("--learning", action="store_true", help="test Learning 1 choices")
     profile.add_argument("--forecast", action="store_true", help="test Forecast 1 advice")
+    profile.add_argument("--collective", action="store_true", help="test Collective 1 sharing")
     parser.add_argument("--timeout", type=float, default=10, help="seconds per trace")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="-- adapter [args ...]")
     args = parser.parse_args()
@@ -385,6 +393,8 @@ def main():
         parser.error("supply an adapter after --")
     if args.forecast:
         suite, label = forecast_traces(), " Forecast 1"
+    elif args.collective:
+        suite, label = collective_traces(), " Collective 1"
     elif args.learning:
         suite, label = learning_traces(), " Learning 1"
     elif args.lock:
@@ -406,7 +416,8 @@ def main():
             print(*(dump(obj) for obj in outputs), sep="\n")
         elif not args.lint:
             try:
-                check(cmd, inputs, outputs, args.timeout, args.scope, args.lock or args.learning or args.forecast)
+                offline = args.lock or args.learning or args.forecast or args.collective
+                check(cmd, inputs, outputs, args.timeout, args.scope, offline)
             except (ValueError, subprocess.TimeoutExpired, OSError) as exc:
                 failures += 1
                 print(f"FAIL {name} {exc}", file=sys.stderr)

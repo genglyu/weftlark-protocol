@@ -1,0 +1,18 @@
+{
+  "collective": "1",
+  "learning": "1",
+  "base": "0.2",
+  "input": ["collective", "decision", "context", "base_unit", "unit", "method", "origins", "evidence"],
+  "context": ["subject", "world", "domain", "interface", "structure", "adapter", "calibration", "members"],
+  "member": ["role", "selection", "context"],
+  "unit": ["collective", "context", "portable", "local"],
+  "method": ["collective", "kind", "algorithm", "sources", "ancestor", "resolve"],
+  "ancestor": ["selection", "portable"],
+  "kind": ["local", "transfer", "merge"],
+  "source": ["origin", "relation", "mapping"],
+  "relation": ["same", "mirror", "adapt"],
+  "origin": ["selection", "release", "context", "unit"],
+  "evidence": ["run", "group", "context", "release_id", "trace", "joint"],
+  "output": ["error", "accepted"],
+  "errors": ["invalid_collective", "wrong_context", "wrong_origin", "incompatible_interface", "wrong_method", "merge_required", "unresolved_conflict", "wrong_merge", "wrong_evidence", "missing_joint"]
+}
