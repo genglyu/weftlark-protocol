@@ -1,0 +1,33 @@
+{
+  "separate": {
+    "interface":"station.start","revision":"1","mode":"ready_then_send","frame":"station",
+    "unit":"edge","result":"per_member","on_loss":"block_and_account",
+    "trigger":"distinct_outputs_after_ready","partial":"possible","evidence":"one_write_record_per_endpoint"
+  },
+  "common": {
+    "interface":"station.start","revision":"1","mode":"shared_edge","frame":"station",
+    "unit":"edge","result":"one_trigger","on_loss":"block_and_account",
+    "trigger":"one_writer_with_continuous_interlock","partial":"forbidden_at_signal",
+    "evidence":"trigger_record_and_per_member_effects"
+  },
+  "conditions": {
+    "ready": {
+      "interface":"member.ready","revision":"1","mode":"observe","frame":"station",
+      "unit":"status","result":"sampled_condition","on_loss":"veto","limits":{"lane":"index"}
+    },
+    "clock": {
+      "interface":"clock.mapping","revision":"1","mode":"monitor","frame":"station",
+      "unit":"ns","result":"bounded_conversion","on_loss":"invalidate_mapping"
+    }
+  },
+  "exit": {
+    "members": {
+      "A":"endpoint_exited","B":"endpoint_exited",
+      "station":"writer_drained","time.observer":"retired_input"
+    },
+    "claims": {
+      "link.A":"channel_drained","link.B":"channel_drained",
+      "latch":"trigger_idle","site":"physical_clear"
+    }
+  }
+}

@@ -59,6 +59,8 @@
 
 ## 4　怎样声明支持
 
+[联合工位示例](JOINT.md)分开核对只读依赖已停用、写入端排空、通道清理、触发器复位和物理清场。核实到的是哪一项，就只能记作哪一项。单次成功的回放不能代替原件检查。
+
 ```sh
 python3 -B conformance.py --membership --list
 python3 -B conformance.py --membership --case MEM-01 --emit

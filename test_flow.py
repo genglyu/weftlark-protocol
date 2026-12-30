@@ -36,7 +36,7 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(*advice)
 
     def test_cited_files_and_examples_exist(self):
-        for page in ("FLOW.md", "PROGRAMS.md", "PROGRAM_SOURCES.md"):
+        for page in ("FLOW.md", "PROGRAMS.md", "PROGRAM_SOURCES.md", "JOINT.md"):
             for path in re.findall(r"\]\(([^)#]+)", (ROOT / page).read_text(encoding="utf-8")):
                 if not path.startswith("https://"):
                     self.assertTrue((ROOT / path).is_file(), (page, path))
@@ -45,3 +45,14 @@ class FlowTests(unittest.TestCase):
         cited = set(re.findall(r"`([A-Z][A-Z0-9]*-[0-9]+)`", GUIDE))
         self.assertIn("MEM-01", cited)
         self.assertFalse(cited - names)
+
+    def test_shared_trigger_requires_a_different_port(self):
+        ports = conformance.read("joint-ports.json")
+        shared, separate = ports["common"], ports["separate"]
+        self.assertEqual(shared["interface"], separate["interface"])
+        self.assertNotEqual(shared["result"], separate["result"])
+        self.assertNotEqual(conformance._id(shared), conformance._id(separate))
+        for port in (shared, separate, *ports["conditions"].values()):
+            self.assertTrue(set(conformance.read("capability.json")["port"]) - {"schema"} <= port.keys())
+        self.assertEqual(ports["exit"]["members"]["time.observer"], "retired_input")
+        self.assertEqual(ports["exit"]["claims"]["site"], "physical_clear")
