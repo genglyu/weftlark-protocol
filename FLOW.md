@@ -152,6 +152,8 @@ sequenceDiagram
 
 ## 六　推演、经验和肌肉记忆怎样回来
 
+参见[用代码演进技能](PROGRAMS.md)，了解如何把搜索和后续执行分开，保留局部可检查的策略。
+
 ```mermaid
 flowchart TB
   Snapshot["当时的观测、假设与版本"] -->|问题与预算| Sim["隔离的推演分支"]

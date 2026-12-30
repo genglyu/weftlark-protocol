@@ -36,8 +36,10 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(*advice)
 
     def test_cited_files_and_examples_exist(self):
-        for path in re.findall(r"\]\(([^)#]+)\)", GUIDE):
-            self.assertTrue((ROOT / path).is_file(), path)
+        for page in ("FLOW.md", "PROGRAMS.md", "PROGRAM_SOURCES.md"):
+            for path in re.findall(r"\]\(([^)#]+)", (ROOT / page).read_text(encoding="utf-8")):
+                if not path.startswith("https://"):
+                    self.assertTrue((ROOT / path).is_file(), (page, path))
         names = {row[0] for traces in (conformance.traces, conformance.membership_traces)
                  for row in traces()}
         cited = set(re.findall(r"`([A-Z][A-Z0-9]*-[0-9]+)`", GUIDE))
