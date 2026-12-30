@@ -1,0 +1,31 @@
+{
+  "input":{"intent":"intent","first":"check","actual":"actual|null","watch":"check[]"},
+  "intent":{
+    "use":"1","pin":"digest","plan":"digest","membership":"digest|null",
+    "run":"token","member":"token","resource":"token","task":"token",
+    "generation":"positive","seq":"positive","action":"digest","epoch":"positive",
+    "clock":"token","clock_epoch":"positive","accepted_ns":"ns","expires_ns":"ns",
+    "deadline_ns":"ns","plan_until_ns":"ns","tick_ns":"ns","watch_ns":"ns",
+    "requirements":"map<requirement>"
+  },
+  "requirement":{"phase":"entry|continuous","source":"token","clock":"token","epoch":"positive","mapping":"digest","ttl_ns":"ns"},
+  "check":{"at_ns":"ns","current":"digest|null","authority":"grade","bound_ns":"ns|null","facts":"map<fact>"},
+  "fact":{
+    "sample":"positive","evidence":"digest","mapping":"digest|null","lower_ns":"ns|null","upper_ns":"ns|null",
+    "arrived_ns":"ns","until_ns":"ns","state":"grade"
+  },
+  "actual":{"intent":"digest","proof":"digest","written":"bool","at_ns":"ns|null","intact":"grade"},
+  "output":{"error":"invalid_use|null","first":"decision|null","actual":"report|null","watch":"decision[]|null"},
+  "decision":{"open":"bool","verdict":"grade","reason":"reason","condition":"token|null","next_ns":"ns|null"},
+  "report":{"state":"written|withheld|unknown","reason":"write_reason"},
+  "reasons":{
+    "pass":["ok"],
+    "unknown":["unbound","authority_unknown","unbounded","missing","untrusted_time","unavailable","unproved"],
+    "fail":["inactive","clock_regression","closed","replaced","revoked","gap","expired","replay","blocked","stale"]
+  },
+  "write_reasons":{
+    "unknown":["unobserved","unrelated"],
+    "withheld":["withheld"],
+    "written":["confirmed","denied","untimed","outside_bound","interrupted","unverified"]
+  }
+}

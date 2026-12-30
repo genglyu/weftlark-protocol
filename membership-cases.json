@@ -1,0 +1,259 @@
+{
+  "scope": {
+    "membership": "1",
+    "world": "simulation",
+    "run": "plant",
+    "owner": "line",
+    "clock": "local",
+    "clock_epoch": 7
+  },
+  "selections": {
+    "pair": {
+      "job": "pair",
+      "plan": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "members": {
+        "A": {
+          "incarnation": 1,
+          "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "B": {
+          "incarnation": 1,
+          "manifest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "claims": [
+        "base.A",
+        "base.B",
+        "dock"
+      ],
+      "until_ns": "100"
+    },
+    "other": {
+      "job": "other",
+      "plan": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "members": {
+        "C": {
+          "incarnation": 1,
+          "manifest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "claims": [
+        "base.C"
+      ],
+      "until_ns": "100"
+    },
+    "retry": {
+      "job": "retry",
+      "plan": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "members": {
+        "A": {
+          "incarnation": 2,
+          "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "B": {
+          "incarnation": 1,
+          "manifest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "claims": [
+        "base.A",
+        "base.B",
+        "dock"
+      ],
+      "until_ns": "100"
+    },
+    "read": {
+      "job": "read",
+      "plan": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "members": {
+        "B": {
+          "incarnation": 1,
+          "manifest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "claims": [],
+      "until_ns": "60"
+    }
+  },
+  "events": {
+    "+A": {
+      "op": "join",
+      "member": "A",
+      "incarnation": 1,
+      "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "until_ns": "70"
+    },
+    "-A": {
+      "op": "leave",
+      "member": "A",
+      "incarnation": 1
+    },
+    "+B": {
+      "op": "join",
+      "member": "B",
+      "incarnation": 1,
+      "manifest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "until_ns": "120"
+    },
+    "-B": {
+      "op": "leave",
+      "member": "B",
+      "incarnation": 1
+    },
+    "+C": {
+      "op": "join",
+      "member": "C",
+      "incarnation": 1,
+      "manifest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "until_ns": "120"
+    },
+    "-C": {
+      "op": "leave",
+      "member": "C",
+      "incarnation": 1
+    },
+    "+A2": {
+      "op": "join",
+      "member": "A",
+      "incarnation": 2,
+      "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "until_ns": "120"
+    },
+    "-A2": {
+      "op": "leave",
+      "member": "A",
+      "incarnation": 2
+    },
+    "extend": {
+      "op": "renew",
+      "member": "A",
+      "incarnation": 1,
+      "until_ns": "150"
+    },
+    "pause": {
+      "op": "drain",
+      "member": "A",
+      "incarnation": 1
+    },
+    "tick": {
+      "op": "tick"
+    },
+    "clear": {
+      "op": "release",
+      "job": "pair",
+      "sampled_ns": "21",
+      "until_ns": "90",
+      "members": {
+        "A": "1111111111111111111111111111111111111111111111111111111111111111",
+        "B": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "claims": {
+        "base.A": "3333333333333333333333333333333333333333333333333333333333333333",
+        "base.B": "4444444444444444444444444444444444444444444444444444444444444444",
+        "dock": "5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      "clear": "pass"
+    },
+    "pair": {
+      "op": "bind",
+      "selection": "pair"
+    },
+    "?pair": {
+      "op": "check",
+      "job": "pair"
+    },
+    "!pair": {
+      "op": "retire",
+      "job": "pair"
+    },
+    "other": {
+      "op": "bind",
+      "selection": "other"
+    },
+    "?other": {
+      "op": "check",
+      "job": "other"
+    },
+    "!other": {
+      "op": "retire",
+      "job": "other"
+    },
+    "retry": {
+      "op": "bind",
+      "selection": "retry"
+    },
+    "?retry": {
+      "op": "check",
+      "job": "retry"
+    },
+    "!retry": {
+      "op": "retire",
+      "job": "retry"
+    },
+    "read": {
+      "op": "bind",
+      "selection": "read"
+    },
+    "?read": {
+      "op": "check",
+      "job": "read"
+    },
+    "!read": {
+      "op": "retire",
+      "job": "read"
+    }
+  },
+  "cases":[
+    ["MEM-01","Independent work continues after departure and re-entry",[["+A",1],["+B",2],["pair",3,70],["+C",4],["other",5,100],["?pair",6,70],["-A",20,"ok","pair"],["?pair",20,"retiring"],["+A2",21],["retry",22,"busy"],["?other",22,100],["clear",23],["retry",24,100],["?pair",25,"unrelated"]],{},{"available":{"A":2,"B":1,"C":1},"active":["other","retry"],"retiring":[]}],
+    ["MEM-02","No members",[["pair",0,"unavailable"],["tick",1]],{},{"available":{},"active":[],"retiring":[]}],
+    ["MEM-03","Adding a peer leaves the current job alone",[["+A",1],["+B",2],["pair",3,70],["+C",4],["?pair",5,70]],{},{"available":{"A":1,"B":1,"C":1},"active":["pair"],"retiring":[]}],
+    ["MEM-04","Draining finishes old work, blocks new binding and renewal",[["+A",1],["+B",2],["pause",2],["pair",3,"unavailable"],["extend",4,"draining"]],{},{"available":{"B":1},"active":[],"retiring":[]}],
+    ["MEM-05","Active job survives drain only until its original lease",[["+A",1],["+B",2],["pair",3,70],["pause",4],["?pair",69,70],["?pair",70,"retiring","pair"]],{},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-06","Lease renewal cannot extend the job",[["+A",1],["+B",2],["pair",3,70],["extend",69],["?pair",70,100],["tick",100,"ok","pair"]],{},{"available":{"A":1,"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-07","Renewal arriving at expiry loses",[["+A",1],["+B",2],["pair",3,70],["extend",70,"stale","pair"],["+A",71,"stale"]],{},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-08","Silence while a shared resource is held",[["+A",1],["+B",2],["pair",3,70],["tick",200,"ok","pair"],["tick",201]],{},{"available":{},"active":[],"retiring":["pair"]}],
+    ["MEM-09","Neither a duplicate nor a higher number can silently replace a live instance",[["+A",1],["+A",2,"stale"],["+A2",2,"present"]],{},{"available":{"A":1},"active":[],"retiring":[]}],
+    ["MEM-10","A stale leave cannot remove a replacement",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["+A2",21],["-A",22,"stale"],["extend",23,"stale"],["?pair",24,"retiring"]],{},{"available":{"A":2,"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-11","Stale task plan after reconnection",[["+A",1],["+B",2],["-A",10],["+A2",11],["pair",12,"unavailable"]],{},{"available":{"A":2,"B":1},"active":[],"retiring":[]}],
+    ["MEM-12","Reinstalled content under the expected name",[["+A",1],["+B",2],["pair",3,"unavailable"]],{"selections.pair.members.A.manifest":"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"},{"available":{"A":1,"B":1},"active":[],"retiring":[]}],
+    ["MEM-13","Duplicate bind and stale job id",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["+A2",21],["clear",22],["pair",25,"reused"]],{},{"available":{"A":2,"B":1},"active":[],"retiring":[]}],
+    ["MEM-14","Unexpired claims exclude a new job",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["+A2",21],["retry",22,"busy"]],{},{"available":{"A":2,"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-15","Explicit veto latches and blocks late renewal of the job",[["+A",1],["+B",2],["pair",3,70],["!pair",20,"ok","pair"],["!pair",21,"retiring"],["?pair",22,"retiring"]],{},{"available":{"A":1,"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-16","An active job cannot release claims",[["+A",1],["+B",2],["pair",3,70],["clear",22,"active"]],{},{"available":{"A":1,"B":1},"active":["pair"],"retiring":[]}],
+    ["MEM-17","A single member proof cannot clear a pair",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["clear",22,"incomplete"]],{"events.clear.members.B":"$delete"},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-18","Shared work area missing from clearance",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["clear",22,"incomplete"]],{"events.clear.claims.dock":"$delete"},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-19","The old roster must match exactly",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["+A2",21],["clear",22,"unrelated"]],{"events.clear.pin":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"},{"available":{"A":2,"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-20","Unknown clearance",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["clear",22,"unproved"]],{"events.clear.clear":"unknown"},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-21","Failed clearance",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["clear",22,"unproved"]],{"events.clear.clear":"fail"},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-22","Pre-barrier clearance",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["clear",22,"unproved"]],{"events.clear.sampled_ns":"19"},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-23","Same-instant proof",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["clear",22,"unproved"]],{"events.clear.sampled_ns":"20"},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-24","Late sample",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["clear",22,"unproved"]],{"events.clear.sampled_ns":"24"},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-25","Proof expired",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["clear",22,"unproved"]],{"events.clear.until_ns":"22"},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-26","Failed duplicate release",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"],["+A2",21],["clear",22],["clear",23,"unrelated"]],{},{"available":{"A":2,"B":1},"active":[],"retiring":[]}],
+    ["MEM-27","Old snapshot on a new execution clock",[["+A",1],["+B",2],["pair",3,70],["?pair",70,"wrong_scope"],["tick",4]],{"events.?pair.scope":"9999999999999999999999999999999999999999999999999999999999999999"},{"available":{"A":1,"B":1},"active":["pair"],"retiring":[]}],
+    ["MEM-28","Wrong selection scope",[["+A",1],["+B",2],["pair",3,"wrong_scope"]],{"selections.pair.scope":"9999999999999999999999999999999999999999999999999999999999999999"},{"available":{"A":1,"B":1},"active":[],"retiring":[]}],
+    ["MEM-29","Same-clock out-of-order records",[["+A",1],["+B",2],["pair",3,70],["-A",2,"clock_regression"],["?pair",4,70]],{},{"available":{"A":1,"B":1},"active":["pair"],"retiring":[]}],
+    ["MEM-30","Read dependency has no exclusive claims",[["+A",1],["+B",2],["pair",3,70],["read",4,60],["-B",20,"ok","pair read"]],{},{"available":{"A":1},"active":[],"retiring":["pair","read"]}],
+    ["MEM-31","Expired member lease",[["+A",70,"expired"]],{},{"available":{},"active":[],"retiring":[]}],
+    ["MEM-32","Expired task",[["+B",60],["read",60,"expired"]],{},{"available":{"B":1},"active":[],"retiring":[]}],
+    ["MEM-33","Duplicate heartbeats never move expiry",[["+A",1],["+B",2],["pair",3,70],["extend",4,"not_extended"]],{"events.extend.until_ns":"70"},{"available":{"A":1,"B":1},"active":["pair"],"retiring":[]}],
+    ["MEM-34","An old pin cannot veto another job",[["+A",1],["+B",2],["pair",3,70],["!pair",10,"unrelated"]],{"events.!pair.pin":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"},{"available":{"A":1,"B":1},"active":["pair"],"retiring":[]}],
+    ["MEM-35","A late operation processes expiry even when otherwise rejected",[["+A",1],["+B",2],["pair",3,70],["?other",71,"unrelated","pair"]],{},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-36","Lost member is retained until independently accounted for",[["+A",1],["+B",2],["pair",3,70],["-A",20,"ok","pair"]],{},{"available":{"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-37","Removed unselected member does not retire a pair",[["+A",1],["+B",2],["pair",3,70],["+C",4],["-C",5],["?pair",6,70]],{},{"available":{"A":1,"B":1},"active":["pair"],"retiring":[]}],
+    ["MEM-38","At the boundary, replace only with a fresh instance",[["+A",1],["+B",2],["pair",3,70],["+A2",70,"ok","pair"]],{},{"available":{"A":2,"B":1},"active":[],"retiring":["pair"]}],
+    ["MEM-39","Empty history",[],{},"invalid_membership"],
+    ["MEM-40","Old version",[["+A",1],["+B",2],["pair",3,70]],{"scope.membership":"0"},"invalid_membership"],
+    ["MEM-41","Boolean incarnation",[["+A",1],["+B",2],["pair",3,70]],{"events.+A.incarnation":true},"invalid_membership"],
+    ["MEM-42","Invalid lease",[["+A",1],["+B",2],["pair",3,70]],{"events.+A.until_ns":"01"},"invalid_membership"],
+    ["MEM-43","Duplicate claim",[["+A",1],["+B",2],["pair",3,70]],{"selections.pair.claims":["Q","Q"]},"invalid_membership"],
+    ["MEM-44","Out of order claims",[["+A",1],["+B",2],["pair",3,70]],{"selections.pair.claims":["Z","A"]},"invalid_membership"],
+    ["MEM-45","Empty membership",[["+A",1],["+B",2],["pair",3,70]],{"selections.pair.members":{}},"invalid_membership"],
+    ["MEM-46","Unknown field",[["+A",1],["+B",2],["pair",3,70]],{"events.+B.channel":"remote"},"invalid_membership"],
+    ["MEM-47","Extra operation",[["+A",1],["+B",2],["pair",3,70]],{"events.+A.op":"reboot"},"invalid_membership"],
+    ["MEM-48","Missing manifest",[["+A",1],["+B",2],["pair",3,70]],{"events.+B.manifest":"$delete"},"invalid_membership"],
+    ["MEM-49","Duplicate nested key",[["+A",1],["+B",2],["pair",3,70]],{"$raw":["\"incarnation\":1","\"incarnation\":1,\"incarnation\":1"]},"invalid_membership"],
+    ["MEM-50","Zero clock epoch",[["+A",1],["+B",2],["pair",3,70]],{"scope.clock_epoch":0},"invalid_membership"],
+    ["MEM-51","Overlong time",[["+A",1],["+B",2],["pair",3,70]],{"events.+A.until_ns":"9223372036854775808"},"invalid_membership"]
+  ]
+}

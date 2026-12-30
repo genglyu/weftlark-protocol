@@ -1,0 +1,16 @@
+{
+  "axis": {
+    "interface":"axis.increment","revision":"1","mode":"suggest","frame":"rail","unit":"mm","result":"delta","on_loss":"veto",
+    "role":"behavior","period_ns":"1000000","limits":{"station":"index"},
+    "request":{"job":"token","membership":"digest","member":"token","incarnation":"positive","generation":"positive","seq":"positive","sampled_ns":"ns","position_mm":"i32","goal_mm":"i32"},
+    "reply":{"request":"digest","delta_mm":"i32"},
+    "minimum_delta_mm":-3,"maximum_delta_mm":3,"entry_ttl_ns":"5000000","continuous_ttl_ns":"20000000",
+    "effect":"atomic_discrete_increment","assessment":"independent_position_readback"
+  },
+  "pair": {
+    "interface":"axis.pair","revision":"1","mode":"compose","frame":"rail","unit":"mm","result":"separate_writes","on_loss":"veto",
+    "role":"service","period_ns":"1000000",
+    "requires":{"first":{"interface":"axis.increment","station":1},"second":{"interface":"axis.increment","station":2}},
+    "shared":["handoff"],"assessment":"both_positions_and_site_evidence"
+  }
+}

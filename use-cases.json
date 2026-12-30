@@ -1,0 +1,206 @@
+{
+  "sample":{
+    "intent": {
+      "use": "1",
+      "pin": "1111111111111111111111111111111111111111111111111111111111111111",
+      "plan": "2222222222222222222222222222222222222222222222222222222222222222",
+      "membership": "3333333333333333333333333333333333333333333333333333333333333333",
+      "run": "trial",
+      "member": "A",
+      "resource": "base",
+      "task": "transfer",
+      "generation": 7,
+      "seq": 5,
+      "action": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "epoch": 3,
+      "clock": "exec",
+      "clock_epoch": 11,
+      "accepted_ns": "0",
+      "expires_ns": "80000000",
+      "deadline_ns": "90000000",
+      "plan_until_ns": "100000000",
+      "tick_ns": "1000000",
+      "watch_ns": "10000000",
+      "requirements": {
+        "heading": {
+          "phase": "entry",
+          "source": "pose",
+          "clock": "remote",
+          "epoch": 5,
+          "mapping": "4444444444444444444444444444444444444444444444444444444444444444",
+          "ttl_ns": "90000000"
+        },
+        "space": {
+          "phase": "continuous",
+          "source": "range",
+          "clock": "exec",
+          "epoch": 11,
+          "mapping": "5555555555555555555555555555555555555555555555555555555555555555",
+          "ttl_ns": "60000000"
+        }
+      }
+    },
+    "first": {
+      "at_ns": "40000000",
+      "authority": "pass",
+      "bound_ns": "1000000",
+      "facts": {
+        "heading": {
+          "sample": 15,
+          "evidence": "6666666666666666666666666666666666666666666666666666666666666666",
+          "mapping": "4444444444444444444444444444444444444444444444444444444444444444",
+          "lower_ns": "0",
+          "upper_ns": "0",
+          "arrived_ns": "0",
+          "until_ns": "41666667",
+          "state": "pass"
+        },
+        "space": {
+          "sample": 22,
+          "evidence": "7777777777777777777777777777777777777777777777777777777777777777",
+          "mapping": "5555555555555555555555555555555555555555555555555555555555555555",
+          "lower_ns": "0",
+          "upper_ns": "0",
+          "arrived_ns": "0",
+          "until_ns": "70000000",
+          "state": "pass"
+        }
+      }
+    },
+    "actual": {
+      "proof": "8888888888888888888888888888888888888888888888888888888888888888",
+      "written": true,
+      "at_ns": "41000000",
+      "intact": "pass"
+    },
+    "watch": [
+      {
+        "at_ns": "48000000",
+        "authority": "pass",
+        "bound_ns": "1000000",
+        "facts": {
+          "space": {
+            "sample": 22,
+            "evidence": "7777777777777777777777777777777777777777777777777777777777777777",
+            "mapping": "5555555555555555555555555555555555555555555555555555555555555555",
+            "lower_ns": "0",
+            "upper_ns": "0",
+            "arrived_ns": "0",
+            "until_ns": "70000000",
+            "state": "pass"
+          }
+        }
+      },
+      {
+        "at_ns": "55000000",
+        "authority": "pass",
+        "bound_ns": "1000000",
+        "facts": {
+          "space": {
+            "sample": 23,
+            "evidence": "9999999999999999999999999999999999999999999999999999999999999999",
+            "mapping": "5555555555555555555555555555555555555555555555555555555555555555",
+            "lower_ns": "54000000",
+            "upper_ns": "54000000",
+            "arrived_ns": "54000000",
+            "until_ns": "85000000",
+            "state": "pass"
+          }
+        }
+      },
+      {
+        "at_ns": "62000000",
+        "authority": "pass",
+        "bound_ns": "1000000",
+        "facts": {
+          "space": {
+            "sample": 23,
+            "evidence": "9999999999999999999999999999999999999999999999999999999999999999",
+            "mapping": "5555555555555555555555555555555555555555555555555555555555555555",
+            "lower_ns": "54000000",
+            "upper_ns": "54000000",
+            "arrived_ns": "54000000",
+            "until_ns": "85000000",
+            "state": "pass"
+          }
+        }
+      }
+    ]
+  },
+  "cases":[
+    ["USE-01","Entry expires after the write, continuous evidence is refreshed",{},[true,"50000000","confirmed","58000000","65000000","72000000"]],
+    ["USE-02","Last usable instant at zero delivery cost",{"first.at_ns":"41666666","first.bound_ns":"0","actual.at_ns":"41666666"},[true,"51666666","confirmed"]],
+    ["USE-03","One nanosecond of delivery cost reaches the pose boundary",{"first.at_ns":"41666666","first.bound_ns":"1","actual.at_ns":"41666666","actual.written":false},[true,"stale/heading","withheld"]],
+    ["USE-04","Geometry closed while the grant is still open",{"first.at_ns":"41666667","first.bound_ns":"0","actual.at_ns":"41666666","actual.written":false},[true,"stale/heading","withheld"]],
+    ["USE-05","Grant window is half open",{"first.at_ns":"80000000","actual.written":false},[false,"closed","withheld"]],
+    ["USE-06","Action cycle reaches the expiry",{"intent.expires_ns":"42000000","actual.written":false},[true,"expired","withheld"]],
+    ["USE-07","Plan lifetime covers too little",{"intent.plan_until_ns":"41999999","actual.written":false},[true,"expired","withheld"]],
+    ["USE-08","Cycle fits heading but not sustained clearance",{"first.facts.space.until_ns":"42000000","actual.written":false},[true,"stale/space","withheld"]],
+    ["USE-09","Use the source lower bound, not arrival or upper bound",{"intent.requirements.space.ttl_ns":"40000000","first.facts.space.lower_ns":"2000000","first.facts.space.upper_ns":"2200000","first.facts.space.arrived_ns":"38000000","actual.written":false},[true,"stale/space","withheld"]],
+    ["USE-10","Required source absent",{"first.facts.space":"$delete","actual.written":false},[true,"missing/space","withheld"]],
+    ["USE-11","No remote clock conversion",{"first.facts.heading.mapping":null,"first.facts.heading.lower_ns":null,"first.facts.heading.upper_ns":null,"actual.written":false},[true,"untrusted_time/heading","withheld"]],
+    ["USE-12","Different mapping version",{"first.facts.heading.mapping":"5555555555555555555555555555555555555555555555555555555555555555","actual.written":false},[true,"untrusted_time/heading","withheld"]],
+    ["USE-13","Frame not yet available",{"first.facts.heading.arrived_ns":"40000001","actual.written":false},[true,"unavailable/heading","withheld"]],
+    ["USE-14","Sample before grant",{"intent.accepted_ns":"1","actual.written":false},[true,"unavailable/heading","withheld"]],
+    ["USE-15","Unbounded delay",{"first.bound_ns":null,"actual.written":false},[true,"unbounded","withheld"]],
+    ["USE-16","No current membership",{"first.current":null,"actual.written":false},[true,"unbound","withheld"]],
+    ["USE-17","Different intent",{"first.current":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","actual.written":false},[true,"replaced","withheld"]],
+    ["USE-18","Revoked before first use",{"first.authority":"fail","actual.written":false},[true,"revoked","withheld"]],
+    ["USE-19","Authority missing",{"first.authority":"unknown","actual.written":false},[true,"authority_unknown","withheld"]],
+    ["USE-20","New obstacle",{"first.facts.space.state":"fail","actual.written":false},[true,"blocked/space","withheld"]],
+    ["USE-21","Insufficient evidence",{"first.facts.heading.state":"unknown","actual.written":false},[true,"unproved/heading","withheld"]],
+    ["USE-22","No writer record even if a receipt exists",{"actual":null},[true,"50000000","unobserved","inactive"]],
+    ["USE-23","Another writer's proof",{"actual.intent":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"},[true,"50000000","unrelated","inactive"]],
+    ["USE-24","Check passed but write was prevented",{"actual.written":false},[true,"50000000","withheld","inactive"]],
+    ["USE-25","Denied yet written, preserve the fact",{"first.authority":"fail"},[true,"revoked","denied","inactive"]],
+    ["USE-26","Write time unknown",{"actual.at_ns":null},[true,"50000000","untimed","inactive"]],
+    ["USE-27","Write occurred after the promised interval",{"actual.at_ns":"41000001"},[true,"50000000","outside_bound","inactive"]],
+    ["USE-28","Write occurred before final check",{"actual.at_ns":"39999999"},[true,"50000000","outside_bound"]],
+    ["USE-29","Interlock violated during delivery",{"actual.intact":"fail"},[true,"50000000","interrupted","inactive"]],
+    ["USE-30","No evidence for continued interlock",{"actual.intact":"unknown"},[true,"50000000","unverified","inactive"]],
+    ["USE-31","Monitor cannot heal a prior denial",{"watch.0.authority":"fail"},[true,"50000000","confirmed","revoked","inactive"]],
+    ["USE-32","Silence reached the watchdog boundary",{"watch.0.at_ns":"49000000"},[true,"50000000","confirmed","gap","inactive"]],
+    ["USE-33","Expired source, even after another check",{"watch.1.at_ns":"57000000","watch.1.bound_ns":"0","watch.1.facts.space":{"sample":22,"evidence":"7777777777777777777777777777777777777777777777777777777777777777","mapping":"5555555555555555555555555555555555555555555555555555555555555555","lower_ns":"0","upper_ns":"0","arrived_ns":"0","until_ns":"70000000","state":"pass"},"watch.2.at_ns":"59000000"},[true,"50000000","confirmed","58000000","60000000","gap"]],
+    ["USE-34","Fresh data cannot bridge a monitoring gap",{"watch.1.at_ns":"58000000"},[true,"50000000","confirmed","58000000","gap"]],
+    ["USE-35","Replayed sample with a newer stamp",{"watch.0.facts.space.lower_ns":"1","watch.0.facts.space.upper_ns":"1","watch.0.facts.space.arrived_ns":"1"},[true,"50000000","confirmed","replay/space"]],
+    ["USE-36","A duplicate cannot extend validity",{"watch.0.facts.space.until_ns":"70000001"},[true,"50000000","confirmed","replay/space"]],
+    ["USE-37","A duplicate may narrow the horizon",{"watch.0.facts.space.until_ns":"54000000"},[true,"50000000","confirmed","54000000","gap"]],
+    ["USE-38","A recycled sample cannot impersonate a fresh one",{"watch.1.facts.space.evidence":"7777777777777777777777777777777777777777777777777777777777777777"},[true,"50000000","confirmed","58000000","replay/space"]],
+    ["USE-39","Fresh number with old lower bound",{"watch.0.facts.space.sample":23,"watch.0.facts.space.evidence":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},[true,"50000000","confirmed","replay/space"]],
+    ["USE-40","Sequence moved backwards",{"watch.0.facts.space.sample":21},[true,"50000000","confirmed","replay/space"]],
+    ["USE-41","Clock regression",{"watch.0.at_ns":"40999999"},[true,"50000000","confirmed","clock_regression"]],
+    ["USE-42","Replacement cannot inherit a running action",{"watch.1.current":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},[true,"50000000","confirmed","58000000","replaced","inactive"]],
+    ["USE-43","Continuous condition lost",{"watch.0.facts.space.state":"fail"},[true,"50000000","confirmed","blocked/space","inactive"]],
+    ["USE-44","Withdrawn time mapping on a new sample",{"watch.1.facts.space.mapping":null,"watch.1.facts.space.lower_ns":null,"watch.1.facts.space.upper_ns":null},[true,"50000000","confirmed","58000000","untrusted_time/space"]],
+    ["USE-45","Monitoring is not a second start",{"watch.0.facts.space.until_ns":"49000001"},[true,"50000000","confirmed","49000001"]],
+    ["USE-46","Arithmetic never wraps",{"first.bound_ns":"9223372036854775807","actual.written":false},[true,"expired","withheld"]],
+    ["USE-47","Bound consumes the entire supervision interval",{"intent.watch_ns":"1000000","actual.written":false},[true,"gap","withheld"]],
+    ["USE-48","Single body, no joint reservation",{"intent.membership":null},[true,"50000000","confirmed"]],
+    ["USE-49","Old record after changing pin",{"$old":true,"intent.pin":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","actual.written":false},[true,"replaced","withheld"]],
+    ["USE-50","Old record after changing plan",{"$old":true,"intent.plan":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","actual.written":false},[true,"replaced","withheld"]],
+    ["USE-51","Old record after changing membership",{"$old":true,"intent.membership":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","actual.written":false},[true,"replaced","withheld"]],
+    ["USE-52","Old record after changing action",{"$old":true,"intent.action":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","actual.written":false},[true,"replaced","withheld"]],
+    ["USE-53","Old record after changing run",{"$old":true,"intent.run":"trial.new","actual.written":false},[true,"replaced","withheld"]],
+    ["USE-54","Old record after changing member",{"$old":true,"intent.member":"A.new","actual.written":false},[true,"replaced","withheld"]],
+    ["USE-55","Old record after changing resource",{"$old":true,"intent.resource":"base.new","actual.written":false},[true,"replaced","withheld"]],
+    ["USE-56","Old record after changing task",{"$old":true,"intent.task":"transfer.new","actual.written":false},[true,"replaced","withheld"]],
+    ["USE-57","Old record after changing clock",{"$old":true,"intent.clock":"exec.new","actual.written":false},[true,"replaced","withheld"]],
+    ["USE-58","Old record after changing seq",{"$old":true,"intent.seq":6,"actual.written":false},[true,"replaced","withheld"]],
+    ["USE-59","Old record after changing generation",{"$old":true,"intent.generation":8,"actual.written":false},[true,"replaced","withheld"]],
+    ["USE-60","Old record after changing epoch",{"$old":true,"intent.epoch":4,"actual.written":false},[true,"replaced","withheld"]],
+    ["USE-61","Old record after changing clock_epoch",{"$old":true,"intent.clock_epoch":12,"actual.written":false},[true,"replaced","withheld"]],
+    ["USE-62","Different version",{"intent.use":"2"},"invalid_use"],
+    ["USE-63","Incomplete fact",{"first.facts.space.sample":"$delete"},"invalid_use"],
+    ["USE-64","No continuous supervision",{"intent.requirements.space.phase":"entry"},"invalid_use"],
+    ["USE-65","Empty requirement name",{"intent.requirements.":{"phase":"continuous","source":"range","clock":"exec","epoch":11,"mapping":"5555555555555555555555555555555555555555555555555555555555555555","ttl_ns":"60000000"}},"invalid_use"],
+    ["USE-66","Unknown field",{"intent.name":22},"invalid_use"],
+    ["USE-67","Sent time as integer",{"first.at_ns":1},"invalid_use"],
+    ["USE-68","Noncanonical time",{"actual.at_ns":"041000000"},"invalid_use"],
+    ["USE-69","Booleans cannot be generations",{"intent.generation":true},"invalid_use"],
+    ["USE-70","Wrong pulse window",{"intent.tick_ns":"0"},"invalid_use"],
+    ["USE-71","Deadline after grant",{"intent.deadline_ns":"79000000"},"invalid_use"],
+    ["USE-72","Extraneous fact",{"first.facts.unlisted":{"sample":22,"evidence":"7777777777777777777777777777777777777777777777777777777777777777","mapping":"5555555555555555555555555555555555555555555555555555555555555555","lower_ns":"0","upper_ns":"0","arrived_ns":"0","until_ns":"70000000","state":"pass"}},"invalid_use"],
+    ["USE-73","Partial conversion",{"first.facts.space.mapping":null},"invalid_use"],
+    ["USE-74","Duplicate nested key",{"$raw":["\"epoch\":3","\"epoch\":3,\"epoch\":3"]},"invalid_use"]
+  ]
+}

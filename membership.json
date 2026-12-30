@@ -1,0 +1,21 @@
+{
+  "input":{"scope":"scope","events":"event[]"},
+  "scope":{"membership":"1","world":"simulation|physical","run":"token","owner":"token","clock":"token","clock_epoch":"positive"},
+  "event":{"scope":"digest","at_ns":"ns","op":"operation"},
+  "operations":{
+    "join":{"member":"token","incarnation":"positive","manifest":"digest","until_ns":"ns"},
+    "renew":{"member":"token","incarnation":"positive","until_ns":"ns"},
+    "drain":{"member":"token","incarnation":"positive"},
+    "leave":{"member":"token","incarnation":"positive"},
+    "bind":{"selection":"selection"},
+    "check":{"job":"token","pin":"digest"},
+    "retire":{"job":"token","pin":"digest"},
+    "release":{"job":"token","pin":"digest","sampled_ns":"ns","until_ns":"ns","members":"map<digest>","claims":"map<digest>","clear":"grade"},
+    "tick":{}
+  },
+  "selection":{"scope":"digest","job":"token","plan":"digest","members":"map<instance>","claims":"token[]","until_ns":"ns"},
+  "instance":{"incarnation":"positive","manifest":"digest"},
+  "output":{"error":"invalid_membership|null","results":"result[]|null","available":"map<positive>|null","active":"token[]|null","retiring":"token[]|null","held":"map<token>|null"},
+  "result":{"code":"code","retired":"token[]","until_ns":"ns|null"},
+  "codes":["ok","wrong_scope","clock_regression","stale","present","expired","draining","not_extended","reused","unavailable","busy","unrelated","retiring","active","incomplete","unproved"]
+}

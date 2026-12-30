@@ -247,6 +247,97 @@ def _id(obj):
     return hashlib.sha256(raw).hexdigest()
 
 
+def membership_traces():
+    """Expand named events, declared claim sets and explicit expected changes."""
+    spec, vectors = read("membership.json"), read("membership-cases.json")
+    seen = set()
+    for name, description, steps, changes, expected in vectors["cases"]:
+        if name in seen:
+            raise ValueError(f"duplicate membership case {name}")
+        seen.add(name)
+        data = copy.deepcopy(vectors)
+        _patch(data, changes)
+        scope = _id(data["scope"])
+        for selection in data["selections"].values():
+            selection.setdefault("scope", scope)
+        events, results = [], []
+        for key, at, *args in steps:
+            event = dict(data["events"][key], at_ns=str(at))
+            event.setdefault("scope", scope)
+            if "selection" in event:
+                event["selection"] = data["selections"][event["selection"]]
+            if "job" in event:
+                event.setdefault("pin", _id(data["selections"][event["job"]]))
+            events.append(event)
+            code = args[0] if args else "ok"
+            until = None
+            if type(code) is int:
+                until, code = str(code), "ok"
+            if code not in spec["codes"]:
+                raise ValueError(f"invalid membership code {name}")
+            retired = args[1].split() if len(args) > 1 else []
+            results.append(dict(code=code, retired=retired, until_ns=until))
+        line = dump(dict(scope=data["scope"], events=events))
+        if "$raw" in changes:
+            before, after = changes["$raw"]
+            if before not in line or "\n" in after or "\r" in after:
+                raise ValueError(f"invalid raw change {name}")
+            line = line.replace(before, after, 1)
+        if expected == "invalid_membership":
+            reply = dict.fromkeys(spec["output"])
+            reply["error"] = expected
+        else:
+            held = {claim: job for job in expected["active"] + expected["retiring"]
+                    for claim in data["selections"][job]["claims"]}
+            reply = dict(error=None, results=results, held=held, **expected)
+        yield name, description, [line], [reply]
+
+
+def use_traces():
+    """Expand hand-labelled use windows and identity links, without a decision rule."""
+    spec, vectors = read("use.json"), read("use-cases.json")
+    grades = {r: k for k, rs in spec["reasons"].items() for r in rs}
+    states = {r: k for k, rs in spec["write_reasons"].items() for r in rs}
+
+    def decision(value, opened=True):
+        reason, _, name = value.partition("/")
+        end = reason if reason.isdigit() else None
+        if end is not None:
+            reason = "ok"
+        return dict(open=opened, verdict=grades[reason], reason=reason,
+                    condition=name or None, next_ns=end)
+
+    seen = set()
+    for name, description, changes, expected in vectors["cases"]:
+        if name in seen:
+            raise ValueError(f"duplicate use case {name}")
+        seen.add(name)
+        data = copy.deepcopy(vectors["sample"])
+        if isinstance(expected, list):
+            opened, first, write, *watch = expected
+            data["watch"] = data["watch"][:len(watch)]
+            result = dict(error=None, first=decision(first, opened),
+                          actual=dict(state=states[write], reason=write),
+                          watch=[decision(*x) if isinstance(x, list) else decision(x) for x in watch])
+        elif expected == "invalid_use":
+            result = dict(error=expected, first=None, actual=None, watch=None)
+        else:
+            raise ValueError(f"invalid use result {name}")
+        _patch(data, changes)
+        key = _id((vectors["sample"] if changes.get("$old") else data)["intent"])
+        for check in [data["first"], *data["watch"]]:
+            check.setdefault("current", key)
+        if data["actual"] is not None:
+            data["actual"].setdefault("intent", _id(data["intent"]))
+        line = dump(data)
+        if "$raw" in changes:
+            before, after = changes["$raw"]
+            if before not in line or "\n" in after or "\r" in after:
+                raise ValueError(f"invalid raw change {name}")
+            line = line.replace(before, after, 1)
+        yield name, description, [line], [result]
+
+
 def capability_traces():
     """Expand links only. The corpus names the chosen steps, times and refusals."""
     spec, vectors = read("capability.json"), read("capability-cases.json")
@@ -515,6 +606,8 @@ def main():
     profile.add_argument("--learning", action="store_true", help="test Learning 1 choices")
     profile.add_argument("--authoring", action="store_true", help="test Authoring 1 deliveries")
     profile.add_argument("--capability", action="store_true", help="test Capability 1 composition")
+    profile.add_argument("--use", action="store_true", help="test Use 1 first write and supervision")
+    profile.add_argument("--membership", action="store_true", help="test Membership 1 hot plug")
     profile.add_argument("--sampling", action="store_true", help="test Sampling 1 decisions")
     profile.add_argument("--residual", action="store_true", help="test Residual 1 comparisons")
     profile.add_argument("--transition", action="store_true", help="test Transition 1 consultations")
@@ -528,7 +621,11 @@ def main():
         parser.error("--emit and --expect require --case")
     if not (args.emit or args.expect or args.list or args.lint or cmd):
         parser.error("supply an adapter after --")
-    if args.capability:
+    if args.membership:
+        suite, label = membership_traces(), " Membership 1"
+    elif args.use:
+        suite, label = use_traces(), " Use 1"
+    elif args.capability:
         suite, label = capability_traces(), " Capability 1"
     elif args.transition:
         suite, label = transition_traces(), " Transition 1"
@@ -569,6 +666,8 @@ def main():
                         args.learning,
                         args.authoring,
                         args.capability,
+                        args.use,
+                        args.membership,
                         args.forecast,
                         args.collective,
                         args.sampling,
