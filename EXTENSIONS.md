@@ -1,6 +1,6 @@
 # 如何独立实现织翎扩展
 
-[协议目录](README.md) · [能力](CAPABILITY.md) · [成员](MEMBERSHIP.md) · [最终使用](USE.md) · [台架端口](extension-ports.json)
+[协议目录](README.md) · [信息流与控制权](FLOW.md) · [能力](CAPABILITY.md) · [成员](MEMBERSHIP.md) · [最终使用](USE.md) · [台架端口](extension-ports.json)
 
 **织翎规定双方应当理解的行为。** 下面把一个第三方扩展接入已有任务所需的信息串在一起。可以编写独立框架，也可以只实现一种端口。框架语言、操作系统、进程间通信、发现服务和是否使用学习算法都可独立选择。
 
