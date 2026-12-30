@@ -1,0 +1,220 @@
+{
+  "capability": "1",
+  "profile": "optical.bench.1",
+  "ports": {
+    "catch": {
+      "interface": "optical.catch",
+      "revision": "1",
+      "role": "behavior",
+      "mode": "bundle",
+      "unit": "ports",
+      "result": "lower.range.40ms.3",
+      "frame": "bench",
+      "clock": "fixed",
+      "wire": "Use selected stationary program, trigger, jaw pair and separate depth. Lower presence, ledge poses and post-interrupt grid are built into the bench.",
+      "valid": "No write without current grant. bench.Experiment alone evaluates evidence and raises attention. No reset during motion.",
+      "on_loss": "veto.hold.rebind",
+      "loss": "Block ordinary writes on loss or stale data. Veto, hold previous kinematic positions and require fresh admission. Never infer success.",
+      "tick_ns": "2000000",
+      "requires": {
+        "actuator": "pair",
+        "depth": "depth",
+        "learned": "memory",
+        "trigger": "trigger"
+      },
+      "domain": {
+        "sphere_diameter_mm": 40,
+        "minimum_rgb_milli": 800,
+        "ambient_gray8": 20,
+        "lit_gray8": 235,
+        "gravity_mm_s2": [0, 0, -9810]
+      },
+      "assessment": {
+        "start_ns": "280000000",
+        "end_ns": "320000000",
+        "final_ns": "322000000",
+        "check_interval_ns": "2000000",
+        "depth_um": [29000, 34000],
+        "max_exclusive_speed_um_s": 80000,
+        "independent_presence": true,
+        "ledge_samples": 3
+      }
+    },
+    "trigger": {
+      "interface": "optical.trigger",
+      "revision": "1",
+      "role": "observation",
+      "mode": "sample",
+      "unit": "bit",
+      "result": "upper.blocked",
+      "frame": "bench",
+      "clock": "fixed",
+      "wire": "Boolean obstruction at the centre of the white-only drop corridor, +Y from (0,-200,205) mm, distance 0..400 mm inclusive. One same-tick reading.",
+      "valid": "True only on a valid hit. A healthy empty ray is false. Missing data never means an empty ray.",
+      "on_loss": "veto.hold.rebind",
+      "loss": "Block ordinary writes on loss or stale data. Veto, hold previous kinematic positions and require fresh admission. Never infer success.",
+      "tick_ns": "2000000",
+      "format": "bool",
+      "channels": [
+        {
+          "name": "blocked",
+          "origin_mm": [0, -200, 205],
+          "axis": [0, 1, 0]
+        }
+      ],
+      "hit_um": [0, 400000],
+      "empty": false,
+      "unavailable": "veto"
+    },
+    "array": {
+      "interface": "optical.array",
+      "revision": "1",
+      "role": "observation",
+      "mode": "sample",
+      "unit": "um",
+      "result": "array.3",
+      "frame": "bench",
+      "clock": "fixed",
+      "wire": "Three signed integer micrometre distances in channel order x = +30, 0, -30 mm along parallel +Y rays from y=-200 mm, z=205 mm. Sampled together.",
+      "valid": "Round ties to even. Null component for an empty ray. Loss or invalid data invalidates the whole frame.",
+      "on_loss": "veto.hold.rebind",
+      "loss": "Block ordinary writes on loss or stale data. Veto, hold previous kinematic positions and require fresh admission. Never infer success.",
+      "tick_ns": "2000000",
+      "format": "i32.nullable",
+      "channels": [
+        {
+          "name": "right",
+          "origin_mm": [30, -200, 205],
+          "axis": [0, 1, 0]
+        },
+        {
+          "name": "centre",
+          "origin_mm": [0, -200, 205],
+          "axis": [0, 1, 0]
+        },
+        {
+          "name": "left",
+          "origin_mm": [-30, -200, 205],
+          "axis": [0, 1, 0]
+        }
+      ],
+      "empty": null,
+      "simultaneous": true,
+      "rounding": "nearest.even",
+      "unavailable": "veto"
+    },
+    "centre": {
+      "interface": "optical.centre",
+      "revision": "1",
+      "role": "observation",
+      "mode": "sample",
+      "unit": "um",
+      "result": "centre.1",
+      "frame": "bench",
+      "clock": "fixed",
+      "wire": "Single centre lane from the range array. Preserve the same tick, order and integer micrometres.",
+      "valid": "Null for an empty ray. Reject unavailable or partial frames.",
+      "on_loss": "veto.hold.rebind",
+      "loss": "Block ordinary writes on loss or stale data. Veto, hold previous kinematic positions and require fresh admission. Never infer success.",
+      "tick_ns": "2000000",
+      "format": "i32.nullable",
+      "channels": [
+        {
+          "name": "centre",
+          "origin_mm": [0, -200, 205],
+          "axis": [0, 1, 0]
+        }
+      ],
+      "empty": null,
+      "rounding": "nearest.even",
+      "unavailable": "veto"
+    },
+    "depth": {
+      "interface": "optical.depth",
+      "revision": "1",
+      "role": "observation",
+      "mode": "sample",
+      "unit": "m",
+      "result": "lower.depth",
+      "frame": "bench",
+      "clock": "fixed",
+      "wire": "Finite nonnegative metres along -Z from (0,0,120) mm on the same tick. Independent of the trigger. The app bins at 50 um.",
+      "valid": "Zero on a healthy empty ray. Hold check needs depth in 29..34 mm throughout its window and at the final sample.",
+      "on_loss": "veto.hold.rebind",
+      "loss": "Block ordinary writes on loss or stale data. Veto, hold previous kinematic positions and require fresh admission. Never infer success.",
+      "tick_ns": "2000000",
+      "format": "float64",
+      "channels": [
+        {
+          "name": "distance",
+          "origin_mm": [0, 0, 120],
+          "axis": [0, 0, -1]
+        }
+      ],
+      "empty": 0,
+      "unavailable": "veto",
+      "witness_bin_um": 50
+    },
+    "pair": {
+      "interface": "optical.pair",
+      "revision": "1",
+      "role": "command",
+      "mode": "position",
+      "unit": "um",
+      "result": "pair.ack",
+      "frame": "bench",
+      "clock": "fixed",
+      "wire": "Atomic signed left/right pair in bench coordinates at multiples of 2 ms with a positive sequence. Left -72000..-29000 um and right 29000..72000 um. Maximum step 8600 um each.",
+      "valid": "Write the complete pair once through the sole writer. Return true after applying both. Hold last commands on a barrier, preserve uncertain dispatch.",
+      "on_loss": "veto.hold.rebind",
+      "loss": "Block ordinary writes on loss or stale data. Veto, hold previous kinematic positions and require fresh admission. Never infer success.",
+      "tick_ns": "2000000",
+      "format": "i32",
+      "atomic": true,
+      "sequence": "positive.u32",
+      "acknowledge": "applied.pair",
+      "channels": [
+        {
+          "name": "left",
+          "unit": "um",
+          "min": -72000,
+          "max": -29000,
+          "initial": -72000,
+          "max_step": 8600
+        },
+        {
+          "name": "right",
+          "unit": "um",
+          "min": 29000,
+          "max": 72000,
+          "initial": 72000,
+          "max_step": 8600
+        }
+      ]
+    },
+    "memory": {
+      "interface": "optical.memory",
+      "revision": "1",
+      "role": "retained",
+      "mode": "load",
+      "unit": "record",
+      "result": "exact.program",
+      "frame": "bench",
+      "clock": "fixed",
+      "wire": "Selected optical.catch program from the simulation subject. Load the exact content identified in this release without training.",
+      "valid": "Return immutable Program with ray height, delay, frame count and ordered jaw target table. A change of selection requires a new binding.",
+      "on_loss": "veto.hold.rebind",
+      "loss": "Block ordinary writes on loss or stale data. Veto, hold previous kinematic positions and require fresh admission. Never infer success.",
+      "tick_ns": "2000000",
+      "format": "record",
+      "fields": {
+        "ray_mm": "positive.i32",
+        "delay_ms": "positive.i32",
+        "consecutive": "positive.i32",
+        "positions_um": "positive.i32[]"
+      },
+      "selection": "exact",
+      "mutability": "read.only"
+    }
+  }
+}

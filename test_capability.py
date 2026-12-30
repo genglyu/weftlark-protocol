@@ -6,6 +6,30 @@ import conformance as c
 
 
 class CapabilityFixtures(unittest.TestCase):
+    def test_port_files(self):
+        fields = set(c.read("capability.json")["port"]) - {"schema"}
+        example = c.read("optical-ports.json")
+        ports = example["ports"]
+        self.assertEqual(example["capability"], "1")
+        self.assertEqual(len(set(c._id(p) for p in ports.values())), len(ports))
+        for item in ports.values():
+            self.assertTrue(fields <= item.keys())
+            self.assertEqual(item["clock"], "fixed")
+            self.assertEqual(item["tick_ns"], "2000000")
+            self.assertTrue(set(item.get("requires", {}).values()) <= ports.keys())
+            channels = item.get("channels", [])
+            self.assertEqual(len({ch["name"] for ch in channels}), len(channels))
+            if item["role"] == "observation":
+                self.assertIn("empty", item)
+                self.assertEqual(item["unavailable"], "veto")
+                for ch in channels:
+                    self.assertEqual(len(ch["origin_mm"]), 3)
+                    self.assertEqual(sum(x*x for x in ch["axis"]), 1)
+        self.assertEqual(ports["array"]["channels"][1], ports["centre"]["channels"][0])
+        self.assertTrue(ports["pair"]["atomic"])
+        self.assertEqual(ports["memory"]["selection"], "exact")
+        self.assertEqual(ports["catch"]["assessment"]["depth_um"], [29000, 34000])
+
     def test_coverage_and_links(self):
         spec = c.read("capability.json")
         failures, reasons, ids = set(), set(), {}

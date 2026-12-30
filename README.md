@@ -6,7 +6,7 @@
 
 [维度与组合](DIMENSIONS.md)按资源声明独立的感知和执行空间。0.2 不规定全局轴数、感知通道数或名称长度上限。字段和观测检查已更新，0.1 消息须显式拒绝。
 
-[能力发现与组合 Capability 1](CAPABILITY.md) 在锁定版本前，将驱动接口、标称与已验证工作域、基础行为和已选记忆匹配到应用需求。`python3 -B conformance.py --capability --list` 列出组合、拒绝和歧义案例。
+[能力发现与组合 Capability 1](CAPABILITY.md) 在锁定版本前，将驱动接口、标称与已验证工作域、基础行为和已选记忆匹配到应用需求。[光学工作台端口示例](optical-ports.json)给出通道顺序、安装几何、信号缺失、原子写入和验收约定。`python3 -B conformance.py --capability --list` 列出组合、拒绝和歧义案例。
 
 [来源约束 Scope 1](SCOPE.md) 是 0.2 的可选扩展。它区分仿真执行、物理执行和各次独立运行，限制推演、历史回放和仿真真值可以产生的作用。使用 `python3 -B conformance.py --scope --list` 查看配套案例。
 
