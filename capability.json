@@ -1,0 +1,17 @@
+{
+  "capability": "1",
+  "input": ["capability", "scope", "at_ns", "goal", "offers", "checks", "busy", "budget"],
+  "scope": ["world", "host", "clock", "epoch", "context"],
+  "world": ["simulation", "physical"],
+  "port": ["interface", "revision", "mode", "frame", "unit", "result", "on_loss", "schema"],
+  "need": ["port", "kinds", "period_ns", "within_ns", "limits"],
+  "offer": ["kind", "port", "entry", "implementation", "calibration", "selection", "period_ns", "delay_ns", "rated", "resources", "requires"],
+  "kind": ["actuator", "adapter", "behavior", "memory", "sensor", "service"],
+  "check": ["scope", "offer", "selection", "from_ns", "until_ns", "status", "evidence", "available"],
+  "status": ["pass", "fail", "unknown"],
+  "output": ["error", "reasons", "plan", "plan_id"],
+  "plan": ["capability", "scope", "goal", "steps", "delay_ns", "until_ns"],
+  "step": ["provider", "offer", "proof"],
+  "errors": ["invalid_capability", "unsupported_capability", "budget_exhausted", "unavailable", "ambiguous"],
+  "reasons": ["busy", "changed", "cycle", "delay", "expired", "limits", "missing", "period", "unchecked", "unselected", "wrong_scope"]
+}

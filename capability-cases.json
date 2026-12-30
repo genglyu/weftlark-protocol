@@ -1,0 +1,370 @@
+{
+  "sample": {
+    "capability": "1",
+    "scope": {
+      "world": "simulation",
+      "host": "cell",
+      "clock": "sim",
+      "epoch": 2,
+      "context": "9999999999999999999999999999999999999999999999999999999999999999"
+    },
+    "at_ns": "100",
+    "goal": {
+      "port": {
+        "interface": "catch",
+        "revision": "1",
+        "mode": "invoke",
+        "frame": "bench",
+        "unit": "job",
+        "result": "settled",
+        "on_loss": "block",
+        "schema": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "kinds": [
+        "behavior"
+      ],
+      "period_ns": "10",
+      "within_ns": "12",
+      "limits": {}
+    },
+    "offers": {
+      "catch": {
+        "kind": "behavior",
+        "port": {
+          "interface": "catch",
+          "revision": "1",
+          "mode": "invoke",
+          "frame": "bench",
+          "unit": "job",
+          "result": "settled",
+          "on_loss": "block",
+          "schema": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "entry": "local.catch",
+        "implementation": "6666666666666666666666666666666666666666666666666666666666666666",
+        "calibration": null,
+        "selection": null,
+        "period_ns": "10",
+        "delay_ns": "1",
+        "rated": {},
+        "resources": [],
+        "requires": {
+          "learned": {
+            "port": {
+              "interface": "history",
+              "revision": "1",
+              "mode": "load",
+              "frame": "bench",
+              "unit": "record",
+              "result": "exact",
+              "on_loss": "block",
+              "schema": "5555555555555555555555555555555555555555555555555555555555555555"
+            },
+            "kinds": [
+              "memory"
+            ],
+            "period_ns": "10",
+            "within_ns": "12",
+            "limits": {}
+          },
+          "hands": {
+            "port": {
+              "interface": "hand",
+              "revision": "1",
+              "mode": "position",
+              "frame": "bench",
+              "unit": "um",
+              "result": "ack",
+              "on_loss": "block",
+              "schema": "4444444444444444444444444444444444444444444444444444444444444444"
+            },
+            "kinds": [
+              "actuator"
+            ],
+            "period_ns": "10",
+            "within_ns": "4",
+            "limits": {
+              "x": [
+                "um",
+                -6,
+                6
+              ]
+            }
+          },
+          "eyes": {
+            "port": {
+              "interface": "trigger",
+              "revision": "1",
+              "mode": "sample",
+              "frame": "bench",
+              "unit": "bit",
+              "result": "edge",
+              "on_loss": "block",
+              "schema": "2222222222222222222222222222222222222222222222222222222222222222"
+            },
+            "kinds": [
+              "adapter",
+              "sensor"
+            ],
+            "period_ns": "10",
+            "within_ns": "6",
+            "limits": {}
+          }
+        }
+      },
+      "jaw": {
+        "kind": "actuator",
+        "port": {
+          "interface": "hand",
+          "revision": "1",
+          "mode": "position",
+          "frame": "bench",
+          "unit": "um",
+          "result": "ack",
+          "on_loss": "block",
+          "schema": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "entry": "local.jaw",
+        "implementation": "6666666666666666666666666666666666666666666666666666666666666666",
+        "calibration": "7777777777777777777777777777777777777777777777777777777777777777",
+        "selection": null,
+        "period_ns": "10",
+        "delay_ns": "4",
+        "rated": {
+          "x": [
+            "um",
+            -12,
+            12
+          ]
+        },
+        "resources": [
+          "hand.left",
+          "hand.right"
+        ],
+        "requires": {}
+      },
+      "memory": {
+        "kind": "memory",
+        "port": {
+          "interface": "history",
+          "revision": "1",
+          "mode": "load",
+          "frame": "bench",
+          "unit": "record",
+          "result": "exact",
+          "on_loss": "block",
+          "schema": "5555555555555555555555555555555555555555555555555555555555555555"
+        },
+        "entry": "local.memory",
+        "implementation": "6666666666666666666666666666666666666666666666666666666666666666",
+        "calibration": null,
+        "selection": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "period_ns": "10",
+        "delay_ns": "1",
+        "rated": {},
+        "resources": [],
+        "requires": {}
+      },
+      "bridge": {
+        "kind": "adapter",
+        "port": {
+          "interface": "trigger",
+          "revision": "1",
+          "mode": "sample",
+          "frame": "bench",
+          "unit": "bit",
+          "result": "edge",
+          "on_loss": "block",
+          "schema": "2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "entry": "local.bridge",
+        "implementation": "6666666666666666666666666666666666666666666666666666666666666666",
+        "calibration": null,
+        "selection": null,
+        "period_ns": "10",
+        "delay_ns": "2",
+        "rated": {},
+        "resources": [],
+        "requires": {
+          "ray": {
+            "port": {
+              "interface": "range",
+              "revision": "1",
+              "mode": "sample",
+              "frame": "bench",
+              "unit": "um",
+              "result": "depth",
+              "on_loss": "block",
+              "schema": "3333333333333333333333333333333333333333333333333333333333333333"
+            },
+            "kinds": [
+              "sensor"
+            ],
+            "period_ns": "10",
+            "within_ns": "4",
+            "limits": {}
+          }
+        }
+      },
+      "beam": {
+        "kind": "sensor",
+        "port": {
+          "interface": "range",
+          "revision": "1",
+          "mode": "sample",
+          "frame": "bench",
+          "unit": "um",
+          "result": "depth",
+          "on_loss": "block",
+          "schema": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "entry": "local.beam",
+        "implementation": "6666666666666666666666666666666666666666666666666666666666666666",
+        "calibration": "7777777777777777777777777777777777777777777777777777777777777777",
+        "selection": null,
+        "period_ns": "10",
+        "delay_ns": "3",
+        "rated": {},
+        "resources": [],
+        "requires": {}
+      }
+    },
+    "checks": {
+      "catch": {
+        "selection": null,
+        "from_ns": "100",
+        "until_ns": "140",
+        "status": "pass",
+        "evidence": "8888888888888888888888888888888888888888888888888888888888888888",
+        "available": {}
+      },
+      "jaw": {
+        "selection": null,
+        "from_ns": "100",
+        "until_ns": "120",
+        "status": "pass",
+        "evidence": "8888888888888888888888888888888888888888888888888888888888888888",
+        "available": {
+          "x": [
+            "um",
+            -8,
+            8
+          ]
+        }
+      },
+      "memory": {
+        "selection": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "from_ns": "100",
+        "until_ns": "140",
+        "status": "pass",
+        "evidence": "8888888888888888888888888888888888888888888888888888888888888888",
+        "available": {}
+      },
+      "bridge": {
+        "selection": null,
+        "from_ns": "100",
+        "until_ns": "140",
+        "status": "pass",
+        "evidence": "8888888888888888888888888888888888888888888888888888888888888888",
+        "available": {}
+      },
+      "beam": {
+        "selection": null,
+        "from_ns": "100",
+        "until_ns": "140",
+        "status": "pass",
+        "evidence": "8888888888888888888888888888888888888888888888888888888888888888",
+        "available": {}
+      }
+    },
+    "busy": [],
+    "budget": 60
+  },
+  "cases": [
+    ["CAP-01","Compose named slots in sorted preorder despite scrambled input",{},{"steps":["catch","bridge","beam","jaw","memory"],"delay_ns":"11","until_ns":"120"}],
+    ["CAP-02","A five-attempt budget suffices",{"budget":5},{"steps":["catch","bridge","beam","jaw","memory"],"delay_ns":"11","until_ns":"120"}],
+    ["CAP-03","A partial plan has no authority",{"budget":4},{"error":"budget_exhausted"}],
+    ["CAP-04","Unrelated endpoints and evidence do not change the plan",{"$copy":{"extra":"beam"},"offers.extra.port.frame":"shop","checks.extra.status":"unknown","budget":5},{"steps":["catch","bridge","beam","jaw","memory"],"delay_ns":"11","until_ns":"120"}],
+    ["CAP-05","A faster native edge bypasses the converter",{"$copy":{"direct":"beam"},"offers.direct.port":{"interface":"trigger","revision":"1","mode":"sample","frame":"bench","unit":"bit","result":"edge","on_loss":"block","schema":"2222222222222222222222222222222222222222222222222222222222222222"}},{"steps":["catch","direct","jaw","memory"],"delay_ns":"9","until_ns":"120"}],
+    ["CAP-06","The cheaper root alone need not give the cheapest whole plan",{"$copy":{"direct":"beam"},"offers.direct.port":{"interface":"trigger","revision":"1","mode":"sample","frame":"bench","unit":"bit","result":"edge","on_loss":"block","schema":"2222222222222222222222222222222222222222222222222222222222222222"},"offers.direct.delay_ns":"6"},{"steps":["catch","bridge","beam","jaw","memory"],"delay_ns":"11","until_ns":"120"}],
+    ["CAP-07","Equal total cost on different paths is ambiguous",{"$copy":{"direct":"beam"},"offers.direct.port":{"interface":"trigger","revision":"1","mode":"sample","frame":"bench","unit":"bit","result":"edge","on_loss":"block","schema":"2222222222222222222222222222222222222222222222222222222222222222"},"offers.direct.delay_ns":"5"},{"error":"ambiguous"}],
+    ["CAP-08","Do not choose the first equally fast provider",{"$copy":{"other":"beam"}},{"error":"ambiguous"}],
+    ["CAP-09","Finding one answer cannot exhaustively certify it",{"$copy":{"other":"beam"},"budget":5},{"error":"budget_exhausted"}],
+    ["CAP-10","Cannot end on a provisional tie",{"$copy":{"other":"beam","z":"beam"},"budget":8,"offers.z.delay_ns":"1"},{"error":"budget_exhausted"}],
+    ["CAP-11","A later faster complete plan clears a tie",{"$copy":{"other":"beam","z":"beam"},"offers.z.delay_ns":"1"},{"steps":["catch","bridge","z","jaw","memory"],"delay_ns":"9","until_ns":"120"}],
+    ["CAP-12","Busy fast source gives way to slower independent one",{"$copy":{"other":"beam"},"offers.beam.resources":["bus"],"busy":["bus"],"offers.other.delay_ns":"4"},{"steps":["catch","bridge","other","jaw","memory"],"delay_ns":"12","until_ns":"120"}],
+    ["CAP-13","Backtrack across siblings when fast input locks the writer",{"$copy":{"other":"beam"},"offers.beam.resources":["hand.left"],"offers.other.delay_ns":"4"},{"steps":["catch","bridge","other","jaw","memory"],"delay_ns":"12","until_ns":"120"}],
+    ["CAP-14","Shared read appears twice and costs twice",{"offers.catch.requires.spare":{"port":{"interface":"range","revision":"1","mode":"sample","frame":"bench","unit":"um","result":"depth","on_loss":"block","schema":"3333333333333333333333333333333333333333333333333333333333333333"},"kinds":["sensor"],"period_ns":"10","within_ns":"12","limits":{}},"goal.within_ns":"14"},{"steps":["catch","bridge","beam","jaw","memory","beam"],"delay_ns":"14","until_ns":"120"}],
+    ["CAP-15","A second write slot is not a second owner",{"offers.catch.requires.spare":{"port":{"interface":"hand","revision":"1","mode":"position","frame":"bench","unit":"um","result":"ack","on_loss":"block","schema":"4444444444444444444444444444444444444444444444444444444444444444"},"kinds":["actuator"],"period_ns":"10","within_ns":"12","limits":{}},"goal.within_ns":"20"},{"error":"unavailable","reasons":["busy"]}],
+    ["CAP-16","An ancestor is not its own provider",{"offers.bridge.requires.ray":{"port":{"interface":"trigger","revision":"1","mode":"sample","frame":"bench","unit":"bit","result":"edge","on_loss":"block","schema":"2222222222222222222222222222222222222222222222222222222222222222"},"kinds":["adapter"],"period_ns":"10","within_ns":"12","limits":{}}},{"error":"unavailable","reasons":["cycle"]}],
+    ["CAP-17","A cycle does not hide a viable alternative",{"$copy":{"direct":"beam"},"offers.direct.port":{"interface":"trigger","revision":"1","mode":"sample","frame":"bench","unit":"bit","result":"edge","on_loss":"block","schema":"2222222222222222222222222222222222222222222222222222222222222222"},"offers.bridge.requires.ray":{"port":{"interface":"trigger","revision":"1","mode":"sample","frame":"bench","unit":"bit","result":"edge","on_loss":"block","schema":"2222222222222222222222222222222222222222222222222222222222222222"},"kinds":["adapter"],"period_ns":"10","within_ns":"12","limits":{}}},{"steps":["catch","direct","jaw","memory"],"delay_ns":"9","until_ns":"120"}],
+    ["CAP-18","Proof horizon and exact subtree bounds",{"goal.within_ns":"11","offers.catch.requires.eyes.within_ns":"5","checks.beam.until_ns":"112"},{"steps":["catch","bridge","beam","jaw","memory"],"delay_ns":"11","until_ns":"112"}],
+    ["CAP-19","A proof can expire in a later sibling",{"checks.beam.until_ns":"111"},{"error":"unavailable","reasons":["expired"]}],
+    ["CAP-20","Before the valid window",{"checks.jaw.from_ns":"101"},{"error":"unavailable","reasons":["expired"]}],
+    ["CAP-21","Half-open expiration",{"checks.jaw.from_ns":"90","checks.jaw.until_ns":"100"},{"error":"unavailable","reasons":["expired"]}],
+    ["CAP-22","A long leaf period violates the root",{"offers.beam.period_ns":"11","offers.bridge.requires.ray.period_ns":"11","offers.catch.requires.eyes.period_ns":"11"},{"error":"unavailable","reasons":["period"]}],
+    ["CAP-23","Sibling latency adds at the root",{"goal.within_ns":"10"},{"error":"unavailable","reasons":["delay"]}],
+    ["CAP-24","Too slow inside a short subtask",{"offers.catch.requires.eyes.within_ns":"4"},{"error":"unavailable","reasons":["delay"]}],
+    ["CAP-25","A zero delay increment is legal",{"offers.beam.delay_ns":"0","offers.bridge.requires.ray.within_ns":"0"},{"steps":["catch","bridge","beam","jaw","memory"],"delay_ns":"8","until_ns":"120"}],
+    ["CAP-26","Deadlines cannot wrap",{"at_ns":"9223372036854775800","checks.catch.until_ns":"9223372036854775807","checks.jaw.until_ns":"9223372036854775807","checks.memory.until_ns":"9223372036854775807","checks.bridge.until_ns":"9223372036854775807","checks.beam.until_ns":"9223372036854775807"},{"error":"unavailable","reasons":["expired"]}],
+    ["CAP-27","Missing host check",{"checks.memory":"$delete"},{"error":"unavailable","reasons":["unchecked"]}],
+    ["CAP-28","No measured qualification",{"checks.beam.status":"unknown"},{"error":"unavailable","reasons":["unchecked"]}],
+    ["CAP-29","Failed host qualification",{"checks.beam.status":"fail"},{"error":"unavailable","reasons":["unchecked"]}],
+    ["CAP-30","Swapped firmware after the check",{"$post":{"offers.jaw.implementation":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},{"error":"unavailable","reasons":["changed"]}],
+    ["CAP-31","A stale calibration cannot be used",{"$post":{"offers.beam.calibration":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},{"error":"unavailable","reasons":["changed"]}],
+    ["CAP-32","Proof from another endpoint is not reusable",{"$post":{"checks.beam.offer":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},{"error":"unavailable","reasons":["changed"]}],
+    ["CAP-33","Fresh event clock epoch needed",{"$post":{"scope.epoch":3}},{"error":"unavailable","reasons":["wrong_scope"]}],
+    ["CAP-34","Simulation cannot authorize a physical installation",{"$post":{"scope.world":"physical"}},{"error":"unavailable","reasons":["wrong_scope"]}],
+    ["CAP-35","Changed active memory",{"checks.memory.selection":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},{"error":"unavailable","reasons":["unselected"]}],
+    ["CAP-36","No active selection",{"checks.memory.selection":null},{"error":"unavailable","reasons":["unselected"]}],
+    ["CAP-37","Rated but unverified travel",{"checks.jaw.available.x.1":-5},{"error":"unavailable","reasons":["limits"]}],
+    ["CAP-38","Available goes past the rating",{"checks.jaw.available.x.2":13},{"error":"unavailable","reasons":["limits"]}],
+    ["CAP-39","A new unverified limit is not a wildcard",{"offers.catch.requires.hands.limits.y":["um",0,0]},{"error":"unavailable","reasons":["limits"]}],
+    ["CAP-40","An unchecked extra dimension cannot widen a rating",{"checks.jaw.available.y":["um",0,0]},{"error":"unavailable","reasons":["limits"]}],
+    ["CAP-41","Compatible closed endpoints",{"checks.jaw.available":{"x":["um",-6,6]}},{"steps":["catch","bridge","beam","jaw","memory"],"delay_ns":"11","until_ns":"120"}],
+    ["CAP-42","Unit changes require an explicit conversion",{"checks.jaw.available.x.0":"mm"},{"error":"unavailable","reasons":["limits"]}],
+    ["CAP-43","Host reservation blocks ordinary ownership",{"busy":["hand.left"]},{"error":"unavailable","reasons":["busy"]}],
+    ["CAP-44","Report distinct obstacles across alternatives",{"$copy":{"again":"jaw"},"checks.jaw.status":"fail","offers.again.resources":["motor"],"busy":["motor"]},{"error":"unavailable","reasons":["busy","unchecked"]}],
+    ["CAP-45","No offered service",{"offers":{},"checks":{}},{"error":"unavailable","reasons":["missing"]}],
+    ["CAP-46","Exact match for interface",{"offers.beam.port.interface":"other"},{"error":"unavailable","reasons":["missing"]}],
+    ["CAP-47","Exact match for revision",{"offers.beam.port.revision":"other"},{"error":"unavailable","reasons":["missing"]}],
+    ["CAP-48","Exact match for mode",{"offers.beam.port.mode":"other"},{"error":"unavailable","reasons":["missing"]}],
+    ["CAP-49","Exact match for frame",{"offers.beam.port.frame":"other"},{"error":"unavailable","reasons":["missing"]}],
+    ["CAP-50","Exact match for unit",{"offers.beam.port.unit":"other"},{"error":"unavailable","reasons":["missing"]}],
+    ["CAP-51","Exact match for result",{"offers.beam.port.result":"other"},{"error":"unavailable","reasons":["missing"]}],
+    ["CAP-52","Exact match for on_loss",{"offers.beam.port.on_loss":"other"},{"error":"unavailable","reasons":["missing"]}],
+    ["CAP-53","Exact match for schema",{"offers.beam.port.schema":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},{"error":"unavailable","reasons":["missing"]}],
+    ["CAP-54","Provider class is part of a request",{"offers.beam.kind":"service"},{"error":"unavailable","reasons":["missing"]}],
+    ["CAP-55","Unsupported profile",{"capability":"2"},{"error":"unsupported_capability"}],
+    ["CAP-56","Non-string version",{"capability":1},{"error":"invalid_capability"}],
+    ["CAP-57","Extraneous field",{"fast":true},{"error":"invalid_capability"}],
+    ["CAP-58","Empty kind set",{"goal.kinds":[]},{"error":"invalid_capability"}],
+    ["CAP-59","Noncanonical enum order",{"offers.catch.requires.eyes.kinds":["sensor","adapter"]},{"error":"invalid_capability"}],
+    ["CAP-60","Invalid token",{"offers.beam.entry":"bad path"},{"error":"invalid_capability"}],
+    ["CAP-61","Noncanonical time",{"at_ns":"0100"},{"error":"invalid_capability"}],
+    ["CAP-62","Missing digest",{"offers.beam.port.schema":"$delete"},{"error":"invalid_capability"}],
+    ["CAP-63","Wrong digest syntax",{"offers.jaw.implementation":"FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"},{"error":"invalid_capability"}],
+    ["CAP-64","Missing mandatory calibration",{"offers.beam.calibration":null},{"error":"invalid_capability"}],
+    ["CAP-65","Invalid kind",{"offers.jaw.kind":"motor"},{"error":"invalid_capability"}],
+    ["CAP-66","No exclusive actuator path",{"offers.jaw.resources":[]},{"error":"invalid_capability"}],
+    ["CAP-67","Duplicate resource",{"busy":["arm","arm"]},{"error":"invalid_capability"}],
+    ["CAP-68","Sensor with dependencies",{"offers.beam.requires":{"x":{"port":{"interface":"trigger","revision":"1","mode":"sample","frame":"bench","unit":"bit","result":"edge","on_loss":"block","schema":"2222222222222222222222222222222222222222222222222222222222222222"},"kinds":["sensor"],"period_ns":"10","within_ns":"12","limits":{}}}},{"error":"invalid_capability"}],
+    ["CAP-69","Empty adapter",{"offers.bridge.requires":{}},{"error":"invalid_capability"}],
+    ["CAP-70","Unversioned memory",{"offers.memory.selection":null},{"error":"invalid_capability"}],
+    ["CAP-71","Spurious selection",{"offers.beam.selection":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},{"error":"invalid_capability"}],
+    ["CAP-72","Zero update interval",{"offers.jaw.period_ns":"0"},{"error":"invalid_capability"}],
+    ["CAP-73","Negative duration",{"offers.bridge.delay_ns":"-1"},{"error":"invalid_capability"}],
+    ["CAP-74","Time out of range",{"goal.within_ns":"9223372036854775808"},{"error":"invalid_capability"}],
+    ["CAP-75","Unmatched host proof",{"$post":{"checks.orphan":{}}},{"error":"invalid_capability"}],
+    ["CAP-76","Reversed measured range",{"checks.jaw.available.x.1":9},{"error":"invalid_capability"}],
+    ["CAP-77","Limit overflow",{"offers.jaw.rated.x.1":-2147483649},{"error":"invalid_capability"}],
+    ["CAP-78","Invalid measurement unit",{"checks.jaw.available.x.0":"m/s"},{"error":"invalid_capability"}],
+    ["CAP-79","Boolean endpoints",{"checks.jaw.available.x.1":false},{"error":"invalid_capability"}],
+    ["CAP-80","Empty proof validity",{"checks.jaw.until_ns":"100"},{"error":"invalid_capability"}],
+    ["CAP-81","Unrecognized status",{"checks.jaw.status":"yes"},{"error":"invalid_capability"}],
+    ["CAP-82","Boolean budget",{"budget":true},{"error":"invalid_capability"}],
+    ["CAP-83","Budget overflow",{"budget":4294967296},{"error":"invalid_capability"}],
+    ["CAP-84","Duplicate nested field",{"$raw":["\"kind\":\"sensor\"","\"kind\":\"sensor\",\"kind\":\"sensor\""]},{"error":"invalid_capability"}],
+    ["CAP-85","Float syntax",{"$raw":["\"budget\":60","\"budget\":60.0"]},{"error":"invalid_capability"}]
+  ]
+}

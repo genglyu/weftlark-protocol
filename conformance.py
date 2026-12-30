@@ -247,6 +247,45 @@ def _id(obj):
     return hashlib.sha256(raw).hexdigest()
 
 
+def capability_traces():
+    """Expand links only. The corpus names the chosen steps, times and refusals."""
+    spec, vectors = read("capability.json"), read("capability-cases.json")
+    seen = set()
+    for name, description, changes, answer in vectors["cases"]:
+        if name in seen:
+            raise ValueError(f"duplicate capability case {name}")
+        seen.add(name)
+        data = copy.deepcopy(vectors["sample"])
+        for dst, src in changes.get("$copy", {}).items():
+            for section in ("offers", "checks"):
+                data[section][dst] = copy.deepcopy(data[section][src])
+        _patch(data, changes)
+        for key, check in data["checks"].items():
+            check.update(scope=_id(data["scope"]), offer=_id({"id": key, "offer": data["offers"][key]}))
+        _patch(data, changes.get("$post", {}))
+        line = dump(data)
+        if "$raw" in changes:
+            before, after = changes["$raw"]
+            if before not in line or "\n" in after or "\r" in after:
+                raise ValueError(f"invalid raw change {name}")
+            line = line.replace(before, after, 1)
+        error, reasons, plan, plan_id = None, [], None, None
+        if "steps" in answer:
+            steps = []
+            for key in answer["steps"]:
+                check = data["checks"][key]
+                steps.append(dict(provider=key, offer=check["offer"], proof=_id(check)))
+            plan = dict(capability="1", scope=_id(data["scope"]), goal=_id(data["goal"]),
+                        steps=steps, delay_ns=answer["delay_ns"], until_ns=answer["until_ns"])
+            plan_id = _id(plan)
+        else:
+            error, reasons = answer["error"], answer.get("reasons", [])
+            if (error not in spec["errors"] or (error == "unavailable") != bool(reasons)
+                    or reasons != sorted(set(reasons)) or not set(reasons) <= set(spec["reasons"])):
+                raise ValueError(f"invalid capability answer {name}")
+        yield name, description, [line], [dict(error=error, reasons=reasons, plan=plan, plan_id=plan_id)]
+
+
 def authoring_traces():
     """Keep the original offer and the delivered bytes independent of the author."""
     spec, vectors = read("authoring.json"), read("authoring-cases.json")
@@ -475,6 +514,7 @@ def main():
     profile.add_argument("--lock", action="store_true", help="test Lock 1 preflight")
     profile.add_argument("--learning", action="store_true", help="test Learning 1 choices")
     profile.add_argument("--authoring", action="store_true", help="test Authoring 1 deliveries")
+    profile.add_argument("--capability", action="store_true", help="test Capability 1 composition")
     profile.add_argument("--sampling", action="store_true", help="test Sampling 1 decisions")
     profile.add_argument("--residual", action="store_true", help="test Residual 1 comparisons")
     profile.add_argument("--transition", action="store_true", help="test Transition 1 consultations")
@@ -488,7 +528,9 @@ def main():
         parser.error("--emit and --expect require --case")
     if not (args.emit or args.expect or args.list or args.lint or cmd):
         parser.error("supply an adapter after --")
-    if args.transition:
+    if args.capability:
+        suite, label = capability_traces(), " Capability 1"
+    elif args.transition:
         suite, label = transition_traces(), " Transition 1"
     elif args.residual:
         suite, label = residual_traces(), " Residual 1"
@@ -526,6 +568,7 @@ def main():
                         args.lock,
                         args.learning,
                         args.authoring,
+                        args.capability,
                         args.forecast,
                         args.collective,
                         args.sampling,
