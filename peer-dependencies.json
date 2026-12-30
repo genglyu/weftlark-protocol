@@ -1,0 +1,22 @@
+{
+  "assessment": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "parents": {
+    "eye.anchor": ["eye.frame", "tag.table"],
+    "eye.relative": ["body.plate", "eye.frame", "relative.calibration"],
+    "ego.local": ["local.lidar", "local.map"],
+    "wire.bay": ["observer.identity", "wire.survey"],
+    "eye.frame": ["camera.C"],
+    "tag.table": ["layout", "tag.install"],
+    "wire.survey": ["cabinet", "wire.install"],
+    "body.plate": [],
+    "cabinet": [],
+    "camera.C": [],
+    "layout": [],
+    "local.lidar": [],
+    "local.map": [],
+    "observer.identity": [],
+    "relative.calibration": [],
+    "tag.install": [],
+    "wire.install": []
+  }
+}

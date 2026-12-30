@@ -1,0 +1,146 @@
+{
+  "now_ns": "100",
+  "question": {
+    "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "target": "car.B",
+    "observer": "car.C",
+    "marker": "station.tag",
+    "witness": "bay.circuit",
+    "frame": "plant",
+    "alignment": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "independence": "e8d32efa900e2d593cdad2577cd4020edf5a99aed222b679871cdcaa81275cfd",
+    "from_ns": "80",
+    "at_ns": "95",
+    "until_ns": "120",
+    "providers": {
+      "anchor": "eye.anchor",
+      "local": "ego.local",
+      "relative": "eye.relative",
+      "witness": "wire.bay"
+    },
+    "before": [
+      "left.B",
+      "right.B"
+    ],
+    "raw": [
+      "1111111111111111111111111111111111111111111111111111111111111111"
+    ],
+    "roots": [
+      "local.lidar",
+      "local.map"
+    ]
+  },
+  "deliveries": [
+    {
+      "via": "relay.1",
+      "received_ns": "98",
+      "fact": {
+        "question": "d4876579986b6ff7591c4738044eff5db7b33e8535b8d7bbaf7f68456ee5305c",
+        "predicate": "anchor",
+        "provider": "eye.anchor",
+        "observer": "car.C",
+        "observed": "station.tag",
+        "applies_to": "car.C",
+        "support": [
+          "bay.left"
+        ],
+        "raw": [
+          "2222222222222222222222222222222222222222222222222222222222222222"
+        ],
+        "roots": [
+          "camera.C",
+          "layout",
+          "tag.install"
+        ],
+        "sampled_ns": "88",
+        "latest_ns": "90",
+        "until_ns": "115"
+      }
+    },
+    {
+      "via": "relay.2",
+      "received_ns": "99",
+      "fact": {
+        "question": "d4876579986b6ff7591c4738044eff5db7b33e8535b8d7bbaf7f68456ee5305c",
+        "predicate": "anchor",
+        "provider": "eye.anchor",
+        "observer": "car.C",
+        "observed": "station.tag",
+        "applies_to": "car.C",
+        "support": [
+          "bay.left"
+        ],
+        "raw": [
+          "2222222222222222222222222222222222222222222222222222222222222222"
+        ],
+        "roots": [
+          "camera.C",
+          "layout",
+          "tag.install"
+        ],
+        "sampled_ns": "88",
+        "latest_ns": "90",
+        "until_ns": "115"
+      }
+    },
+    {
+      "via": "relay.1",
+      "received_ns": "98",
+      "fact": {
+        "question": "d4876579986b6ff7591c4738044eff5db7b33e8535b8d7bbaf7f68456ee5305c",
+        "predicate": "relative",
+        "provider": "eye.relative",
+        "observer": "car.C",
+        "observed": "car.B",
+        "applies_to": "car.B",
+        "support": [
+          [
+            "bay.left",
+            "left.B"
+          ],
+          [
+            "bay.right",
+            "right.B"
+          ]
+        ],
+        "raw": [
+          "2222222222222222222222222222222222222222222222222222222222222222"
+        ],
+        "roots": [
+          "body.plate",
+          "camera.C",
+          "relative.calibration"
+        ],
+        "sampled_ns": "88",
+        "latest_ns": "90",
+        "until_ns": "115"
+      }
+    },
+    {
+      "via": "station",
+      "received_ns": "98",
+      "fact": {
+        "question": "d4876579986b6ff7591c4738044eff5db7b33e8535b8d7bbaf7f68456ee5305c",
+        "predicate": "witness",
+        "provider": "wire.bay",
+        "observer": "bay.circuit",
+        "observed": "car.C",
+        "applies_to": "car.C",
+        "support": [
+          "bay.left"
+        ],
+        "raw": [
+          "3333333333333333333333333333333333333333333333333333333333333333"
+        ],
+        "roots": [
+          "cabinet",
+          "observer.identity",
+          "wire.install"
+        ],
+        "sampled_ns": "88",
+        "latest_ns": "90",
+        "until_ns": "115"
+      }
+    }
+  ]
+}

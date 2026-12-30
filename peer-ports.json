@@ -1,0 +1,52 @@
+{
+  "review": {
+    "interface": "peer.review",
+    "revision": "1",
+    "mode": "observe",
+    "frame": "query",
+    "unit": "hypothesis",
+    "result": "support_set",
+    "on_loss": "withhold",
+    "meaning": "conditional_only"
+  },
+  "anchor": {
+    "interface": "peer.anchor",
+    "revision": "1",
+    "mode": "observe",
+    "frame": "query",
+    "unit": "hypothesis",
+    "result": "observer_place",
+    "on_loss": "withhold",
+    "meaning": "marker_to_observer"
+  },
+  "local": {
+    "interface": "peer.local",
+    "revision": "1",
+    "mode": "observe",
+    "frame": "query",
+    "unit": "hypothesis",
+    "result": "target_prior",
+    "on_loss": "withhold",
+    "meaning": "target_candidates"
+  },
+  "relative": {
+    "interface": "peer.relative",
+    "revision": "1",
+    "mode": "observe",
+    "frame": "query",
+    "unit": "hypothesis",
+    "result": "target_relative",
+    "on_loss": "withhold",
+    "meaning": "observer_to_target"
+  },
+  "witness": {
+    "interface": "peer.witness",
+    "revision": "1",
+    "mode": "observe",
+    "frame": "query",
+    "unit": "hypothesis",
+    "result": "observer_presence",
+    "on_loss": "withhold",
+    "meaning": "observer_in_place"
+  }
+}
