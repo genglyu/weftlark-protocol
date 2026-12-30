@@ -1,0 +1,117 @@
+{
+  "request": {
+    "world": "simulation",
+    "run": "aisle",
+    "clock": "plant",
+    "clock_epoch": 3,
+    "job": "return.home",
+    "requester": "C",
+    "route": "door",
+    "verifier": "station",
+    "loss": "6f05504f2f99b70fca1854b82ac1e3d904653c88d1a75d47354353b8c6afe526",
+    "opened_ns": "10",
+    "until_ns": "200",
+    "helpers": {
+      "D": "d4846913f27965d14c2b4044c9c8abaf4fa4acef9f9c293658dfedc6ab26dda6",
+      "E": "699704c1c5c02a1c247c5ca8bb631abd7c3c1a1b24d4c212c86628d1589ba514"
+    },
+    "needs": [
+      "front",
+      "rear",
+      "qr"
+    ]
+  },
+  "attempts": [
+    {
+      "helper": "D",
+      "fact": {
+        "on": "5d3f208767d0697972dd4a4b440b5af5d818479ad1a1a039baf6befe609dfe15",
+        "at_ns": "15",
+        "proof": "c5912a53e4232965fac4b2868f31073b5b677fec42c88001d8bdf05a49fc3ad6",
+        "state": "pass",
+        "pin": "d4846913f27965d14c2b4044c9c8abaf4fa4acef9f9c293658dfedc6ab26dda6",
+        "until_ns": "50"
+      },
+      "suggestion": {
+        "on": "a5509eb70ee16d5df15bd7d147153e5e660d39bb051e3c757e4b433a1c410def",
+        "at_ns": "20",
+        "proof": "c42723521d4c5b9e368ae328959a76d8f0c34c58c19ea11aee8d7f37dbd6899d",
+        "state": "pass",
+        "until_ns": "40"
+      },
+      "order": {
+        "on": "777e33640e6daae23ace80d7f0237af8f8fd14b0264eb7820280fa225fd95c64",
+        "pin": "d4846913f27965d14c2b4044c9c8abaf4fa4acef9f9c293658dfedc6ab26dda6",
+        "at_ns": "25",
+        "status": "declined",
+        "proof": "84d2ee78193f3860c24686c36bcfc0010a7e7df4deeb2eb3e7a544b0f5b86462"
+      }
+    },
+    {
+      "helper": "E",
+      "fact": {
+        "on": "5d3f208767d0697972dd4a4b440b5af5d818479ad1a1a039baf6befe609dfe15",
+        "at_ns": "45",
+        "proof": "bfcba079e2fe1780bc45c8254f75e77302bdc57b9e274e7a1b6ba42b457af891",
+        "state": "pass",
+        "pin": "699704c1c5c02a1c247c5ca8bb631abd7c3c1a1b24d4c212c86628d1589ba514",
+        "until_ns": "80"
+      },
+      "suggestion": {
+        "on": "0c3001c6d01cff82cb3e1a820ab084634aa7c465b335764bf048e53ffec9d818",
+        "at_ns": "50",
+        "proof": "cc104d76e9888ea9ea6dcf72339c1daa52e227923e0119fda31d96e3df97bf18",
+        "state": "pass",
+        "until_ns": "70"
+      },
+      "order": {
+        "on": "05ea17806b5dc336367ab016acef11db58c8c575e89f0003784f4124a149c605",
+        "pin": "699704c1c5c02a1c247c5ca8bb631abd7c3c1a1b24d4c212c86628d1589ba514",
+        "at_ns": "55",
+        "status": "claimed",
+        "proof": "634fb1d260cf3f0bc8aeda1310cf4c7506c006c857ab263bd0593737799026c0"
+      }
+    }
+  ],
+  "stop": {
+    "on": "4e40a24735f0d2f45524c2621dfa8eb3fd40ead7f55d8d06d02643402814fb8f",
+    "at_ns": "105",
+    "proof": "59b8053e8325ac17ad72e4d7835e19ab35b7f8e0c4ec0b3e2045860ca1d45e7f",
+    "state": "pass",
+    "source": "station"
+  },
+  "exit": {
+    "on": "5922d4aac34bf405a2b2ac8d49be4b4e2b3b6ad966acb7d2e43f1e8d920f94f9",
+    "at_ns": "110",
+    "proof": "19e7e22e8e435f5a02e95ffabdd85f2363b34bee51854b81a566e15fda3ab541",
+    "state": "pass",
+    "source": "station"
+  },
+  "recheck": {
+    "on": "adbe2bfe9fd8b795998c86d03b1155c7ff796a22ec7e238d2fe39c728ffd97ab",
+    "at_ns": "135",
+    "proof": "695bddcfe4203b70e8323dded103071e867d86233ec3c8868b3558bfa831368e",
+    "state": "pass",
+    "source": "C",
+    "observations": {
+      "front": {
+        "raw": "d3b6e8836de5ebe9aa669e422e76cf7bea352efd62f07118ef0397fcb33427f1",
+        "lower_ns": "120",
+        "upper_ns": "123",
+        "state": "pass"
+      },
+      "rear": {
+        "raw": "00167c194ff46f5ad4a56910a51142e8e1ca9959ea902bfeae5da0bb5dac7065",
+        "lower_ns": "121",
+        "upper_ns": "124",
+        "state": "pass"
+      },
+      "qr": {
+        "raw": "edaebdf532b0b0725c094b0b250205632a0db677541f01fd317a564edca8e625",
+        "lower_ns": "122",
+        "upper_ns": "125",
+        "state": "pass"
+      }
+    }
+  }
+}

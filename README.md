@@ -30,6 +30,8 @@
 
 [多资源共同询问与公平性](INQUIRY.md)用[三组两时隙样本](inquiry-example.json)核对部分暂留、共同读取和逐端退出。同一批观测可以支持“看到了目标”，仍无法证明“只有一件”。跨批另计每个主体的等待和漏单。下游占用另查[工位历史](inquiry-station.json)。
 
+[帮对方重新看见](VISIBILITY.md)把回答、建议让路、领单、停稳、退出和原机复采分开。附[匹配副本的删点记录](visibility-view.json)及[从任务核对 Use 2 起点](visibility-starts.json)的独立样本。
+
 [来源约束 Scope 1](SCOPE.md) 是 0.2 的可选扩展。它区分仿真执行、物理执行和各次独立运行，限制推演、历史回放和仿真真值可以产生的作用。使用 `python3 -B conformance.py --scope --list` 查看配套案例。
 
 [版本锁 Lock 1](LOCK.md) 是依赖 Scope 1 的可选扩展。行为版本和运行绑定分别按内容锁定。配套的[通信边界与替换判据](TRANSPORT.md)说明换成 ROS 2、消息队列或进程内调用时应当保留哪些事实。装载检查独立运行，每行一份清单与安装记录。

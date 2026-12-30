@@ -1,0 +1,67 @@
+{
+  "source": {
+    "world": "simulation",
+    "run": "aisle",
+    "clock": "plant",
+    "clock_epoch": 3,
+    "observer": "E",
+    "subject": "C",
+    "pin": "699704c1c5c02a1c247c5ca8bb631abd7c3c1a1b24d4c212c86628d1589ba514",
+    "frame": "floor",
+    "calibration": "8f6da0489f7d0f5d586eb0bb9b3f75549b2a7c8038a239d63ccb058d539bf0db",
+    "raw": "4c522949265daa3973b2389b594a235b5c6e47c70d2af6e23bd14f8173f56280",
+    "lower_ns": "35",
+    "upper_ns": "40",
+    "until_ns": "100",
+    "streams": {
+      "front": {
+        "capture": "0f26fb408480e3f4a8f3c085ccf4ea5f87922cec3aafc3a674dcf2f49fed50ed",
+        "count": 4
+      },
+      "rear": {
+        "capture": "a59a904543ca7f205898721a8cfc52550e5cfc350e1dcb162ca297904e75cd00",
+        "count": 3
+      }
+    }
+  },
+  "steps": [
+    {
+      "parent": "1f6b275b330daf0b14f1377542add5fac10fdc2be050e3e97fb06b4c9e67a26d",
+      "output": "9be06c2a312a0cbbd5e48a0a792e758ad01538a1fef29832d69c2c7da853f400",
+      "method": "d960ed66fcc7360d0595323af8c4c35707f1c6aeac204e8d2055efdae3742264",
+      "relative": {
+        "on": "1f6b275b330daf0b14f1377542add5fac10fdc2be050e3e97fb06b4c9e67a26d",
+        "state": "pass",
+        "proof": "dc7eeaf8e372a822edfd20d7305b53225613a931c86917a6f0c17fda681aa035"
+      },
+      "until_ns": "90",
+      "removed": {
+        "front": [
+          1
+        ],
+        "rear": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "parent": "93658fed1ff49b447a92592768eb18c98a34953590de42ed45d83a71ead6efde",
+      "output": "5e218bddabb310a40b617f39c31fa518ac1cd1bcace916e8b1c0847c2b228172",
+      "method": "cbc93dfda2a40ffb4150f3eeb7b43e28a65bd49a2dc8fd6eb2f2827096d61c0b",
+      "relative": {
+        "on": "1f6b275b330daf0b14f1377542add5fac10fdc2be050e3e97fb06b4c9e67a26d",
+        "state": "pass",
+        "proof": "dc7eeaf8e372a822edfd20d7305b53225613a931c86917a6f0c17fda681aa035"
+      },
+      "until_ns": "80",
+      "removed": {
+        "front": [
+          3
+        ],
+        "rear": []
+      }
+    }
+  ],
+  "now_ns": "45"
+}

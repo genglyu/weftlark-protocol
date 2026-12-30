@@ -1,0 +1,208 @@
+{
+  "packet": {
+    "intent": {
+      "use": "2",
+      "pin": "1111111111111111111111111111111111111111111111111111111111111111",
+      "plan": "2222222222222222222222222222222222222222222222222222222222222222",
+      "membership": "3333333333333333333333333333333333333333333333333333333333333333",
+      "run": "cell",
+      "member": "gate",
+      "resource": "slide",
+      "task": "hold",
+      "generation": 7,
+      "seq": 3,
+      "action": "4444444444444444444444444444444444444444444444444444444444444444",
+      "epoch": 2,
+      "clock": "plant",
+      "clock_epoch": 5,
+      "accepted_ns": "10",
+      "expires_ns": "200",
+      "deadline_ns": "220",
+      "plan_until_ns": "210",
+      "tick_ns": "3",
+      "watch_ns": "30",
+      "requirements": {
+        "entry": {
+          "phase": "entry",
+          "source": "position",
+          "clock": "local",
+          "epoch": 4,
+          "mapping": "5555555555555555555555555555555555555555555555555555555555555555",
+          "ttl_ns": "170"
+        },
+        "space": {
+          "phase": "continuous",
+          "source": "clear",
+          "clock": "plant",
+          "epoch": 5,
+          "mapping": "6666666666666666666666666666666666666666666666666666666666666666",
+          "ttl_ns": "160"
+        }
+      },
+      "guards": {
+        "clock": {
+          "source": "shared.reference",
+          "contract": "7777777777777777777777777777777777777777777777777777777777777777",
+          "since_ns": "14",
+          "mode": "invariant"
+        },
+        "authority": {
+          "source": "writer",
+          "contract": "8888888888888888888888888888888888888888888888888888888888888888",
+          "since_ns": "10",
+          "mode": "interlock"
+        }
+      }
+    },
+    "first": {
+      "at_ns": "50",
+      "authority": "pass",
+      "bound_ns": "10",
+      "facts": {
+        "entry": {
+          "sample": 1,
+          "evidence": "9999999999999999999999999999999999999999999999999999999999999999",
+          "mapping": "5555555555555555555555555555555555555555555555555555555555555555",
+          "lower_ns": "12",
+          "upper_ns": "13",
+          "arrived_ns": "15",
+          "until_ns": "180",
+          "state": "pass"
+        },
+        "space": {
+          "sample": 3,
+          "evidence": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "mapping": "6666666666666666666666666666666666666666666666666666666666666666",
+          "lower_ns": "12",
+          "upper_ns": "12",
+          "arrived_ns": "13",
+          "until_ns": "190",
+          "state": "pass"
+        }
+      },
+      "coverage": {
+        "clock": {
+          "seal": "54a4f11784b38024253b6c4fe7e2dec7bdfd206f60d553b1d6d2acac3279a169",
+          "proof": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "basis": "monitor",
+          "from_ns": "14",
+          "through_ns": "50",
+          "intact": "pass",
+          "protected_until_ns": "61"
+        },
+        "authority": {
+          "seal": "818fd773415091c084ccdf0e9b73ac74f489860a25b0f89871e5bcb2dfe1ef7b",
+          "proof": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "basis": "monitor",
+          "from_ns": "10",
+          "through_ns": "50",
+          "intact": "pass",
+          "protected_until_ns": "61"
+        }
+      },
+      "current": "a0d48acbb75b2496e1267b90ff8fc096820ac045400ed56165db97a91efd3b81"
+    },
+    "actual": {
+      "proof": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "written": true,
+      "at_ns": "60",
+      "intact": "pass",
+      "intent": "a0d48acbb75b2496e1267b90ff8fc096820ac045400ed56165db97a91efd3b81"
+    },
+    "watch": [
+      {
+        "at_ns": "70",
+        "authority": "pass",
+        "bound_ns": "3",
+        "facts": {
+          "space": {
+            "sample": 3,
+            "evidence": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "mapping": "6666666666666666666666666666666666666666666666666666666666666666",
+            "lower_ns": "12",
+            "upper_ns": "12",
+            "arrived_ns": "13",
+            "until_ns": "190",
+            "state": "pass"
+          }
+        },
+        "coverage": {
+          "clock": {
+            "seal": "54a4f11784b38024253b6c4fe7e2dec7bdfd206f60d553b1d6d2acac3279a169",
+            "proof": "0202020202020202020202020202020202020202020202020202020202020202",
+            "basis": "monitor",
+            "from_ns": "14",
+            "through_ns": "70",
+            "intact": "pass",
+            "protected_until_ns": "74"
+          },
+          "authority": {
+            "seal": "818fd773415091c084ccdf0e9b73ac74f489860a25b0f89871e5bcb2dfe1ef7b",
+            "proof": "0101010101010101010101010101010101010101010101010101010101010101",
+            "basis": "monitor",
+            "from_ns": "10",
+            "through_ns": "70",
+            "intact": "pass",
+            "protected_until_ns": "74"
+          }
+        },
+        "current": "a0d48acbb75b2496e1267b90ff8fc096820ac045400ed56165db97a91efd3b81"
+      },
+      {
+        "at_ns": "90",
+        "authority": "pass",
+        "bound_ns": "2",
+        "facts": {
+          "space": {
+            "sample": 3,
+            "evidence": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "mapping": "6666666666666666666666666666666666666666666666666666666666666666",
+            "lower_ns": "12",
+            "upper_ns": "12",
+            "arrived_ns": "13",
+            "until_ns": "190",
+            "state": "pass"
+          }
+        },
+        "coverage": {
+          "clock": {
+            "seal": "54a4f11784b38024253b6c4fe7e2dec7bdfd206f60d553b1d6d2acac3279a169",
+            "proof": "0404040404040404040404040404040404040404040404040404040404040404",
+            "basis": "monitor",
+            "from_ns": "14",
+            "through_ns": "90",
+            "intact": "pass",
+            "protected_until_ns": "93"
+          },
+          "authority": {
+            "seal": "818fd773415091c084ccdf0e9b73ac74f489860a25b0f89871e5bcb2dfe1ef7b",
+            "proof": "0303030303030303030303030303030303030303030303030303030303030303",
+            "basis": "monitor",
+            "from_ns": "10",
+            "through_ns": "90",
+            "intact": "pass",
+            "protected_until_ns": "93"
+          }
+        },
+        "current": "a0d48acbb75b2496e1267b90ff8fc096820ac045400ed56165db97a91efd3b81"
+      }
+    ]
+  },
+  "starts": {
+    "candidate": "ea739f115915334be775f0bd9855ac0c3c23a365acfa2b8fee0c3a5789944eef",
+    "guards": {
+      "authority": {
+        "source": "writer",
+        "mode": "interlock",
+        "required_from_ns": "10",
+        "basis": "b0a8291bfc03fae6f610ad29ffcbf9af3972fa91e2172f0c56dd126de16c5ac3"
+      },
+      "clock": {
+        "source": "shared.reference",
+        "mode": "invariant",
+        "required_from_ns": "14",
+        "basis": "b0a8291bfc03fae6f610ad29ffcbf9af3972fa91e2172f0c56dd126de16c5ac3"
+      }
+    }
+  }
+}
