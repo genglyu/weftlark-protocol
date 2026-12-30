@@ -1,0 +1,261 @@
+{
+  "plan": {
+    "world": "simulation",
+    "run": "cell.1",
+    "clock": "plant",
+    "clock_epoch": 5,
+    "batch": 1,
+    "policy": "common",
+    "priority": [
+      "Q0",
+      "Q2",
+      "Q1"
+    ],
+    "ports": {
+      "A": "2d6f283a37a72066ba4a642409e82853ca149a7ca8d3194b197b86805d3967e4",
+      "B": "53fc607366a67181357f41f7e89f7759f2e63b495c28201c03256306d4f1b68c",
+      "C": "13562f3a4de46753881772c9b19ba464fd3d7ee1edfe3378a2b8922db310e277"
+    },
+    "questions": {
+      "Q0": {
+        "member": "A",
+        "order": "order.A",
+        "station": "door.A",
+        "target": "tray.A",
+        "occupancy": "c1ded3646bb25d76cc438706f5c11b38ec73244cbaf73e27f3b1a2e8ef218e88",
+        "keeper": "keeper.A",
+        "verifier": "inventory.A",
+        "accepted_ns": "0",
+        "ready_by_ns": "270000000",
+        "until_ns": "273000000",
+        "ttl_ns": "250000000",
+        "needs": {
+          "A": {
+            "source": "D.A",
+            "roles": [
+              "carrier"
+            ]
+          },
+          "C": {
+            "source": "E.C",
+            "roles": [
+              "item"
+            ]
+          }
+        }
+      },
+      "Q1": {
+        "member": "B",
+        "order": "order.B",
+        "station": "door.B",
+        "target": "tray.B",
+        "occupancy": "1aecabf0c2c2b558065620c6b32e1b9f9d04bc67a32dd5bdb06f9cea5e30281c",
+        "keeper": "keeper.B",
+        "verifier": "inventory.B",
+        "accepted_ns": "0",
+        "ready_by_ns": "270000000",
+        "until_ns": "273000000",
+        "ttl_ns": "250000000",
+        "needs": {
+          "B": {
+            "source": "D.B",
+            "roles": [
+              "carrier"
+            ]
+          },
+          "A": {
+            "source": "E.A",
+            "roles": [
+              "item"
+            ]
+          }
+        }
+      },
+      "Q2": {
+        "member": "C",
+        "order": "order.C",
+        "station": "door.C",
+        "target": "tray.C",
+        "occupancy": "649922cdfb4c34dc6079b7b63b9b7a74394db9daaba74aeade72e67cf31f0868",
+        "keeper": "keeper.C",
+        "verifier": "inventory.C",
+        "accepted_ns": "300000000",
+        "ready_by_ns": "570000000",
+        "until_ns": "573000000",
+        "ttl_ns": "250000000",
+        "needs": {
+          "C": {
+            "source": "D.C",
+            "roles": [
+              "carrier"
+            ]
+          },
+          "B": {
+            "source": "E.B",
+            "roles": [
+              "item"
+            ]
+          }
+        }
+      }
+    },
+    "held": {}
+  },
+  "slots": [
+    {
+      "acks": {
+        "A": "e39f282493d81f15d3f7745fbfb73e0e413161de0668358b0aff3ea0bfa92eca",
+        "B": "2f75b5e34bbc8e41d5a992c119f3b0818facdc001f7f0fb384d676970f0cfd0c",
+        "C": "d5edb7d5d0dfc508b5eb962214609d86198658e8a8860f7213722d56d4c86e3c"
+      },
+      "answers": {
+        "Q0": {
+          "ticket": "b124a72f12a53d935ef23c072755b678274a8908247c70089dddeec14c4f0773",
+          "parts": {
+            "A": {
+              "ticket": "b124a72f12a53d935ef23c072755b678274a8908247c70089dddeec14c4f0773",
+              "source": "D.A",
+              "raw": "3972abd2327dc08af576d099cff673a21f08890419532eae9adc819cc731b598",
+              "support": [
+                "carrier"
+              ],
+              "state": "pass",
+              "lower_ns": "38000000",
+              "upper_ns": "184000000",
+              "arrived_ns": "220000000"
+            },
+            "C": {
+              "ticket": "b124a72f12a53d935ef23c072755b678274a8908247c70089dddeec14c4f0773",
+              "source": "E.C",
+              "raw": "ea3b3d2e5a584722dadf55100988ca1fd6e5586431cb58ba4d46a2658efd7807",
+              "support": [
+                "item"
+              ],
+              "state": "pass",
+              "lower_ns": "38000000",
+              "upper_ns": "215000000",
+              "arrived_ns": "247000000"
+            }
+          },
+          "ready_ns": "249000000",
+          "check_ns": "270000000",
+          "bound_ns": "2000000",
+          "checked_ns": "271000000",
+          "custody": [
+            {
+              "ticket": "b124a72f12a53d935ef23c072755b678274a8908247c70089dddeec14c4f0773",
+              "occupancy": "c1ded3646bb25d76cc438706f5c11b38ec73244cbaf73e27f3b1a2e8ef218e88",
+              "source": "keeper.A",
+              "from_ns": "38000000",
+              "through_ns": "180000000",
+              "state": "pass",
+              "proof": "9b0aa0422b8c3f251e480be42a494142ef335942cd8013c6c2a47d0b0547d81c"
+            },
+            {
+              "ticket": "b124a72f12a53d935ef23c072755b678274a8908247c70089dddeec14c4f0773",
+              "occupancy": "c1ded3646bb25d76cc438706f5c11b38ec73244cbaf73e27f3b1a2e8ef218e88",
+              "source": "keeper.A",
+              "from_ns": "180000000",
+              "through_ns": "271000000",
+              "state": "pass",
+              "proof": "8d75db46a789025aeba7fbfdc5a1b7c9bc8715aee5de47d97bc6aa4cc6fe7591"
+            }
+          ],
+          "unique": null
+        }
+      },
+      "returns": {
+        "A": {
+          "ticket": "b124a72f12a53d935ef23c072755b678274a8908247c70089dddeec14c4f0773",
+          "pin": "2d6f283a37a72066ba4a642409e82853ca149a7ca8d3194b197b86805d3967e4",
+          "state": "pass",
+          "proof": "68228efcf2dd7bbf0b386417a677a03b0003ad7c02659d8974463a3f32142d96"
+        },
+        "C": {
+          "ticket": "b124a72f12a53d935ef23c072755b678274a8908247c70089dddeec14c4f0773",
+          "pin": "13562f3a4de46753881772c9b19ba464fd3d7ee1edfe3378a2b8922db310e277",
+          "state": "pass",
+          "proof": "6c06220afc6095f1b07e1f54c7f91292f3fa10a779e662aafcf32f0721f263df"
+        }
+      }
+    },
+    {
+      "acks": {
+        "A": "3056c6be89f9dc94654948528bbd1da636bf47eb255111786197d0aaec2e6d2f",
+        "B": "1550cfad2af08e6ae56b67a172d530da296877bef826dca84328d49c2e83a218",
+        "C": "75f5a43fb8366c482b66f9bb9804a6e00dcb26b47a79e31c384a89be6e8d9135"
+      },
+      "answers": {
+        "Q2": {
+          "ticket": "ff0713ccc312f4e8a57f131bbcffaf358b255ee3466ea2cc1e67c0b6eb561084",
+          "parts": {
+            "C": {
+              "ticket": "ff0713ccc312f4e8a57f131bbcffaf358b255ee3466ea2cc1e67c0b6eb561084",
+              "source": "D.C",
+              "raw": "10f8dfa0e3e3aa5a9282e4a0a9ebf1f35a4a755772abc3d62a1ac014992352a3",
+              "support": [
+                "carrier"
+              ],
+              "state": "pass",
+              "lower_ns": "338000000",
+              "upper_ns": "484000000",
+              "arrived_ns": "520000000"
+            },
+            "B": {
+              "ticket": "ff0713ccc312f4e8a57f131bbcffaf358b255ee3466ea2cc1e67c0b6eb561084",
+              "source": "E.B",
+              "raw": "839624cf9264f3c7719b5a6d0bcebdbe75f1da552168521ac45b810659ccd83f",
+              "support": [
+                "item"
+              ],
+              "state": "pass",
+              "lower_ns": "338000000",
+              "upper_ns": "515000000",
+              "arrived_ns": "547000000"
+            }
+          },
+          "ready_ns": "549000000",
+          "check_ns": "570000000",
+          "bound_ns": "2000000",
+          "checked_ns": "571000000",
+          "custody": [
+            {
+              "ticket": "ff0713ccc312f4e8a57f131bbcffaf358b255ee3466ea2cc1e67c0b6eb561084",
+              "occupancy": "649922cdfb4c34dc6079b7b63b9b7a74394db9daaba74aeade72e67cf31f0868",
+              "source": "keeper.C",
+              "from_ns": "338000000",
+              "through_ns": "480000000",
+              "state": "pass",
+              "proof": "e8df86a3e345141ef9db4e52535c12080d4dd25ebe7ded69ef08c24c34cdb633"
+            },
+            {
+              "ticket": "ff0713ccc312f4e8a57f131bbcffaf358b255ee3466ea2cc1e67c0b6eb561084",
+              "occupancy": "649922cdfb4c34dc6079b7b63b9b7a74394db9daaba74aeade72e67cf31f0868",
+              "source": "keeper.C",
+              "from_ns": "480000000",
+              "through_ns": "571000000",
+              "state": "pass",
+              "proof": "9b2fa6a9dcf396933541d636a8fc646b76a768bfdba4fa31f745771b24dfd3bf"
+            }
+          ],
+          "unique": {
+            "ticket": "ff0713ccc312f4e8a57f131bbcffaf358b255ee3466ea2cc1e67c0b6eb561084",
+            "source": "inventory.C",
+            "occupancy": "649922cdfb4c34dc6079b7b63b9b7a74394db9daaba74aeade72e67cf31f0868",
+            "at_ns": "571000000",
+            "state": "pass",
+            "proof": "9b754eb4db41a76835677362d4a2bad7edea5fbefbc72ac8aa213a9701148843"
+          }
+        }
+      },
+      "returns": {
+        "C": {
+          "ticket": "ff0713ccc312f4e8a57f131bbcffaf358b255ee3466ea2cc1e67c0b6eb561084",
+          "pin": "13562f3a4de46753881772c9b19ba464fd3d7ee1edfe3378a2b8922db310e277",
+          "state": "pass",
+          "proof": "ea9f36363b3bf7d61c774ace23723c97f4649648101f4a359056aa0bcede821b"
+        }
+      }
+    }
+  ]
+}
