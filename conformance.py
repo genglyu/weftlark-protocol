@@ -30,8 +30,8 @@ def read(name):
     return load((ROOT / name).read_text(encoding="utf-8"))
 
 
-def dump(value):
-    return json.dumps(value, separators=(",", ":"), allow_nan=False)
+def dump(value, *, sort_keys=False):
+    return json.dumps(value, separators=(",", ":"), allow_nan=False, sort_keys=sort_keys)
 
 
 WIRE = read("wire.json")
@@ -294,8 +294,17 @@ def membership_traces():
 
 
 def use_traces():
+    return _use_traces("use")
+
+
+def use2_traces():
+    return _use_traces("use2")
+
+
+def _use_traces(profile):
     """Expand hand-labelled use windows and identity links, without a decision rule."""
-    spec, vectors = read("use.json"), read("use-cases.json")
+    spec, vectors = read(profile + ".json"), read(profile + "-cases.json")
+    original = _id(vectors["sample"]["intent"])
     grades = {r: k for k, rs in spec["reasons"].items() for r in rs}
     states = {r: k for k, rs in spec["write_reasons"].items() for r in rs}
 
@@ -324,11 +333,18 @@ def use_traces():
         else:
             raise ValueError(f"invalid use result {name}")
         _patch(data, changes)
-        key = _id((vectors["sample"] if changes.get("$old") else data)["intent"])
+        key = _id(data["intent"])
         for check in [data["first"], *data["watch"]]:
-            check.setdefault("current", key)
+            check.setdefault("current", original if changes.get("$old") else key)
+            # Only expand explicit links so a missing seal stays missing.
+            if profile == "use2" and isinstance(check.get("coverage"), dict):
+                for guard, evidence in check["coverage"].items():
+                    link = evidence.get("seal") if isinstance(evidence, dict) else None
+                    if link in ("$seal", "$old_seal"):
+                        source = original if link == "$old_seal" else key
+                        evidence["seal"] = _id({"guard": guard, "intent": source})
         if data["actual"] is not None:
-            data["actual"].setdefault("intent", _id(data["intent"]))
+            data["actual"].setdefault("intent", key)
         line = dump(data)
         if "$raw" in changes:
             before, after = changes["$raw"]
@@ -584,7 +600,13 @@ def check(command, inputs, outputs, timeout, scoped=False, offline=False):
         raise ValueError(f"got {len(lines)} replies, expected {len(outputs)}")
     for n, (line, want) in enumerate(zip(lines, outputs, strict=True), start=1):
         got = load(line)
-        if got != want or (not offline and not valid_output(got, scoped)):
+        if offline:
+            # Python equality conflates true with 1. JSON types matter even
+            # for profiles that do not use the base reply schema.
+            valid = dump(got, sort_keys=True) == dump(want, sort_keys=True)
+        else:
+            valid = got == want and valid_output(got, scoped)
+        if not valid:
             raise ValueError(
                 f"step {n}\n  input {inputs[n - 1]}\n  want  {dump(want)}\n  got   {line[:500]}"
             )
@@ -607,6 +629,7 @@ def main():
     profile.add_argument("--authoring", action="store_true", help="test Authoring 1 deliveries")
     profile.add_argument("--capability", action="store_true", help="test Capability 1 composition")
     profile.add_argument("--use", action="store_true", help="test Use 1 first write and supervision")
+    profile.add_argument("--use2", action="store_true", help="test Use 2 guard coverage")
     profile.add_argument("--membership", action="store_true", help="test Membership 1 hot plug")
     profile.add_argument("--sampling", action="store_true", help="test Sampling 1 decisions")
     profile.add_argument("--residual", action="store_true", help="test Residual 1 comparisons")
@@ -625,6 +648,8 @@ def main():
         suite, label = membership_traces(), " Membership 1"
     elif args.use:
         suite, label = use_traces(), " Use 1"
+    elif args.use2:
+        suite, label = use2_traces(), " Use 2"
     elif args.capability:
         suite, label = capability_traces(), " Capability 1"
     elif args.transition:
@@ -667,6 +692,7 @@ def main():
                         args.authoring,
                         args.capability,
                         args.use,
+                        args.use2,
                         args.membership,
                         args.forecast,
                         args.collective,

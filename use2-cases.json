@@ -1,0 +1,305 @@
+{
+  "sample":{
+    "intent": {
+      "use": "2",
+      "pin": "1111111111111111111111111111111111111111111111111111111111111111",
+      "plan": "2222222222222222222222222222222222222222222222222222222222222222",
+      "membership": "3333333333333333333333333333333333333333333333333333333333333333",
+      "run": "cell",
+      "member": "gate",
+      "resource": "slide",
+      "task": "hold",
+      "generation": 7,
+      "seq": 3,
+      "action": "4444444444444444444444444444444444444444444444444444444444444444",
+      "epoch": 2,
+      "clock": "plant",
+      "clock_epoch": 5,
+      "accepted_ns": "10",
+      "expires_ns": "200",
+      "deadline_ns": "220",
+      "plan_until_ns": "210",
+      "tick_ns": "3",
+      "watch_ns": "30",
+      "requirements": {
+        "entry": {
+          "phase": "entry",
+          "source": "position",
+          "clock": "local",
+          "epoch": 4,
+          "mapping": "5555555555555555555555555555555555555555555555555555555555555555",
+          "ttl_ns": "170"
+        },
+        "space": {
+          "phase": "continuous",
+          "source": "clear",
+          "clock": "plant",
+          "epoch": 5,
+          "mapping": "6666666666666666666666666666666666666666666666666666666666666666",
+          "ttl_ns": "160"
+        }
+      },
+      "guards": {
+        "clock": {
+          "source": "shared.reference",
+          "contract": "7777777777777777777777777777777777777777777777777777777777777777",
+          "since_ns": "14",
+          "mode": "invariant"
+        },
+        "authority": {
+          "source": "writer",
+          "contract": "8888888888888888888888888888888888888888888888888888888888888888",
+          "since_ns": "10",
+          "mode": "interlock"
+        }
+      }
+    },
+    "first": {
+      "at_ns": "50",
+      "authority": "pass",
+      "bound_ns": "10",
+      "facts": {
+        "entry": {
+          "sample": 1,
+          "evidence": "9999999999999999999999999999999999999999999999999999999999999999",
+          "mapping": "5555555555555555555555555555555555555555555555555555555555555555",
+          "lower_ns": "12",
+          "upper_ns": "13",
+          "arrived_ns": "15",
+          "until_ns": "180",
+          "state": "pass"
+        },
+        "space": {
+          "sample": 3,
+          "evidence": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "mapping": "6666666666666666666666666666666666666666666666666666666666666666",
+          "lower_ns": "12",
+          "upper_ns": "12",
+          "arrived_ns": "13",
+          "until_ns": "190",
+          "state": "pass"
+        }
+      },
+      "coverage": {
+        "clock": {
+          "seal": "$seal",
+          "proof": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "basis": "monitor",
+          "from_ns": "14",
+          "through_ns": "50",
+          "intact": "pass",
+          "protected_until_ns": "61"
+        },
+        "authority": {
+          "seal": "$seal",
+          "proof": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "basis": "monitor",
+          "from_ns": "10",
+          "through_ns": "50",
+          "intact": "pass",
+          "protected_until_ns": "61"
+        }
+      }
+    },
+    "actual": {
+      "proof": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "written": true,
+      "at_ns": "60",
+      "intact": "pass"
+    },
+    "watch": [
+      {
+        "at_ns": "70",
+        "authority": "pass",
+        "bound_ns": "3",
+        "facts": {
+          "space": {
+            "sample": 3,
+            "evidence": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "mapping": "6666666666666666666666666666666666666666666666666666666666666666",
+            "lower_ns": "12",
+            "upper_ns": "12",
+            "arrived_ns": "13",
+            "until_ns": "190",
+            "state": "pass"
+          }
+        },
+        "coverage": {
+          "clock": {
+            "seal": "$seal",
+            "proof": "0202020202020202020202020202020202020202020202020202020202020202",
+            "basis": "monitor",
+            "from_ns": "14",
+            "through_ns": "70",
+            "intact": "pass",
+            "protected_until_ns": "74"
+          },
+          "authority": {
+            "seal": "$seal",
+            "proof": "0101010101010101010101010101010101010101010101010101010101010101",
+            "basis": "monitor",
+            "from_ns": "10",
+            "through_ns": "70",
+            "intact": "pass",
+            "protected_until_ns": "74"
+          }
+        }
+      },
+      {
+        "at_ns": "90",
+        "authority": "pass",
+        "bound_ns": "2",
+        "facts": {
+          "space": {
+            "sample": 3,
+            "evidence": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "mapping": "6666666666666666666666666666666666666666666666666666666666666666",
+            "lower_ns": "12",
+            "upper_ns": "12",
+            "arrived_ns": "13",
+            "until_ns": "190",
+            "state": "pass"
+          }
+        },
+        "coverage": {
+          "clock": {
+            "seal": "$seal",
+            "proof": "0404040404040404040404040404040404040404040404040404040404040404",
+            "basis": "monitor",
+            "from_ns": "14",
+            "through_ns": "90",
+            "intact": "pass",
+            "protected_until_ns": "93"
+          },
+          "authority": {
+            "seal": "$seal",
+            "proof": "0303030303030303030303030303030303030303030303030303030303030303",
+            "basis": "monitor",
+            "from_ns": "10",
+            "through_ns": "90",
+            "intact": "pass",
+            "protected_until_ns": "93"
+          }
+        }
+      }
+    ]
+  },
+  "cases":[
+    ["USE2-01","Interlocked authority and independent invariant, then two checks",{},[true,"80","confirmed","100","120"]],
+    ["USE2-02","Only authority is selected",{"intent.guards.clock":"$delete","first.coverage.clock":"$delete"},[true,"80","confirmed"]],
+    ["USE2-03","The clock is interlocked too",{"intent.guards.clock.mode":"interlock","actual":null},[true,"80","unobserved"]],
+    ["USE2-04","Exclusive protection ends one ns before the latest use",{"first.coverage.clock.protected_until_ns":"59","actual":null},[true,"guard_uncovered/clock","unobserved"]],
+    ["USE2-05","Exclusive protection ends at latest use even if the actual write came earlier",{"first.coverage.clock.protected_until_ns":"60","actual.at_ns":"55"},[true,"guard_uncovered/clock","denied","inactive"]],
+    ["USE2-06","An interlock protecting only through 59 cannot cover use at 60",{"first.coverage.authority.protected_until_ns":"60","actual.written":false},[true,"guard_uncovered/authority","withheld"]],
+    ["USE2-07","An unbounded interlock lifetime cannot be inferred",{"first.coverage.authority.protected_until_ns":null,"actual":null},[true,"guard_uncovered/authority","unobserved"]],
+    ["USE2-08","Current observation alone says nothing about future loss",{"first.coverage.clock.protected_until_ns":null,"actual":null},[true,"guard_uncovered/clock","unobserved"]],
+    ["USE2-09","Atomic writer and observer agree at a single instant",{"intent.guards.authority.mode":"atomic","intent.guards.clock.mode":"atomic","first.bound_ns":"0","first.coverage.authority.protected_until_ns":null,"first.coverage.clock.protected_until_ns":null,"actual.at_ns":"50"},[true,"80","confirmed"]],
+    ["USE2-10","One ns of delay invalidates an atomic check",{"intent.guards.authority.mode":"atomic","first.bound_ns":"1","first.coverage.authority.protected_until_ns":null,"actual":null},[true,"guard_uncovered/authority","unobserved"]],
+    ["USE2-11","Atomic evidence does not use a future deadline",{"intent.guards.authority.mode":"atomic","first.bound_ns":"0","actual.at_ns":"50"},[true,"guard_uncovered/authority","denied"]],
+    ["USE2-12","A zero delay still requires the promised invariant",{"first.bound_ns":"0","first.coverage.clock.protected_until_ns":null,"actual":null},[true,"guard_uncovered/clock","unobserved"]],
+    ["USE2-13","An interlock ending now does not cover the current instant",{"first.bound_ns":"0","first.coverage.authority.protected_until_ns":"50","actual":null},[true,"guard_uncovered/authority","unobserved"]],
+    ["USE2-14","A current directory view can precede failure notification",{"first.coverage.clock.basis":"directory","actual":null},[true,"guard_indirect/clock","unobserved"]],
+    ["USE2-15","Rereading a directory at the atomic write is insufficient",{"intent.guards.authority.mode":"atomic","first.bound_ns":"0","first.coverage.authority.protected_until_ns":null,"first.coverage.authority.basis":"directory","actual":null},[true,"guard_indirect/authority","unobserved"]],
+    ["USE2-16","Unreported dependency, no writer evidence",{"first.coverage.clock":"$delete","actual":null},[true,"guard_missing/clock","unobserved"]],
+    ["USE2-17","No coverage entries despite healthy facts",{"first.coverage":{},"actual":null},[true,"guard_missing/authority","unobserved"]],
+    ["USE2-18","Monitoring began one ns late",{"first.coverage.clock.from_ns":"15","actual":null},[true,"guard_gap/clock","unobserved"]],
+    ["USE2-19","Coverage cannot silently change the agreed start",{"first.coverage.clock.from_ns":"13","actual":null},[true,"guard_gap/clock","unobserved"]],
+    ["USE2-20","One ns missing at the end of the observed interval",{"first.coverage.clock.through_ns":"49","actual":null},[true,"guard_gap/clock","unobserved"]],
+    ["USE2-21","A future observation cannot bridge the gap",{"first.coverage.clock.through_ns":"51","actual":null},[true,"guard_gap/clock","unobserved"]],
+    ["USE2-22","Monitor starts after this use",{"intent.guards.clock.since_ns":"51","first.coverage.clock.from_ns":"51","actual":null},[true,"guard_gap/clock","unobserved"]],
+    ["USE2-23","A monitor may begin exactly at this check",{"intent.guards.clock.since_ns":"50","first.coverage.clock.from_ns":"50"},[true,"80","confirmed"]],
+    ["USE2-24","An unknown monitor observation cannot be treated as intact",{"first.coverage.clock.intact":"unknown","actual":null},[true,"guard_unknown/clock","unobserved"]],
+    ["USE2-25","Interruption at a selected upstream",{"first.coverage.clock.intact":"fail","actual.written":false},[true,"guard_lost/clock","withheld"]],
+    ["USE2-26","A directory reporting a loss still vetoes",{"first.coverage.authority.basis":"directory","first.coverage.authority.intact":"fail","actual":null},[true,"guard_lost/authority","unobserved"]],
+    ["USE2-27","Seal from the other guard on the same command",{"first.coverage.clock.seal":"818fd773415091c084ccdf0e9b73ac74f489860a25b0f89871e5bcb2dfe1ef7b","actual":null},[true,"guard_changed/clock","unobserved"]],
+    ["USE2-28","A new selection cannot reuse the previous monitor report",{"intent.membership":"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","first.coverage.clock.seal":"$old_seal","actual":null},[true,"guard_changed/clock","unobserved"]],
+    ["USE2-29","Replacing a guard contract changes the full intent",{"intent.guards.clock.contract":"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","first.coverage.authority.seal":"$old_seal","actual":null},[true,"guard_changed/authority","unobserved"]],
+    ["USE2-30","A new action cannot reuse coverage for its predecessor",{"intent.seq":4,"first.coverage.authority.seal":"$old_seal","actual":null},[true,"guard_changed/authority","unobserved"]],
+    ["USE2-31","Old current identity after changing the clock source",{"$old":true,"intent.guards.clock.source":"replacement","actual":null},[true,"replaced","unobserved"]],
+    ["USE2-32","Changed seal outranks reported loss on the same guard",{"first.coverage.clock.seal":"818fd773415091c084ccdf0e9b73ac74f489860a25b0f89871e5bcb2dfe1ef7b","first.coverage.clock.intact":"fail","actual":null},[true,"guard_changed/clock","unobserved"]],
+    ["USE2-33","Failure outranks earlier missing evidence",{"first.coverage.authority":"$delete","first.coverage.clock.intact":"fail","actual":null},[true,"guard_lost/clock","unobserved"]],
+    ["USE2-34","Failure outranks a later unknown",{"first.coverage.authority.intact":"fail","first.coverage.clock.basis":"directory","actual":null},[true,"guard_lost/authority","unobserved"]],
+    ["USE2-35","Resolve two failures by ASCII order, independent of input order",{"first.coverage.clock.seal":"818fd773415091c084ccdf0e9b73ac74f489860a25b0f89871e5bcb2dfe1ef7b","first.coverage.authority.intact":"fail","actual":null},[true,"guard_lost/authority","unobserved"]],
+    ["USE2-36","Resolve two unknowns by name, independent of reason",{"first.coverage.authority.basis":"directory","first.coverage.clock":"$delete","actual":null},[true,"guard_indirect/authority","unobserved"]],
+    ["USE2-37","An uppercase guard sorts before authority",{"intent.guards.A":{"source":"shared.reference","contract":"7777777777777777777777777777777777777777777777777777777777777777","since_ns":"14","mode":"invariant"},"first.coverage.authority":"$delete","actual":null},[true,"guard_missing/A","unobserved"]],
+    ["USE2-38","Guard coverage takes precedence over failed facts",{"first.coverage.clock":"$delete","first.facts.space.state":"fail","actual":null},[true,"guard_missing/clock","unobserved"]],
+    ["USE2-39","A directory cannot hide an observation gap with a later deadline",{"first.coverage.clock.basis":"directory","first.coverage.clock.through_ns":"49","actual":null},[true,"guard_indirect/clock","unobserved"]],
+    ["USE2-40","Gap outranks unknown state on the same guard",{"first.coverage.clock.intact":"unknown","first.coverage.clock.through_ns":"49","actual":null},[true,"guard_gap/clock","unobserved"]],
+    ["USE2-41","Unknown observed state outranks inadequate future protection",{"first.coverage.clock.intact":"unknown","first.coverage.clock.protected_until_ns":null,"actual":null},[true,"guard_unknown/clock","unobserved"]],
+    ["USE2-42","Watch evidence must also cover the response",{"watch.0.coverage.clock.protected_until_ns":"73"},[true,"80","confirmed","guard_uncovered/clock","inactive"]],
+    ["USE2-43","The second watch cannot reuse the first watch report",{"watch.1.coverage.authority.through_ns":"70"},[true,"80","confirmed","100","guard_gap/authority"]],
+    ["USE2-44","A restart at the last check omits the earlier interval",{"watch.0.coverage.authority.from_ns":"50"},[true,"80","confirmed","guard_gap/authority","inactive"]],
+    ["USE2-45","Losing authority closes subsequent supervision",{"watch.0.coverage.authority.intact":"fail"},[true,"80","confirmed","guard_lost/authority","inactive"]],
+    ["USE2-46","A missing watch guard cannot be restored by the next frame",{"watch.0.coverage.clock":"$delete"},[true,"80","confirmed","guard_missing/clock","inactive"]],
+    ["USE2-47","The monitor view cannot degrade to directory observations",{"watch.0.coverage.clock.basis":"directory"},[true,"80","confirmed","guard_indirect/clock","inactive"]],
+    ["USE2-48","Monitor uncertainty during supervision",{"watch.0.coverage.clock.intact":"unknown"},[true,"80","confirmed","guard_unknown/clock","inactive"]],
+    ["USE2-49","One guard cannot attest to another during supervision",{"watch.0.coverage.authority.seal":"54a4f11784b38024253b6c4fe7e2dec7bdfd206f60d553b1d6d2acac3279a169"},[true,"80","confirmed","guard_changed/authority","inactive"]],
+    ["USE2-50","A later lost guard outranks the first missing one on watch",{"watch.0.coverage.authority":"$delete","watch.0.coverage.clock.intact":"fail"},[true,"80","confirmed","guard_lost/clock","inactive"]],
+    ["USE2-51","The fact that a denied write happened must survive",{"first.coverage.authority.intact":"fail"},[true,"guard_lost/authority","denied","inactive"]],
+    ["USE2-52","A write with an interrupted delivery stays recorded",{"actual.intact":"fail"},[true,"80","interrupted","inactive"]],
+    ["USE2-53","Missing delivery evidence after a recorded write",{"actual.intact":"unknown"},[true,"80","unverified","inactive"]],
+    ["USE2-54","Writer evidence missing after a valid preflight",{"actual":null},[true,"80","unobserved","inactive"]],
+    ["USE2-55","Confirmed abstention cannot start supervision",{"actual.written":false},[true,"80","withheld","inactive"]],
+    ["USE2-56","The writer reports no time",{"actual.at_ns":null},[true,"80","untimed","inactive"]],
+    ["USE2-57","Writer record bound to a different guard contract",{"intent.guards.clock.contract":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","actual.intent":"a0d48acbb75b2496e1267b90ff8fc096820ac045400ed56165db97a91efd3b81"},[true,"80","unrelated","inactive"]],
+    ["USE2-58","A write one ns beyond the bound remains late",{"actual.at_ns":"61"},[true,"80","outside_bound","inactive"]],
+    ["USE2-59","A valid write at the last check",{"actual.at_ns":"50"},[true,"80","confirmed"]],
+    ["USE2-60","Permission already closed before the guard check",{"first.at_ns":"200","first.coverage.clock.intact":"fail","actual":null},[false,"closed","unobserved"]],
+    ["USE2-61","Missing current identity before a guard loss",{"first.current":null,"first.coverage.clock.intact":"fail","actual":null},[true,"unbound","unobserved"]],
+    ["USE2-62","A revocation takes precedence over a guard loss",{"first.authority":"fail","first.coverage.clock.intact":"fail","actual":null},[true,"revoked","unobserved"]],
+    ["USE2-63","Unknown authority before a lost guard",{"first.authority":"unknown","first.coverage.clock.intact":"fail","actual":null},[true,"authority_unknown","unobserved"]],
+    ["USE2-64","No upper bound before assessing the interval",{"first.bound_ns":null,"first.coverage.clock.intact":"fail","actual":null},[true,"unbounded","unobserved"]],
+    ["USE2-65","Tick reaches expiry before a guard loss",{"intent.expires_ns":"63","first.coverage.clock.intact":"fail","actual":null},[true,"expired","unobserved"]],
+    ["USE2-66","Oversized delay cannot wrap around the end of the grant",{"first.bound_ns":"9223372036854775807","actual":null},[true,"expired","unobserved"]],
+    ["USE2-67","Delay equals the maximum watch interval",{"first.bound_ns":"30","first.coverage.clock.intact":"fail","actual":null},[true,"gap","unobserved"]],
+    ["USE2-68","The watch deadline precedes the guard loss",{"watch.0.bound_ns":"10","watch.0.coverage.authority.intact":"fail"},[true,"80","confirmed","gap","inactive"]],
+    ["USE2-69","The execution clock regressed before the new report",{"watch.0.at_ns":"59"},[true,"80","confirmed","clock_regression","inactive"]],
+    ["USE2-70","A valid guard cannot fill missing facts",{"first.facts.entry":"$delete","actual":null},[true,"missing/entry","unobserved"]],
+    ["USE2-71","Lost clock mapping is independent of the guard",{"first.facts.entry.mapping":null,"first.facts.entry.lower_ns":null,"first.facts.entry.upper_ns":null,"actual":null},[true,"untrusted_time/entry","unobserved"]],
+    ["USE2-72","A late fact cannot be used even with a live guard",{"first.facts.space.arrived_ns":"51","actual":null},[true,"unavailable/space","unobserved"]],
+    ["USE2-73","Uncertainty about the current position",{"first.facts.entry.state":"unknown","actual":null},[true,"unproved/entry","unobserved"]],
+    ["USE2-74","A physical obstruction still vetoes entry",{"first.facts.space.state":"fail","actual":null},[true,"blocked/space","unobserved"]],
+    ["USE2-75","Continuous facts must also span the action tick",{"first.facts.space.until_ns":"63","actual":null},[true,"stale/space","unobserved"]],
+    ["USE2-76","The entry fact covers only through 59",{"first.facts.entry.until_ns":"60","actual":null},[true,"stale/entry","unobserved"]],
+    ["USE2-77","A repeated fact cannot extend its deadline under a new monitor proof",{"watch.0.facts.space.until_ns":"191"},[true,"80","confirmed","replay/space","inactive"]],
+    ["USE2-78","One ns surplus above the exact floating-point integer range",{"intent.expires_ns":"9223372036854775807","intent.deadline_ns":"9223372036854775807","intent.plan_until_ns":"9223372036854775807","intent.requirements.entry.ttl_ns":"9223372036854775807","intent.requirements.space.ttl_ns":"9223372036854775807","first.facts.entry.until_ns":"9223372036854775807","first.facts.space.until_ns":"9223372036854775807","first.at_ns":"9007199254740993","first.coverage.authority.through_ns":"9007199254740993","first.coverage.clock.through_ns":"9007199254740993","first.coverage.authority.protected_until_ns":"9007199254741004","first.coverage.clock.protected_until_ns":"9007199254741004","actual.at_ns":"9007199254741003"},[true,"9007199254741023","confirmed"]],
+    ["USE2-79","Exact expiry at the latest use above the floating-point integer range",{"intent.expires_ns":"9223372036854775807","intent.deadline_ns":"9223372036854775807","intent.plan_until_ns":"9223372036854775807","intent.requirements.entry.ttl_ns":"9223372036854775807","intent.requirements.space.ttl_ns":"9223372036854775807","first.facts.entry.until_ns":"9223372036854775807","first.facts.space.until_ns":"9223372036854775807","first.at_ns":"9007199254740993","first.coverage.authority.through_ns":"9007199254740993","first.coverage.clock.through_ns":"9007199254740993","first.coverage.authority.protected_until_ns":"9007199254741004","first.coverage.clock.protected_until_ns":"9007199254741003","actual.at_ns":"9007199254741003"},[true,"guard_uncovered/clock","denied"]],
+    ["USE2-80","Reject a downgraded version tag",{"intent.use":"1"},"invalid_use"],
+    ["USE2-81","Use 1 input is not a Use 2 record",{"intent.use":"1","intent.guards":"$delete","first.coverage":"$delete","watch":[]},"invalid_use"],
+    ["USE2-82","Reject an omitted guard plan",{"intent.guards":"$delete"},"invalid_use"],
+    ["USE2-83","Empty guard map",{"intent.guards":{},"first.coverage":{},"watch":[]},"invalid_use"],
+    ["USE2-84","A provider cannot replace authority",{"intent.guards.authority":"$delete","first.coverage.authority":"$delete","watch":[]},"invalid_use"],
+    ["USE2-85","Authority starts after acceptance",{"intent.guards.authority.since_ns":"11","first.coverage.authority.from_ns":"11"},"invalid_use"],
+    ["USE2-86","Authority starts before acceptance",{"intent.guards.authority.since_ns":"9","first.coverage.authority.from_ns":"9"},"invalid_use"],
+    ["USE2-87","Authority cannot rely on a persistent invariant",{"intent.guards.authority.mode":"invariant"},"invalid_use"],
+    ["USE2-88","Dependency start at expiry",{"intent.guards.clock.since_ns":"200"},"invalid_use"],
+    ["USE2-89","Missing guard contract",{"intent.guards.clock.contract":"$delete"},"invalid_use"],
+    ["USE2-90","The contract digest must be canonical",{"intent.guards.clock.contract":"FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"},"invalid_use"],
+    ["USE2-91","Unknown protection mode",{"intent.guards.clock.mode":"predicted"},"invalid_use"],
+    ["USE2-92","Guard source must be a token",{"intent.guards.authority.source":"two words"},"invalid_use"],
+    ["USE2-93","The guard name must be a token",{"intent.guards.":{"source":"shared.reference","contract":"7777777777777777777777777777777777777777777777777777777777777777","since_ns":"14","mode":"invariant"}},"invalid_use"],
+    ["USE2-94","Noncanonical guard time",{"intent.guards.clock.since_ns":"014"},"invalid_use"],
+    ["USE2-95","Unexpected guard field",{"intent.guards.clock.extension":false},"invalid_use"],
+    ["USE2-96","Omitted coverage table",{"first.coverage":"$delete"},"invalid_use"],
+    ["USE2-97","Coverage cannot be null",{"first.coverage":null},"invalid_use"],
+    ["USE2-98","Omitted watch coverage on an otherwise inactive history",{"actual":null,"watch.0.coverage":"$delete"},"invalid_use"],
+    ["USE2-99","Extra guard evidence",{"first.coverage.reserve":{"seal":"$seal","proof":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","basis":"monitor","from_ns":"14","through_ns":"50","intact":"pass","protected_until_ns":"61"}},"invalid_use"],
+    ["USE2-100","Extra guard on supervision",{"watch.1.coverage.reserve":{"seal":"$seal","proof":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","basis":"monitor","from_ns":"14","through_ns":"50","intact":"pass","protected_until_ns":"61"}},"invalid_use"],
+    ["USE2-101","Missing seal is malformed",{"first.coverage.authority.seal":"$delete"},"invalid_use"],
+    ["USE2-102","Malformed guard seal",{"first.coverage.clock.seal":"000000000000000000000000000000000000000000000000000000000000000"},"invalid_use"],
+    ["USE2-103","No monitor proof",{"first.coverage.clock.proof":"$delete"},"invalid_use"],
+    ["USE2-104","Malformed monitor proof",{"first.coverage.clock.proof":"1"},"invalid_use"],
+    ["USE2-105","Unsupported observation basis",{"first.coverage.clock.basis":"snapshot"},"invalid_use"],
+    ["USE2-106","Guard time as number",{"first.coverage.authority.from_ns":10},"invalid_use"],
+    ["USE2-107","Noncanonical observation time",{"first.coverage.clock.through_ns":"050"},"invalid_use"],
+    ["USE2-108","Protected end exceeds the wire time range",{"first.coverage.clock.protected_until_ns":"9223372036854775808"},"invalid_use"],
+    ["USE2-109","Missing protected end field",{"first.coverage.clock.protected_until_ns":"$delete"},"invalid_use"],
+    ["USE2-110","Intact is a grade",{"first.coverage.clock.intact":true},"invalid_use"],
+    ["USE2-111","Unexpected coverage field",{"first.coverage.clock.future":"1"},"invalid_use"],
+    ["USE2-112","Duplicate nested protection field",{"$raw":["\"from_ns\":\"14\"","\"from_ns\":\"14\",\"from_ns\":\"14\""]},"invalid_use"],
+    ["USE2-113","A guard does not replace continuous requirements",{"intent.requirements.space.phase":"entry"},"invalid_use"],
+    ["USE2-114","No hypothetical timestamps in a writer receipt",{"actual.hypothetical_write_ns":"60"},"invalid_use"],
+    ["USE2-115","Missing whole check cost",{"first.bound_ns":"$delete"},"invalid_use"],
+    ["USE2-116","Coverage is checked even if the guard was revoked",{"first.authority":"fail","first.coverage.clock":"$delete","first.coverage.authority.intact":0},"invalid_use"]
+  ]
+}
