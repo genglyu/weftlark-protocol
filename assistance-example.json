@@ -1,0 +1,239 @@
+{
+  "request": {
+    "run": "batch.1",
+    "world": "simulation",
+    "id": "assist.1",
+    "order": "exchange.9",
+    "tray": "tray.9",
+    "observer": "car.D",
+    "consumer": "car.C",
+    "keeper": "fixture",
+    "predicate": "tray_identity",
+    "read_pin": "1111111111111111111111111111111111111111111111111111111111111111",
+    "route": "468b2ec9d86d109795d277a5d2dfd5ff361caabef1d1747ab5764e3b14c6653b",
+    "channel": "aisle",
+    "clock": "plant",
+    "clock_epoch": 5,
+    "mapping": "2222222222222222222222222222222222222222222222222222222222222222",
+    "asked_ns": "0",
+    "accepted_ns": "1000000",
+    "ready_by_ns": "270000000",
+    "decision_ns": "300000000",
+    "until_ns": "273000000",
+    "ttl_ns": "250000000"
+  },
+  "read": {
+    "request": "9163cd3fa71063511f7e0494a2ec40d86b08990fcc879a3f5aa13b9165226d8f",
+    "pin": "1111111111111111111111111111111111111111111111111111111111111111",
+    "mapping": "2222222222222222222222222222222222222222222222222222222222222222",
+    "remote": {
+      "raw": "3333333333333333333333333333333333333333333333333333333333333333",
+      "lower_ns": "38000000",
+      "upper_ns": "184000000",
+      "processed_ns": "192000000"
+    },
+    "local": {
+      "raw": "4444444444444444444444444444444444444444444444444444444444444444",
+      "lower_ns": "58000000",
+      "upper_ns": "204000000",
+      "processed_ns": "214000000"
+    },
+    "sent_ns": "195000000",
+    "arrived_ns": "216000000",
+    "registered_ns": "224000000",
+    "ready_ns": "249000000",
+    "check_ns": "270000000",
+    "bound_ns": "2000000",
+    "checked_ns": "271000000",
+    "used_ns": "271000000",
+    "seen": "pass",
+    "live": "pass",
+    "proof": "5555555555555555555555555555555555555555555555555555555555555555"
+  },
+  "custody": {
+    "conclusion": "e84ac0d762ea4b844d3e044a44542c90c0eedcb18bd185971231b458357e2572",
+    "keeper": "fixture",
+    "through_ns": "310000000",
+    "segments": [
+      {
+        "from_ns": "271000000",
+        "through_ns": "280000000",
+        "state": "pass",
+        "proof": "6666666666666666666666666666666666666666666666666666666666666666"
+      },
+      {
+        "from_ns": "280000000",
+        "through_ns": "310000000",
+        "state": "pass",
+        "proof": "7777777777777777777777777777777777777777777777777777777777777777"
+      }
+    ]
+  },
+  "action": {
+    "intent": {
+      "use": "2",
+      "pin": "8888888888888888888888888888888888888888888888888888888888888888",
+      "plan": "9999999999999999999999999999999999999999999999999999999999999999",
+      "membership": "0000000000000000000000000000000000000000000000000000000000000000",
+      "run": "batch.1",
+      "member": "car.C",
+      "resource": "changer",
+      "task": "exchange.9",
+      "generation": 1,
+      "seq": 1,
+      "action": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+      "epoch": 1,
+      "clock": "plant",
+      "clock_epoch": 5,
+      "accepted_ns": "300000000",
+      "expires_ns": "380000000",
+      "deadline_ns": "400000000",
+      "plan_until_ns": "500000000",
+      "tick_ns": "2000000",
+      "watch_ns": "10000000",
+      "requirements": {
+        "station": {
+          "phase": "continuous",
+          "source": "jaw.sensor",
+          "clock": "plant",
+          "epoch": 5,
+          "mapping": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "ttl_ns": "30000000"
+        }
+      },
+      "guards": {
+        "authority": {
+          "source": "issuer",
+          "contract": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "since_ns": "300000000",
+          "mode": "interlock"
+        },
+        "custody": {
+          "source": "fixture",
+          "contract": "e84ac0d762ea4b844d3e044a44542c90c0eedcb18bd185971231b458357e2572",
+          "since_ns": "271000000",
+          "mode": "interlock"
+        }
+      }
+    },
+    "first": {
+      "at_ns": "310000000",
+      "current": "507c6e1e4f1e65ae9b7bfeb45dcbd60da4d71ca59e89239da925a436264e3c24",
+      "authority": "pass",
+      "bound_ns": "2000000",
+      "facts": {
+        "station": {
+          "sample": 1,
+          "evidence": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "mapping": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "lower_ns": "305000000",
+          "upper_ns": "306000000",
+          "arrived_ns": "308000000",
+          "until_ns": "330000000",
+          "state": "pass"
+        }
+      },
+      "coverage": {
+        "authority": {
+          "seal": "2f0b69845e29c62a9089179e4184427e40abe252befcc81ce0f05cedf16efd4b",
+          "proof": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "basis": "monitor",
+          "from_ns": "300000000",
+          "through_ns": "310000000",
+          "intact": "pass",
+          "protected_until_ns": "330000000"
+        },
+        "custody": {
+          "seal": "c41ed38c90c0781f8faf2eaac8512926995563160767b179dc3ff6cef33c9aaa",
+          "proof": "48c4f78d1c3e64e0b4dac8cbb04519a7234e8061e720b733fce69d60ee43b556",
+          "basis": "monitor",
+          "from_ns": "271000000",
+          "through_ns": "310000000",
+          "intact": "pass",
+          "protected_until_ns": "330000000"
+        }
+      }
+    },
+    "actual": {
+      "intent": "507c6e1e4f1e65ae9b7bfeb45dcbd60da4d71ca59e89239da925a436264e3c24",
+      "proof": "c705793027e7487c5cfa36acca9aa00c9405648ea9b3d6c09a9f01da3e4be190",
+      "written": true,
+      "at_ns": "311000000",
+      "intact": "pass"
+    },
+    "watch": []
+  },
+  "channel": {
+    "scope": {
+      "membership": "1",
+      "world": "simulation",
+      "run": "batch.1",
+      "owner": "desk",
+      "clock": "plant",
+      "clock_epoch": 5
+    },
+    "events": [
+      {
+        "op": "join",
+        "at_ns": "0",
+        "scope": "4b82cce169884459f8249b13acfe6fcd960589d55132229c3ca3ad6d106c07b6",
+        "member": "car.D",
+        "incarnation": 1,
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "until_ns": "1600000000"
+      },
+      {
+        "op": "bind",
+        "at_ns": "0",
+        "scope": "4b82cce169884459f8249b13acfe6fcd960589d55132229c3ca3ad6d106c07b6",
+        "selection": {
+          "scope": "4b82cce169884459f8249b13acfe6fcd960589d55132229c3ca3ad6d106c07b6",
+          "job": "assist.1",
+          "plan": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "members": {
+            "car.D": {
+              "incarnation": 1,
+              "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          },
+          "claims": [
+            "aisle",
+            "observer.stop"
+          ],
+          "until_ns": "1500000000"
+        }
+      },
+      {
+        "op": "retire",
+        "at_ns": "890000000",
+        "scope": "4b82cce169884459f8249b13acfe6fcd960589d55132229c3ca3ad6d106c07b6",
+        "job": "assist.1",
+        "pin": "468b2ec9d86d109795d277a5d2dfd5ff361caabef1d1747ab5764e3b14c6653b"
+      },
+      {
+        "op": "release",
+        "at_ns": "900000000",
+        "scope": "4b82cce169884459f8249b13acfe6fcd960589d55132229c3ca3ad6d106c07b6",
+        "job": "assist.1",
+        "pin": "468b2ec9d86d109795d277a5d2dfd5ff361caabef1d1747ab5764e3b14c6653b",
+        "sampled_ns": "895000000",
+        "until_ns": "950000000",
+        "members": {
+          "car.D": "206a7e3119bae9e552e9344e21151b8af7b43f560c46ecf3df815461edd4b279"
+        },
+        "claims": {
+          "aisle": "fa3987f8357f2c9b0b84f26caab2fd070014270d5d60d728417ca5749b5d907d",
+          "observer.stop": "5cb7341d64e435de24e77f773a2738b6ec05285bfe0a6f1d0e8fbe34545584ef"
+        },
+        "clear": "pass"
+      }
+    ]
+  },
+  "outcome": {
+    "request": "9163cd3fa71063511f7e0494a2ec40d86b08990fcc879a3f5aa13b9165226d8f",
+    "intent": "507c6e1e4f1e65ae9b7bfeb45dcbd60da4d71ca59e89239da925a436264e3c24",
+    "sampled_ns": "600000000",
+    "state": "pass",
+    "proof": "fa82fe4ffab0d0f6f35e1dd921fe7a76b3e635b76f139662dd57b1a01f873e72"
+  }
+}

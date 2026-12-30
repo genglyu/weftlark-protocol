@@ -26,6 +26,8 @@
 
 [只读同伴观测](PEER.md)从两个相似工位出发，分清邻车看到了谁、哪一个位置受到约束、有哪些共同来源，以及什么情况下必须保留多个候选。附[端口](peer-ports.json)和[消息样本](peer-example.json)。
 
+[异步互助](ASSISTANCE.md)用[一次两车换料](assistance-example.json)说明邻车读到标签之后，如何分别核对料盒保管、独立动作、工单结果和通道归还。附[跨段反例](test_assistance.py)。
+
 [来源约束 Scope 1](SCOPE.md) 是 0.2 的可选扩展。它区分仿真执行、物理执行和各次独立运行，限制推演、历史回放和仿真真值可以产生的作用。使用 `python3 -B conformance.py --scope --list` 查看配套案例。
 
 [版本锁 Lock 1](LOCK.md) 是依赖 Scope 1 的可选扩展。行为版本和运行绑定分别按内容锁定。配套的[通信边界与替换判据](TRANSPORT.md)说明换成 ROS 2、消息队列或进程内调用时应当保留哪些事实。装载检查独立运行，每行一份清单与安装记录。
