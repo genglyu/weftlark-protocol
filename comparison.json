@@ -1,0 +1,18 @@
+{
+  "comparison": "1",
+  "input": ["learning", "plan", "report"],
+  "plan": ["comparison", "criteria", "groups"],
+  "group": ["kind", "checks", "limits"],
+  "kind": ["holdout", "regression"],
+  "rule": ["must", "keep", "gain"],
+  "report": ["comparison", "change", "groups"],
+  "pair": ["before", "after"],
+  "side": ["run", "evidence", "checks", "costs"],
+  "measurement": ["grade", "start", "sample", "ready", "end"],
+  "grade": ["pass", "fail"],
+  "unmeasured": [null, "skipped"],
+  "output": ["error", "accepted", "groups"],
+  "result": ["finding", "checks", "limits"],
+  "finding": ["pass", "fail", "unknown"],
+  "additional_errors": ["invalid_comparison", "wrong_plan", "wrong_report", "wrong_finding"]
+}

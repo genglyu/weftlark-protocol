@@ -59,6 +59,8 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [学习记录 Learning 1](LEARNING.md)跟踪经验怎样改变默认行为。它把候选、独立复测和采纳或回退分开，允许保留多条探索分支。Git 是可选存储。用 `python3 -B conformance.py --learning --list` 查看选择与回滚案例。
 
+[行为迭代的配对复核 Comparison 1](COMPARISON.md)展开计划与报告，按已知回归和未见条件逐组计算旧能力、新收益、时序和开销。可用 `python3 -B test_comparison.py --emit` 导出示例，或用 `python3 -B test_comparison.py -- ./my-selection-checker` 核对实现。
+
 [集群怎样共享经验](SHARING.md)从代为观察、代做、传授技能讲到传递设计方法和共同练习。目录示例复用已有来源记录，说明怎样按需取件、发现分歧和比较接收方的学习成本。
 
 [接收方怎样核对适用性](ADAPTATION.md)给出能力范围、工况、参数和推演差异的接入例，区分补测、拟合、高层复核与当前动作的保护。

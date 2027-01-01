@@ -58,6 +58,8 @@
 
 ## 离线选择检查
 
+若需要按旧成功、过程中的决定和预算复算 `finding`，可以采用[行为迭代的配对复核 Comparison 1](COMPARISON.md)。用现有的 `plan / report` 引用固定判据与实测分项，已知回归不占留出名额。接收端明确要求该检查时，仅凭下面的选择检查不能完成复核。
+
 [learning.json](learning.json) 中的字段均为必填且禁止额外字段，类型及摘要规则沿用 Lock 1。记录的 `learning` 固定为字符串 `"1"`。`kind` 须为对应的 `selection`、`change` 或 `review`。`history / practice / holdout / trials` 均为数组。`before / after` 是 `observation` 记录。`subject / author / reviewer / actor / run` 用基础 `token`。`world` 沿用 Scope 1。除表中列出的枚举、记录和数组外，其余引用均为摘要。`previous` 仅在 `seed` 取 `null`。`review` 仅在 `promote` 取摘要，其他动作取 `null`。
 
 离线输入包含已核准的同一条 `history`（从最早到最新）、本次 `selection` 及 `base / candidate / change / review` 四份材料。只有 `promote` 提供四份对象，其中前两份是已验证的 Lock 1 行为清单。其他动作四项均为 `null`。接收端必须从可信来源取得历史和实际构件，按规定的权限分别绑定提交者、验收方和选择方。样例中的字符串不能证明独立性。
