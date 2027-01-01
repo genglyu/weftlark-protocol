@@ -13,6 +13,7 @@
 | 你要做什么 | 从这里开始 | 可以得到什么 |
 | --- | --- | --- |
 | 理解一次控制权交接 | [四个案例](GETTING_STARTED.md) · [信息流](FLOW.md) | 解释为什么设备已经回执，任务仍然是未知 |
+| 复核数学性质 | [模型、公式与边界](FORMAL.md) · [Lean 证明](formal/) | 检查任意有限路径的写入次序、撤销与验收条件，复现同刻反例 |
 | 为设备编写适配器 | [操作速查表](reference/OPERATIONS.md) · [独立实现](#从一个可复核的分歧开始) | 核对每个操作的字段、角色和可重放轨迹 |
 | 让智能体查接口 | [AGENTS.md](AGENTS.md) · [短索引](llms.txt) · [机器目录](reference/catalog.json) | 每次只读一个操作或一条原始案例 |
 | 检查解析后的对象 | [输入模式](reference/event.schema.json) · [答复模式](reference/reply.schema.json) | 发现缺项、额外字段和越界值。执行许可仍由状态机判断 |

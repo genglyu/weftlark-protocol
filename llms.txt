@@ -7,6 +7,7 @@
 - [Agent guide](AGENTS.md): Commands, scope and contribution checks.
 - [Walkthrough](GETTING_STARTED.md): A successful action, interruption, revocation and missing proof.
 - [Specification](SPEC.md): Normative state and timing rules.
+- [Formal semantics](FORMAL.md): Control and evidence projections, theorems, assumptions and counterexamples.
 - [Flow](FLOW.md): Roles, final writer and independent evidence.
 
 ## Base trace tools

@@ -11,6 +11,8 @@ This repository specifies observable behavior. The reference Rust implementation
 
 ## Change a rule or a fixture
 
+For control and evidence changes, read [the mathematical model and limits](FORMAL.md). Compare [Control](formal/Control.lean) and [Evidence](formal/Evidence.lean) with the affected trace. With Lean 4.24.0, run `python3 -B formal/check.py` or `python3 -B formal/mutations.py` for the proofs plus negative controls. Keep the theorem statement independent of the guard under test. The proofs apply to projections of accepted facts. Never infer adapter, timing or hardware guarantees from them.
+
 - Authoritative sources are [SPEC.md](SPEC.md), [wire.json](wire.json), [suite.json](suite.json) and [dimensions.json](dimensions.json). Identify the specific optional profile when applicable. The base catalog does not include profile envelopes.
 - Write the expected reply independently of the adapter. Pair a permitted case with a nearby rejection. Check the [version rules](README.md#维护约定) before changing input meaning or authority.
 - Regenerate derived files with `python3 -B reference.py --write`. Review the patch. Run `python3 -B reference.py --check`, `python3 -B conformance.py --lint` and `python3 -B -m unittest discover -s .`. With `jsonschema` installed, discovery also validates Draft 2020-12 and the full base corpus.

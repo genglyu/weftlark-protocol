@@ -1,0 +1,162 @@
+import Std
+
+/-!
+Weftlark 0.2 section 6. This projection resets at a new grant. It records
+accepted facts, with explicit final evidence and grading guards.
+-/
+namespace Weftlark.Evidence
+
+inductive Grade where
+  | pass | fail | unknown
+  deriving DecidableEq
+
+inductive Result where
+  | unknown | success | failure
+  deriving DecidableEq
+
+structure Book where
+  lastEnd : Nat := 0     -- positive exactly after a dispatch
+  proof : Nat := 0
+  lower : Nat := 0
+  exited : Bool := false
+  barrier : Nat := 0
+  cut : Nat := 0         -- latest proof when the barrier was processed
+  finished : Bool := false
+  result : Result := .unknown
+
+inductive Fact where
+  | dispatch (stop : Nat)
+  | ack
+  | effect (id lower : Nat) (exited : Bool)
+  | barrier (time : Nat) (originallyFinished : Bool)
+  | verify (id now : Nat) (target constraints history : Grade)
+  | violation
+  | exit
+  deriving DecidableEq
+
+/-- Common to verification and exit. Time alone cannot order equal timestamps. -/
+def Final (b : Book) (id now ttl : Nat) : Prop :=
+  id = b.proof ∧ b.cut < id ∧ max b.barrier b.lastEnd ≤ b.lower ∧
+    b.lower ≤ now ∧ now < b.lower + ttl
+
+def Eligible (b : Book) (id now ttl : Nat) : Prop :=
+  b.finished = true ∧ 0 < b.lastEnd ∧ Final b id now ttl
+
+instance (b : Book) (id now ttl : Nat) : Decidable (Eligible b id now ttl) := by
+  unfold Eligible Final
+  infer_instance
+
+def assess (x y z : Grade) : Result :=
+  if x = .fail ∨ y = .fail ∨ z = .fail then .failure
+  else if x = .pass ∧ y = .pass ∧ z = .pass then .success
+  else .unknown
+
+def update (ttl : Nat) (b : Book) : Fact → Book
+  | .dispatch stop => { b with lastEnd := stop }
+  | .ack | .exit => b
+  | .effect id lo exited =>
+    if b.proof < id then { b with proof := id, lower := lo, exited := exited } else b
+  | .barrier time normal =>
+    { b with barrier := time, cut := b.proof, finished := normal }
+  | .violation => { b with result := .failure }
+  | .verify id now x y z =>
+    if b.result = .unknown ∧ Eligible b id now ttl
+    then { b with result := assess x y z } else b
+
+private theorem preserve_failure {ttl b} (failed : b.result = .failure) (xs : List Fact) :
+    (xs.foldl (update ttl) b).result = .failure := by
+  induction xs generalizing b with
+  | nil => exact failed
+  | cons e _ ih =>
+    apply ih
+    cases e <;> simp [update, failed] <;> split <;> simp [failed]
+
+/-- A confirmed violation anywhere dominates every later assessment. -/
+theorem failure_sticks (ttl : Nat) (b : Book) (pre post : List Fact) :
+    ((pre ++ .violation :: post).foldl (update ttl) b).result = .failure := by
+  rw [List.foldl_append, List.foldl_cons]
+  exact preserve_failure rfl post
+
+theorem first_success {ttl b e}
+    (before : b.result ≠ .success) (after : (update ttl b e).result = .success) :
+    ∃ id now, e = .verify id now .pass .pass .pass ∧ Eligible b id now ttl := by
+  cases e with
+  | verify id now x y z =>
+    simp only [update] at after
+    split at after
+    · rename_i guard
+      refine ⟨id, now, ?_, guard.2⟩
+      simp only [assess] at after
+      split at after <;> grind
+    · contradiction
+  | effect => simp only [update] at after; split at after <;> contradiction
+  | _ => simp [update, before] at after
+
+private theorem find_verify {ttl b} (start : b.result ≠ .success) (xs : List Fact)
+    (won : (xs.foldl (update ttl) b).result = .success) :
+    ∃ pre post id now, xs = pre ++ .verify id now .pass .pass .pass :: post ∧
+      Eligible (pre.foldl (update ttl) b) id now ttl := by
+  induction xs generalizing b with
+  | nil => exact (start won).elim
+  | cons e es ih =>
+    by_cases h : (update ttl b e).result = .success
+    · obtain ⟨id, now, rfl, good⟩ := first_success start h
+      exact ⟨[], es, id, now, rfl, good⟩
+    · obtain ⟨pre, post, id, now, rfl, good⟩ := ih h won
+      exact ⟨e :: pre, post, id, now, rfl, good⟩
+
+/-- Look at the ledger immediately before the winning check. This statement
+spells out the obligations independently of the executable guard. -/
+theorem success_origin {ttl b} (start : b.result ≠ .success) (xs : List Fact)
+    (won : (xs.foldl (update ttl) b).result = .success) :
+    ∃ pre post id now, xs = pre ++ .verify id now .pass .pass .pass :: post ∧
+      let atCheck := pre.foldl (update ttl) b
+      atCheck.finished = true ∧ 0 < atCheck.lastEnd ∧
+      id = atCheck.proof ∧ atCheck.cut < id ∧
+      atCheck.barrier ≤ atCheck.lower ∧ atCheck.lastEnd ≤ atCheck.lower ∧
+      atCheck.lower ≤ now ∧ now < atCheck.lower + ttl := by
+  obtain ⟨pre, post, id, now, eq, good⟩ := find_verify start xs won
+  refine ⟨pre, post, id, now, eq, ?_⟩
+  unfold Eligible Final at good
+  grind
+
+private theorem preserve_cut {ttl b} (cut : b.proof ≤ b.cut) (xs : List Fact)
+    (noneNew : ∀ p l x, Fact.effect p l x ∉ xs) (id now : Nat) :
+    ¬ Final (xs.foldl (update ttl) b) id now ttl := by
+  suffices h : (xs.foldl (update ttl) b).proof ≤ (xs.foldl (update ttl) b).cut by
+    unfold Final
+    omega
+  induction xs generalizing b with
+  | nil => exact cut
+  | cons e es ih =>
+    apply ih
+    · cases e with
+      | effect p l x => exact (noneNew p l x (by simp)).elim
+      | verify => simp only [update]; split <;> exact cut
+      | _ => simp [update, cut]
+    · exact fun p l x h => noneNew p l x (List.mem_cons_of_mem _ h)
+
+/-- No number of acknowledgements, exits or checks after the barrier
+can refresh a previous proof, including at the same timestamp. -/
+theorem need_new_effect (ttl : Nat) (b : Book) (time : Nat) (normal : Bool) (xs : List Fact)
+    (noneNew : ∀ p l x, Fact.effect p l x ∉ xs) (id now : Nat) :
+    ¬ Final ((.barrier time normal :: xs).foldl (update ttl) b) id now ttl := by
+  rw [List.foldl_cons]
+  apply preserve_cut _ xs noneNew
+  simp [update]
+
+-- Same timestamps. Receiving the proof before the barrier cannot support success.
+private def replay (xs : List Fact) : Result :=
+  (xs.foldl (update 10) {}).result
+
+example : replay [.dispatch 4, .effect 1 4 true, .barrier 4 true, .ack,
+    .verify 1 4 .pass .pass .pass] = .unknown := by decide
+example : replay [.dispatch 4, .barrier 4 true, .effect 1 4 false,
+    .verify 1 4 .pass .pass .pass] = .success := by decide
+example : replay [.dispatch 4, .barrier 4 true, .effect 1 4 true, .exit,
+    .verify 1 4 .pass .pass .pass, .violation] = .failure := by decide
+
+#print axioms failure_sticks
+#print axioms success_origin
+#print axioms need_new_effect
+end Weftlark.Evidence
