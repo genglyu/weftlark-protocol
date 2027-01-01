@@ -4,7 +4,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 import unittest
 
@@ -159,7 +158,8 @@ class IdentificationTests(unittest.TestCase):
             with self.subTest(case=case["name"]):
                 raw = case.get("raw") or json.dumps(fixture(table, case))
                 expected = answer(*case["expected"])
-                self.assertEqual(respond(raw), expected)
+                self.assertEqual(json.dumps(respond(raw), sort_keys=True),
+                                 json.dumps(expected, sort_keys=True))
 
     def test_strict_numbers_and_duplicate_keys(self):
         self.assertEqual(load('{"x":-0}'), {"x": 0})
@@ -173,14 +173,15 @@ def main():
         for line in sys.stdin:
             print(json.dumps(respond(line), separators=(",", ":")), flush=True)
     elif len(sys.argv) > 2 and sys.argv[1] == "--":
+        # Keep --stdin independent. Isolated Python omits the script directory.
+        sys.path.insert(0, str(TABLE.resolve().parent))
+        from conformance import check_example
+
         table = load(TABLE.read_text())
         for case in table["cases"]:
             raw = case.get("raw") or json.dumps(fixture(table, case), separators=(",", ":"))
-            run = subprocess.run(sys.argv[2:], input=raw + "\n", text=True, capture_output=True, check=True)
-            got = load(run.stdout.strip())
             expected = answer(*case["expected"])
-            if got != expected or respond(raw) != expected:
-                raise SystemExit(f"{case['name']}: {got!r} != {expected!r}")
+            check_example(sys.argv[2:], case["name"], raw, expected, respond)
         print(f"{len(table['cases'])} cases agree")
     else:
         unittest.main()

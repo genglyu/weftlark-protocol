@@ -86,6 +86,44 @@ class RunnerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.run_capture(change)
 
+    def test_offline_examples_preserve_types_and_one_reply_per_line(self):
+        expected = {"attempt": 1, "remaining": 1}
+
+        def compare(output, reference=expected):
+            command = [
+                sys.executable, "-B", "-c",
+                "import sys; sys.stdin.read(); print(sys.argv[1])", output,
+            ]
+            c.check_example(command, "initial", "{}", expected, lambda _: reference)
+
+        compare('{"remaining":1,"attempt":1}')
+        for reply in (
+            '{"attempt":true,"remaining":1}',
+            '{"attempt":1.0,"remaining":1}',
+            '{"attempt":1,"remaining":0,"remaining":1}',
+            '{"attempt":1,\n"remaining":1}',
+            c.dump(expected) + "\n",
+        ):
+            with self.subTest(reply=reply), self.assertRaisesRegex(ValueError, "initial"):
+                compare(reply)
+        with self.assertRaisesRegex(ValueError, "reference"):
+            compare(c.dump(expected), dict(expected, attempt=True))
+
+    def test_json_lines_delimiters(self):
+        rows = ['"a\u2028b"', 'null']
+        for separator in ("\n", "\r\n", "\r", "\v", "\x1e", "\u2028"):
+            command = [
+                sys.executable, "-IB", "-c",
+                "import sys; sys.stdin.buffer.read(); sys.stdout.buffer.write(bytes.fromhex(sys.argv[1]))",
+                separator.join(rows).encode().hex(),
+            ]
+            with self.subTest(separator=separator):
+                if separator in ("\n", "\r\n"):
+                    c.check(command, rows, ["a\u2028b", None], timeout=5, offline=True)
+                else:
+                    with self.assertRaises(ValueError):
+                        c.check(command, rows, ["a\u2028b", None], timeout=5, offline=True)
+
     def test_boundaries(self):
         self.assertTrue(c.matches("ns", str(2**63 - 1)))
         for value in [0, "00", "-1", "1\n", str(2**63)]:

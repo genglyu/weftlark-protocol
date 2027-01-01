@@ -1,10 +1,10 @@
 """Independent finite-set oracle and JSONL comparison for the self-model example."""
 
 import json
-import subprocess
 import sys
 import unittest
 from itertools import chain, product
+from pathlib import Path
 
 P, F, U = "pass", "fail", "unknown"
 MAX = 2**32 - 1
@@ -171,16 +171,9 @@ if __name__ == "__main__":
     if sys.argv[1:2] != ["--"]:
         unittest.main()
     else:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from conformance import check
+
         lines = [*(line for line, _ in examples()), *invalid(), *chain.from_iterable(families())]
-        proc = subprocess.run(
-            sys.argv[2:], input="\n".join(lines) + "\n", text=True, capture_output=True, check=True
-        )
-        answers = proc.stdout.splitlines()
-        if len(answers) != len(lines):
-            raise ValueError("wrong response count", len(answers), len(lines))
-        for line, out in zip(lines, answers):
-            expected = evaluate(line)
-            received = json.loads(out, object_pairs_hook=unique)
-            if json.dumps(received, sort_keys=True) != json.dumps(expected, sort_keys=True):
-                raise ValueError(line, expected, out)
+        check(sys.argv[2:], lines, list(map(evaluate, lines)), timeout=30, offline=True)
         print(f"Self-model: {len(lines)} comparisons agree")

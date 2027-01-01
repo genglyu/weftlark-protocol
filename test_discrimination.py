@@ -2,9 +2,9 @@
 
 import itertools
 import json
-import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 
 def evaluate(raw):
@@ -124,15 +124,10 @@ if __name__ == "__main__":
     if sys.argv[1:2] != ["--"]:
         unittest.main()
     else:
+        # Also support the documented -IB invocation.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from conformance import check
+
         lines = list(cases())
-        read = subprocess.run(
-            sys.argv[2:], input="\n".join(lines) + "\n", text=True, capture_output=True, check=True
-        )
-        answers = read.stdout.splitlines()
-        if len(answers) != len(lines):
-            raise ValueError("wrong response count")
-        for line, answer in zip(lines, answers):
-            expected = json.dumps(evaluate(line), sort_keys=True)
-            if json.dumps(json.loads(answer), sort_keys=True) != expected:
-                raise ValueError((line, expected, answer))
+        check(sys.argv[2:], lines, list(map(evaluate, lines)), timeout=30, offline=True)
         print(f"Discrimination: {len(lines)} comparisons agree")

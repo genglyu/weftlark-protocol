@@ -587,15 +587,18 @@ def valid_output(obj, scoped):
 def check(command, inputs, outputs, timeout, scoped=False, offline=False):
     proc = subprocess.run(
         command,
-        input="\n".join(inputs) + "\n",
-        encoding="utf-8",
+        input=("\n".join(inputs) + "\n").encode("utf-8"),
         capture_output=True,
         timeout=timeout,
         check=False,
     )
     if proc.returncode:
-        raise ValueError(f"exit {proc.returncode}, stderr {proc.stderr[:500]}")
-    lines = proc.stdout.splitlines()
+        error = proc.stderr[:500].decode("utf-8", errors="replace")
+        raise ValueError(f"exit {proc.returncode}, stderr {error}")
+    # JSON Lines uses LF. A CR before it is JSON whitespace. Unicode line
+    # separators inside a string are data, and an extra blank reply is an error.
+    text = proc.stdout.decode("utf-8")
+    lines = text.removesuffix("\n").split("\n") if text else []
     if len(lines) != len(outputs):
         raise ValueError(f"got {len(lines)} replies, expected {len(outputs)}")
     for n, (line, want) in enumerate(zip(lines, outputs, strict=True), start=1):
@@ -610,6 +613,16 @@ def check(command, inputs, outputs, timeout, scoped=False, offline=False):
             raise ValueError(
                 f"step {n}\n  input {inputs[n - 1]}\n  want  {dump(want)}\n  got   {line[:500]}"
             )
+
+
+def check_example(command, name, line, expected, reference):
+    """Keep the published answer, independent reader and one fresh process in agreement."""
+    if dump(reference(line), sort_keys=True) != dump(expected, sort_keys=True):
+        raise ValueError(f"{name}: reference answer differs from fixture")
+    try:
+        check(command, [line], [expected], timeout=30, offline=True)
+    except ValueError as exc:
+        raise ValueError(f"{name}: {exc}") from exc
 
 
 def main():

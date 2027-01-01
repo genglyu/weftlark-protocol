@@ -3,7 +3,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 import unittest
 
@@ -201,7 +200,8 @@ class RecoveryTests(unittest.TestCase):
         for c in cases:
             with self.subTest(case=c["name"]):
                 raw = c.get("raw") or json.dumps(c["packet"])
-                self.assertEqual(respond(raw), c["expected"])
+                self.assertEqual(json.dumps(respond(raw), sort_keys=True),
+                                 json.dumps(c["expected"], sort_keys=True))
 
     def test_strict_json(self):
         for raw in ('{"a":1,"a":2}', '{"x":1.0}', '{"x":1e2}', '{"x":NaN}'):
@@ -214,13 +214,14 @@ def main():
         for line in sys.stdin:
             print(json.dumps(respond(line), separators=(",", ":")), flush=True)
     elif len(sys.argv) > 2 and sys.argv[1] == "--":
+        # Keep --stdin independent. Isolated Python omits the script directory.
+        sys.path.insert(0, str(TABLE.resolve().parent))
+        from conformance import check_example
+
         cases = load(TABLE.read_text())["cases"]
         for c in cases:
             raw = c.get("raw") or json.dumps(c["packet"], separators=(",", ":"))
-            run = subprocess.run(sys.argv[2:], input=raw + "\n", text=True, capture_output=True, check=True)
-            got = load(run.stdout.strip())
-            if got != c["expected"] or respond(raw) != c["expected"]:
-                raise SystemExit(f"{c['name']}: {got!r} != {c['expected']!r}")
+            check_example(sys.argv[2:], c["name"], raw, c["expected"], respond)
         print(f"{len(cases)} cases agree")
     else:
         unittest.main()
