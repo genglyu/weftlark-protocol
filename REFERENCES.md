@@ -19,6 +19,7 @@
 | 达标后还要不要继续搜，换工况会丢掉哪些办法 | [达标与覆盖](#coverage) | [选择与复测](COVERAGE.md) · [删去兼顾两端的方案](test_coverage.py) |
 | 想更快学会时，该练什么、该向谁求助 | [能力进步与学习选择](#progress) | [求助后的复核](ACHIEVEMENT.md) · [丢失后再学会](test_achievement.py) |
 | 程序变短、搜索空间变大，各能说明什么 | [代码搜索与泛化](#generalization) | [程序演进](PROGRAMS.md) · [已知反例与未见条件](COMPARISON.md) |
+| 保留哪些差别才足以选方案 | [表征研究与教学模拟](#abstraction) | [世界表征](ABSTRACTION.md) · [共同方案、压缩损失与不可辨](test_abstraction.py) |
 
 <a id="c1"></a>
 
@@ -127,6 +128,14 @@
 
 39. Adrien Baranes 与 Pierre-Yves Oudeyer，[Active Learning of Inverse Models with Intrinsically Motivated Goal Exploration in Robots](https://arxiv.org/abs/1301.4862)，*Robotics and Autonomous Systems* 61(1)，2013，49–73。SAGG-RIAC 依据能力进展选择要探索的目标。对应织翎在有限练习预算下选择下一项任务。论文中的进展量与这里按固定检查项首次通过的计数不同。
 40. Sao Mai Nguyen 与 Pierre-Yves Oudeyer，[Active choice of teachers, learning strategies and goals for a socially guided intrinsic motivation learner](https://arxiv.org/abs/1804.06819)，*Paladyn* 3(3)，2012，136–146，2018 年存档于 arXiv。SGIM-ACTS 用各策略的学习进展选择目标、老师和自主探索方式。织翎的[求助算例](ACHIEVEMENT.md)只研究固定求助次数下向谁请教，无法验证何时应当自行探索。
+
+<a id="abstraction"></a>
+
+## 表征研究与教学模拟
+
+41. Grimm 等，[The Value Equivalence Principle for Model-Based Reinforcement Learning](https://proceedings.neurips.cc/paper/2020/hash/3bb585ea00014b0e3ebe4c6dd165a358-Abstract.html)，NeurIPS 2020。相对于指定策略集与函数集比较模型的 Bellman 更新。织翎也先限定用途，有限样本上存在共同达标方案这一判据无法推出价值等价。
+42. Huang 等，[Action-Sufficient State Representation Learning for Control with Structural Constraints](https://proceedings.mlr.press/v162/huang22f.html)，ICML 2022，9260–9279。研究部分可观测环境中对控制足够的状态表示。Abstraction 1 可以检查程序或学习模型保留的区别，既不限定学习方法，也不能据此证明表示最小。
+43. [Primer · Games](https://primerlearning.org/games)。用少量可调整的规则提出策略问题，例如观察多少次才做判断。借鉴这种呈现方式时，另行设计任务、世界规则、角色和验收。教学实验不能确认设备行为。
 
 ## 如何复核与维护
 
