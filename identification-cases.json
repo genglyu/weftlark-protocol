@@ -1,0 +1,615 @@
+{
+  "base": {
+    "plan": {
+      "identification": "1",
+      "attempt": "trial.1",
+      "assessment": "0000000000000000000000000000000000000000000000000000000000000001",
+      "family": "0000000000000000000000000000000000000000000000000000000000000002",
+      "method": "0000000000000000000000000000000000000000000000000000000000000003",
+      "criterion": "0000000000000000000000000000000000000000000000000000000000000004",
+      "issued_ns": "10",
+      "until_ns": "20",
+      "probes": 2,
+      "witnesses": 1,
+      "parameters": {
+        "mass": [
+          "body",
+          "kg",
+          0,
+          10
+        ],
+        "drag": [
+          "environment",
+          "ratio",
+          -5,
+          5
+        ]
+      }
+    },
+    "current": null,
+    "now_ns": "12",
+    "fit": {
+      "plan": "bc3fa5919d902f265365ed1952feec57dfa34eda4ce75e8c159486c63f2fbaf0",
+      "samples": [
+        "000000000000000000000000000000000000000000000000000000000000000b",
+        "000000000000000000000000000000000000000000000000000000000000000c"
+      ],
+      "values": {
+        "mass": 4,
+        "drag": 0
+      },
+      "identifiable": "pass",
+      "envelope": "pass",
+      "evidence": "0000000000000000000000000000000000000000000000000000000000000005"
+    },
+    "checks": [
+      {
+        "fit": "beff282d43f5f34584132dec1872eee2feca9a6d65f59acd2d5e4def4acd0f1e",
+        "sample": "000000000000000000000000000000000000000000000000000000000000000d",
+        "result": "pass"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "ready",
+      "expected": [
+        "compare",
+        "ready",
+        "0657b20f403f9c9db3077131a36d1ef5c9780f27b130f55a5e9e0e828b4e4545"
+      ]
+    },
+    {
+      "name": "start_inclusive",
+      "expected": [
+        "compare",
+        "ready",
+        "0657b20f403f9c9db3077131a36d1ef5c9780f27b130f55a5e9e0e828b4e4545"
+      ],
+      "after": {
+        "now_ns": "10"
+      }
+    },
+    {
+      "name": "last_tick",
+      "expected": [
+        "compare",
+        "ready",
+        "0657b20f403f9c9db3077131a36d1ef5c9780f27b130f55a5e9e0e828b4e4545"
+      ],
+      "after": {
+        "now_ns": "19"
+      }
+    },
+    {
+      "name": "expiry_equal",
+      "expected": [
+        "discard",
+        "outside_window",
+        null
+      ],
+      "after": {
+        "now_ns": "20"
+      }
+    },
+    {
+      "name": "before_start",
+      "expected": [
+        "discard",
+        "outside_window",
+        null
+      ],
+      "after": {
+        "now_ns": "9"
+      }
+    },
+    {
+      "name": "revoked",
+      "expected": [
+        "discard",
+        "obsolete_plan",
+        null
+      ],
+      "after": {
+        "current": null
+      }
+    },
+    {
+      "name": "replacement",
+      "expected": [
+        "discard",
+        "obsolete_plan",
+        null
+      ],
+      "after": {
+        "current": "0000000000000000000000000000000000000000000000000000000000000063",
+        "now_ns": "20"
+      }
+    },
+    {
+      "name": "parameter_change_after_seal",
+      "expected": [
+        "discard",
+        "wrong_fit",
+        null
+      ],
+      "after": {
+        "fit/values/mass": 5
+      }
+    },
+    {
+      "name": "plan_change_after_seal",
+      "expected": [
+        "discard",
+        "obsolete_plan",
+        null
+      ],
+      "after": {
+        "plan/parameters/mass/3": 11
+      }
+    },
+    {
+      "name": "old_fit_plan",
+      "expected": [
+        "discard",
+        "wrong_plan",
+        null
+      ],
+      "after": {
+        "fit/plan": "0000000000000000000000000000000000000000000000000000000000000063"
+      }
+    },
+    {
+      "name": "old_check",
+      "expected": [
+        "discard",
+        "wrong_fit",
+        null
+      ],
+      "after": {
+        "checks/0/fit": "0000000000000000000000000000000000000000000000000000000000000063"
+      }
+    },
+    {
+      "name": "probe_budget",
+      "expected": [
+        "discard",
+        "budget",
+        null
+      ],
+      "before": {
+        "fit/samples": [
+          "000000000000000000000000000000000000000000000000000000000000000b",
+          "000000000000000000000000000000000000000000000000000000000000000c",
+          "000000000000000000000000000000000000000000000000000000000000000e"
+        ]
+      }
+    },
+    {
+      "name": "witness_budget",
+      "expected": [
+        "discard",
+        "budget",
+        null
+      ],
+      "before": {
+        "checks": [
+          {
+            "fit": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sample": "000000000000000000000000000000000000000000000000000000000000000d",
+            "result": "pass"
+          },
+          {
+            "fit": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sample": "000000000000000000000000000000000000000000000000000000000000000e",
+            "result": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "name": "duplicate_probe",
+      "expected": [
+        "discard",
+        "reused_sample",
+        null
+      ],
+      "before": {
+        "fit/samples": [
+          "000000000000000000000000000000000000000000000000000000000000000b",
+          "000000000000000000000000000000000000000000000000000000000000000b"
+        ]
+      }
+    },
+    {
+      "name": "probe_witness_same",
+      "expected": [
+        "discard",
+        "reused_sample",
+        null
+      ],
+      "before": {
+        "checks": [
+          {
+            "fit": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sample": "000000000000000000000000000000000000000000000000000000000000000b",
+            "result": "fail"
+          }
+        ]
+      }
+    },
+    {
+      "name": "contradiction_before_unknown",
+      "expected": [
+        "review",
+        "contradicted",
+        null
+      ],
+      "before": {
+        "fit/identifiable": "unknown",
+        "fit/envelope": "fail",
+        "checks/0/result": "fail"
+      }
+    },
+    {
+      "name": "envelope_before_range",
+      "expected": [
+        "review",
+        "outside_envelope",
+        null
+      ],
+      "before": {
+        "fit/envelope": "fail",
+        "fit/values/mass": 11
+      }
+    },
+    {
+      "name": "range_high",
+      "expected": [
+        "review",
+        "out_of_range",
+        null
+      ],
+      "before": {
+        "fit/values/mass": 11
+      }
+    },
+    {
+      "name": "range_low",
+      "expected": [
+        "review",
+        "out_of_range",
+        null
+      ],
+      "before": {
+        "fit/values/drag": -6
+      }
+    },
+    {
+      "name": "missing_probe_before_fail",
+      "expected": [
+        "observe",
+        "missing_probe",
+        null
+      ],
+      "before": {
+        "fit/samples": [
+          "000000000000000000000000000000000000000000000000000000000000000b"
+        ],
+        "fit/identifiable": "fail",
+        "fit/values": null
+      }
+    },
+    {
+      "name": "unidentifiable_fail",
+      "expected": [
+        "observe",
+        "unidentifiable",
+        null
+      ],
+      "before": {
+        "fit/identifiable": "fail"
+      }
+    },
+    {
+      "name": "unidentifiable_unknown",
+      "expected": [
+        "observe",
+        "unidentifiable",
+        null
+      ],
+      "before": {
+        "fit/identifiable": "unknown"
+      }
+    },
+    {
+      "name": "no_fit",
+      "expected": [
+        "observe",
+        "missing_fit",
+        null
+      ],
+      "before": {
+        "fit/values": null,
+        "fit/envelope": "unknown"
+      }
+    },
+    {
+      "name": "uncertain",
+      "expected": [
+        "observe",
+        "uncertain",
+        null
+      ],
+      "before": {
+        "fit/envelope": "unknown",
+        "checks": []
+      }
+    },
+    {
+      "name": "missing_witness",
+      "expected": [
+        "observe",
+        "missing_witness",
+        null
+      ],
+      "before": {
+        "checks": []
+      }
+    },
+    {
+      "name": "unknown_witness",
+      "expected": [
+        "observe",
+        "missing_witness",
+        null
+      ],
+      "before": {
+        "checks/0/result": "unknown"
+      }
+    },
+    {
+      "name": "invalid_window_equal",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "plan/until_ns": "10"
+      }
+    },
+    {
+      "name": "invalid_window_reverse",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "plan/until_ns": "9"
+      }
+    },
+    {
+      "name": "bad_unit",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "plan/parameters/mass/1": "kg/s"
+      }
+    },
+    {
+      "name": "bad_domain",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "plan/parameters/mass/0": "world"
+      }
+    },
+    {
+      "name": "reversed_bounds",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "plan/parameters/mass/2": 11
+      }
+    },
+    {
+      "name": "empty_parameters",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "plan/parameters": {},
+        "fit/values": {}
+      }
+    },
+    {
+      "name": "missing_value",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "fit/values": {
+          "mass": 4
+        }
+      }
+    },
+    {
+      "name": "extra_value",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "fit/values": {
+          "mass": 4,
+          "drag": 0,
+          "extra": 1
+        }
+      }
+    },
+    {
+      "name": "boolean_value",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "fit/values/mass": true
+      }
+    },
+    {
+      "name": "boolean_budget",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "plan/probes": true
+      }
+    },
+    {
+      "name": "bad_ns",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "now_ns": "012"
+      }
+    },
+    {
+      "name": "invalid_grade",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "checks/0/result": "maybe"
+      }
+    },
+    {
+      "name": "extra_check_field",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "checks/0/extra": 0
+      }
+    },
+    {
+      "name": "changed_coupled_parameter",
+      "expected": [
+        "discard",
+        "wrong_fit",
+        null
+      ],
+      "after": {
+        "fit/values/drag": 1
+      }
+    },
+    {
+      "name": "extra_dimension_missing_value",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "plan/parameters/latency": [
+          "environment",
+          "ms",
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "name": "extra_dimension_unknown_fit",
+      "expected": [
+        "observe",
+        "missing_fit",
+        null
+      ],
+      "before": {
+        "plan/parameters/latency": [
+          "environment",
+          "ms",
+          0,
+          5
+        ],
+        "fit/values": null
+      }
+    },
+    {
+      "name": "boolean_bound",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "plan/parameters/mass/2": false
+      }
+    },
+    {
+      "name": "i32_overflow",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "before": {
+        "fit/values/mass": 2147483648
+      }
+    },
+    {
+      "name": "duplicate_keys",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "raw": "{\"x\":1,\"x\":2}"
+    },
+    {
+      "name": "decimal",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "raw": "{\"x\":1.0}"
+    },
+    {
+      "name": "exponent",
+      "expected": [
+        "invalid",
+        "invalid_identification",
+        null
+      ],
+      "raw": "{\"x\":1e2}"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "identification": "1",
+  "packet": {
+    "plan": "plan",
+    "current": "digest | null",
+    "now_ns": "ns",
+    "fit": "fit",
+    "checks": "check[]"
+  },
+  "plan": {
+    "identification": "1",
+    "attempt": "token",
+    "assessment": "digest",
+    "family": "digest",
+    "method": "digest",
+    "criterion": "digest",
+    "issued_ns": "ns",
+    "until_ns": "ns",
+    "probes": "positive",
+    "witnesses": "positive",
+    "parameters": "nonempty map<token,[body | environment, token, i32, i32]>"
+  },
+  "fit": {
+    "plan": "digest",
+    "samples": "digest[]",
+    "values": "null | map<token,i32>",
+    "identifiable": "grade",
+    "envelope": "grade",
+    "evidence": "digest"
+  },
+  "check": {
+    "fit": "digest",
+    "sample": "digest",
+    "result": "grade"
+  },
+  "answer": {
+    "next": "invalid | discard | review | observe | compare",
+    "reason": "token",
+    "candidate": "digest | null"
+  }
+}

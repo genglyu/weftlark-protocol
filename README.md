@@ -61,6 +61,8 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [接收方怎样核对适用性](ADAPTATION.md)给出能力范围、工况、参数和推演差异的接入例，区分补测、拟合、高层复核与当前动作的保护。
 
+[技能参数的本机辨识 Identification 1](IDENTIFICATION.md)分离共享算法、本机参数与独立见证。先冻结拟合结果，再复核新观测。用 `python3 -B test_identification.py -- /path/to/reader` 比较[成功与冻结反例](identification-cases.json)。
+
 [个体与集合学习 Collective 1](COLLECTIVE.md) 规定同构复用、镜像适配、多来源合并及成员组合的独立复测。用 `python3 -B conformance.py --collective --list` 查看案例。[工业 AGV 应用约束](INDUSTRIAL.md)规定默认使用确定性行为树，迭代能力需经独立人工审核后才能使用。
 
 此仓库只发布规范及符合性材料。[官方推荐框架](https://github.com/genglyu/weftlark-framework)是一个使用方。其他实现可以独立读取本仓库，不需要安装官方框架。两个私有仓库分别控制读取权限。
