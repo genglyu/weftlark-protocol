@@ -1,0 +1,5637 @@
+{
+  "cases": [
+    {
+      "name": "initial",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": []
+      },
+      "expected": {
+        "next": "wait",
+        "reason": "initial",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "unknown"
+      }
+    },
+    {
+      "name": "unmet",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "plan",
+        "reason": "unmet",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "history_missing",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "unknown",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "history",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "goal_unknown",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "unknown",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "goal",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "goal_pass_history_unknown",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "unknown",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "history",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "execution_unknown",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "unknown",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "execution",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "no_execution",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "fail",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "execution",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "effect_unknown",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "unknown",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "effect",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "effect_pass_goal_fail",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "pass",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "effect",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "exit_unknown",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "unknown"
+          }
+        ]
+      },
+      "expected": {
+        "next": "hold",
+        "reason": "outstanding",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "unknown"
+      }
+    },
+    {
+      "name": "exit_fail",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "fail"
+          }
+        ]
+      },
+      "expected": {
+        "next": "hold",
+        "reason": "outstanding",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "fail"
+      }
+    },
+    {
+      "name": "budget_first",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 1
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "0dc1f67c173fc57071c0b2d02d7eacfa6d3ea0c5f54d1d6ae21e6094df272c26",
+            "run": "0dc1f67c173fc57071c0b2d02d7eacfa6d3ea0c5f54d1d6ae21e6094df272c26",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "budget",
+        "attempt": 1,
+        "run": "0dc1f67c173fc57071c0b2d02d7eacfa6d3ea0c5f54d1d6ae21e6094df272c26",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "verified",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "done",
+        "reason": "verified",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "pass",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "verified_with_outstanding",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "fail"
+          }
+        ]
+      },
+      "expected": {
+        "next": "done",
+        "reason": "verified",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "pass",
+        "exit": "fail"
+      }
+    },
+    {
+      "name": "exit_can_finish",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "fail"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "plan",
+        "reason": "unmet",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "exit_can_finish_after_goal",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "fail"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "done",
+        "reason": "verified",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "pass",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "after_verified_goal_cannot_change",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "after_verified_history_cannot_change",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "unknown",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "actual_cannot_change",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "fail",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "actual_cannot_forget",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "unknown",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "effect_cannot_change",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "pass",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "effect_cannot_forget",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "unknown",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "exit_pass_cannot_forget",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "unknown"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "exit_pass_cannot_change",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "fail"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "history_failure_latches",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "fail",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "fail",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "history_failure_conflicting_facts_invalid",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "fail",
+            "effect": "unknown",
+            "goal": "fail",
+            "history": "fail",
+            "exit": "unknown"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "late_violation_overrides_pass",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "110",
+            "proof": "e93f51ca8f081be26420f22d2aa5d8f517ec1200beb541abdcb61f9c089ae2ed"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "fail",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "violation_before_assessment",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "proof": "a1fa9b319f25bd3eb5a6f0ba5cc22a6de73cd4bd607cd24353ccc740022f3aba"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "fail",
+        "exit": "unknown"
+      }
+    },
+    {
+      "name": "deadline_reached",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "100",
+            "sample_ns": "100",
+            "proof": "6c50de6bbf26110c36d1c14502b2cd9ccc7847c5e571328321ad79784adc1766",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "deadline",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "sample_before_deadline_arrives_at_deadline",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "100",
+            "sample_ns": "99",
+            "proof": "6c50de6bbf26110c36d1c14502b2cd9ccc7847c5e571328321ad79784adc1766",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "done",
+        "reason": "verified",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "pass",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "sample_at_deadline_cannot_verify",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "101",
+            "sample_ns": "100",
+            "proof": "214fd9403cab91657415982f6658f06610d131e9782b8e42ef23f000631e0d97",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "deadline",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "selection_planned",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "prepare",
+        "reason": "selected",
+        "attempt": 2,
+        "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+        "goal": "unknown",
+        "exit": "unknown"
+      }
+    },
+    {
+      "name": "selection_procedure_unknown_cause",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "procedure",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "8d9dea2f34ff5c18b4d71ff6ea2f3954ba6a38d02668d4114ffb55ecef18e1eb",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "prepare",
+        "reason": "selected",
+        "attempt": 2,
+        "run": "8d9dea2f34ff5c18b4d71ff6ea2f3954ba6a38d02668d4114ffb55ecef18e1eb",
+        "goal": "unknown",
+        "exit": "unknown"
+      }
+    },
+    {
+      "name": "selection_with_cause",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": "2ad434660e181119f9a386e2edcba65ff66c97dfc786dae46a9b57d501209f07",
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "c0f781da07db31a16b75d75c0f1f078d330047b5a317e20ffc315ad3faec6068",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "prepare",
+        "reason": "selected",
+        "attempt": 2,
+        "run": "c0f781da07db31a16b75d75c0f1f078d330047b5a317e20ffc315ad3faec6068",
+        "goal": "unknown",
+        "exit": "unknown"
+      }
+    },
+    {
+      "name": "stale_revoked",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": null,
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "discard",
+        "reason": "stale",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "stale_assessment",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "d6d13014ef18d45030eec6ac0a66eab592e7f07e1feda93538935b3b434a8de8",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "68923dacb4dda634ffc66b986c9e10e318f08078b06ada0c1df6650bbf7e4d64",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "discard",
+        "reason": "stale",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "missing_authority",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "unknown"
+          }
+        ]
+      },
+      "expected": {
+        "next": "hold",
+        "reason": "authority",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "failed_authority",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "fail"
+          }
+        ]
+      },
+      "expected": {
+        "next": "hold",
+        "reason": "authority",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "missing_identity",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "unknown",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "identity",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "failed_identity",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "fail",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "identity",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "missing_entry",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "unknown",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "entry",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "failed_entry",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "fail",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "entry",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "missing_coverage",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "unknown",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "review",
+        "reason": "alternatives",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "failed_coverage",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "fail",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "review",
+        "reason": "alternatives",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "snapshot_not_new",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "10",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "0917f10906a5d2cca70547e5fbdda6ba49f2a7dba396d3f32e35782429c60368",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "snapshot",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "snapshot_expired_at_boundary",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "20",
+              "need_ns": "5"
+            },
+            "current": "f4b4760c1c600c44cdfd34238a3e7f1352a8bb91dcac66482a9de633fa0b28e7",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "snapshot",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "reserve_equality",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "80"
+            },
+            "current": "9bb1aafdcc39c05a045d5d3c0fbd6466082464bbffa26fb678d0a7a02b67e6c2",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "reserve",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "reserve_one_ns_left",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "79"
+            },
+            "current": "3eafbfdb7bfbfeaabd0fa5811ebe342b0f93e8288ce55567662e9b18a5c1f10e",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "prepare",
+        "reason": "selected",
+        "attempt": 2,
+        "run": "3eafbfdb7bfbfeaabd0fa5811ebe342b0f93e8288ce55567662e9b18a5c1f10e",
+        "goal": "unknown",
+        "exit": "unknown"
+      }
+    },
+    {
+      "name": "deadline_before_selection",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "100",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2f641ce30ff3bcee3aa61c40aa4bb62bc6be349f6ef08c9d4fef7a313627933d",
+              "hypotheses": null,
+              "snapshot": "913afeef27b6c854b7d8e08facd5a55a4daeed85ae1d5b5729cffe4384f1c0bf",
+              "sample_ns": "99",
+              "until_ns": "101",
+              "need_ns": "5"
+            },
+            "current": "4fe774ad8e8c5b34afb6f0714964a8f99c088e75a5f9644913577ef6a85685d9",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "deadline",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "select_after_verified",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "done",
+        "reason": "verified",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "pass",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "select_after_violation",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "fail",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "fail",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "select_without_assessment",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "new_attempt_assessed",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "attempt": 2,
+            "at_ns": "30",
+            "sample_ns": "29",
+            "proof": "832acfb9e86663a55c8a846bc7246a5c97b734ae1e39e06f1cfbd4e320fbbbe1",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "done",
+        "reason": "verified",
+        "attempt": 2,
+        "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+        "goal": "pass",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "old_run_rejected",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "30",
+            "sample_ns": "29",
+            "proof": "832acfb9e86663a55c8a846bc7246a5c97b734ae1e39e06f1cfbd4e320fbbbe1",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "old_sample_rejected",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "attempt": 2,
+            "at_ns": "30",
+            "sample_ns": "20",
+            "proof": "832acfb9e86663a55c8a846bc7246a5c97b734ae1e39e06f1cfbd4e320fbbbe1",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "old_assessment_ticket_rejected",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "30",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "e51a92816be14875fa65a929688da49833997436f67b7bbdeea0df799d0bd24f",
+              "hypotheses": null,
+              "snapshot": "f030f8623a927a00c17b34069720e91fac4b1cfa7df4d0b94c034e58999b6d07",
+              "sample_ns": "29",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "5d259941b4787577fc5f0be6e752aca3a587934effc96c6ad538d88ba520923e",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "old_violation_still_latches",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "30",
+            "proof": "7d7d7eab391b67aa83e60e71ba8184511bff58eada0eb83323e75441c1ce7b3c"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 2,
+        "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+        "goal": "fail",
+        "exit": "unknown"
+      }
+    },
+    {
+      "name": "future_violation_rejected",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 2,
+            "at_ns": "30",
+            "proof": "7d7d7eab391b67aa83e60e71ba8184511bff58eada0eb83323e75441c1ce7b3c"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "violation_after_deadline",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "120",
+            "proof": "cdf10d086eb2e25b7b0ab543b5ed76b4ec465081b517c3dcd7b9b2e6b349b29b"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "fail",
+        "exit": "unknown"
+      }
+    },
+    {
+      "name": "same_sample_not_new",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "9",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "sample_after_arrival",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "11",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "sample_at_start",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "0",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "event_at_start",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "0",
+            "sample_ns": "0",
+            "proof": "04f92446f2120f355a8a04fcb3ab89a2e95d9f5dc25005458a3c22176197e144",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "event_equal_time",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "10",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "event_reversed",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "9",
+            "sample_ns": "8",
+            "proof": "58112f4ada1ef47cde574aaaf31b5dc95aa7d8aedcd9ec33095d3ea72b0aebc6",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "reused_proof",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "snapshot_reuses_proof",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "b63df4e26f064a322e24f365c133a2b41d5e577f4694ad09a48d3a6fd8724e6b",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "rejected_snapshot_still_consumed",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": null,
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "30",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "e51a92816be14875fa65a929688da49833997436f67b7bbdeea0df799d0bd24f",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "29",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "a7ea6d675faca2ccb7cb04b446c71ebd8b80269ce5f5c2d755858692f6a33aa7",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "selected_snapshot_still_consumed",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "attempt": 2,
+            "at_ns": "25",
+            "sample_ns": "24",
+            "proof": "de4946ef60e1c7f3f1528c34f6c11121c08060e04f6fcebc8ff9a95e18af45c0",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "30",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "e51a92816be14875fa65a929688da49833997436f67b7bbdeea0df799d0bd24f",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "29",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "a7ea6d675faca2ccb7cb04b446c71ebd8b80269ce5f5c2d755858692f6a33aa7",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "violation_reuses_proof",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "30",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "bad_binding",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "d78ed9efa6ae77434392252f5e55039c106c229f28150fb5fbffbedbc40e15df",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "wrong_attempt",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 2,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "wrong_run",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "d78ed9efa6ae77434392252f5e55039c106c229f28150fb5fbffbedbc40e15df",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "invalid_grade",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": true,
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "invalid_digest",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "unknown_field",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass",
+            "extra": 1
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "numeric_ns",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": 10,
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "leading_zero_ns",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "09",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "ns_overflow",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "9223372036854775808",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "invalid_origin",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "other",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "f9f72cf8e174ee94c430647549fca1f5a3ba9da57938357238412b5737130bb2",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "invalid_need",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "0"
+            },
+            "current": "2e49d937554c1778eb03c8eb38ee956807a3a24b6d56a4044091e0cc032dd604",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "invalid_window",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "19",
+              "need_ns": "5"
+            },
+            "current": "955173e6949e054aece561b76853198cf85951cc90192404d3c8d66da8205655",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "future_snapshot",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "21",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "a60698a85bd685599c209b89a1f495383746310fc5157e1fdfcb6508b02829eb",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "bad_hypothesis",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": "bad",
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "c7cb73bd0c5bd7e4cd6b21f1621b59e7a195601b8bae819f767ac48b2f9320b2",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "limit_zero",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 0
+        },
+        "events": []
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "limit_bool",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": true
+        },
+        "events": []
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "limit_overflow",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 4294967296
+        },
+        "events": []
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "empty_window",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "0",
+          "limit": 3
+        },
+        "events": []
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "wrong_version",
+      "packet": {
+        "contract": {
+          "recovery": "2",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": []
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "invalid_mission",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "bad",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": []
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "raw_invalid_0",
+      "raw": "{\"contract\":{},\"contract\":{},\"events\":[]}",
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "raw_invalid_1",
+      "raw": "{\"x\":1.0}",
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "raw_invalid_2",
+      "raw": "{\"x\":1e2}",
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "raw_invalid_3",
+      "raw": "{\"x\":NaN}",
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "raw_invalid_4",
+      "raw": "{\"x\":01}",
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "three_attempts_exhaust_budget",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "attempt": 2,
+            "at_ns": "30",
+            "sample_ns": "29",
+            "proof": "832acfb9e86663a55c8a846bc7246a5c97b734ae1e39e06f1cfbd4e320fbbbe1",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "40",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+              "attempt": 2,
+              "after": "832acfb9e86663a55c8a846bc7246a5c97b734ae1e39e06f1cfbd4e320fbbbe1",
+              "origin": "procedure",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "4b6427ecb0b621648ecd0fe5696f840b1c2192279f3457db387fd82851e24e66",
+              "hypotheses": null,
+              "snapshot": "a944f1707eebc29417f11acf93ce0f97ee0d11c80ebd08ea9d217d0e33fc3131",
+              "sample_ns": "39",
+              "until_ns": "95",
+              "need_ns": "5"
+            },
+            "current": "a67c21d1b8ee50338db5065cb60df7afee8e2c25234cce09d643f934fbd381c5",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "a67c21d1b8ee50338db5065cb60df7afee8e2c25234cce09d643f934fbd381c5",
+            "attempt": 3,
+            "at_ns": "50",
+            "sample_ns": "49",
+            "proof": "2ecc138cbd45e84b496128c4e743202345ab8bcc674a29a39847e0dd026725ce",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "budget",
+        "attempt": 3,
+        "run": "a67c21d1b8ee50338db5065cb60df7afee8e2c25234cce09d643f934fbd381c5",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "three_attempts_can_still_finish",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "attempt": 2,
+            "at_ns": "30",
+            "sample_ns": "29",
+            "proof": "832acfb9e86663a55c8a846bc7246a5c97b734ae1e39e06f1cfbd4e320fbbbe1",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "40",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+              "attempt": 2,
+              "after": "832acfb9e86663a55c8a846bc7246a5c97b734ae1e39e06f1cfbd4e320fbbbe1",
+              "origin": "procedure",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "4b6427ecb0b621648ecd0fe5696f840b1c2192279f3457db387fd82851e24e66",
+              "hypotheses": null,
+              "snapshot": "a944f1707eebc29417f11acf93ce0f97ee0d11c80ebd08ea9d217d0e33fc3131",
+              "sample_ns": "39",
+              "until_ns": "95",
+              "need_ns": "5"
+            },
+            "current": "a67c21d1b8ee50338db5065cb60df7afee8e2c25234cce09d643f934fbd381c5",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "a67c21d1b8ee50338db5065cb60df7afee8e2c25234cce09d643f934fbd381c5",
+            "attempt": 3,
+            "at_ns": "50",
+            "sample_ns": "49",
+            "proof": "2ecc138cbd45e84b496128c4e743202345ab8bcc674a29a39847e0dd026725ce",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "done",
+        "reason": "verified",
+        "attempt": 3,
+        "run": "a67c21d1b8ee50338db5065cb60df7afee8e2c25234cce09d643f934fbd381c5",
+        "goal": "pass",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "rejected_selection_advances_clock",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": null,
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "30",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "e51a92816be14875fa65a929688da49833997436f67b7bbdeea0df799d0bd24f",
+              "hypotheses": null,
+              "snapshot": "f030f8623a927a00c17b34069720e91fac4b1cfa7df4d0b94c034e58999b6d07",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "84414e7608f72ed1e28d067e3e0d6c294ce2b6673f26c1d6a97e59c22364821a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "snapshot",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "gate_priority_authority",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "fail",
+            "entry": "fail",
+            "coverage": "fail",
+            "authority": "fail"
+          }
+        ]
+      },
+      "expected": {
+        "next": "hold",
+        "reason": "authority",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "gate_priority_identity",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "fail",
+            "entry": "fail",
+            "coverage": "fail",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "identity",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "gate_priority_entry",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "fail",
+            "coverage": "fail",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "entry",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "late_old_attempt_violation_after_success",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "attempt": 2,
+            "at_ns": "30",
+            "sample_ns": "29",
+            "proof": "832acfb9e86663a55c8a846bc7246a5c97b734ae1e39e06f1cfbd4e320fbbbe1",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "110",
+            "proof": "e93f51ca8f081be26420f22d2aa5d8f517ec1200beb541abdcb61f9c089ae2ed"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 2,
+        "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+        "goal": "fail",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "old_proof_not_reusable_across_attempts",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "attempt": 2,
+            "at_ns": "30",
+            "sample_ns": "29",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "goal_pass_without_history_not_verified",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "unknown",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "927486189bb99cb8a2b97c95a2fffd0ccf221e52ff65f0fc3c701bbc5a553f1a",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "observe",
+        "reason": "history",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "unknown",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "selection_after_new_assessment_uses_latest_proof",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "select",
+            "at_ns": "20",
+            "plan": {
+              "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+              "attempt": 1,
+              "after": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+              "origin": "planned",
+              "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+              "route": "2ca16a32d2036f397fb50ba33a9e384e168cacece7461e5d505ace79e382a366",
+              "hypotheses": null,
+              "snapshot": "d7a4315720a7a7e9d7f534379771ab4403ff44a18dcd8e68dee62c30cd5c12b9",
+              "sample_ns": "19",
+              "until_ns": "90",
+              "need_ns": "5"
+            },
+            "current": "d431f509ccdaa09c92ab2063479779d23c9fe536f0ca891f217f0c904226ee81",
+            "identity": "pass",
+            "entry": "pass",
+            "coverage": "pass",
+            "authority": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "prepare",
+        "reason": "selected",
+        "attempt": 2,
+        "run": "d431f509ccdaa09c92ab2063479779d23c9fe536f0ca891f217f0c904226ee81",
+        "goal": "unknown",
+        "exit": "unknown"
+      }
+    },
+    {
+      "name": "history_failure_with_confirmed_facts",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "fail",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "fail",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "history_failure_cannot_retract_exit",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "fail",
+            "exit": "unknown"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "latched_violation_cannot_change_actual",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "proof": "d0a747491f0bd90d9c94668f34ae489a3d52a0e208f0e85a3b0ce225d93e660b"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "20",
+            "sample_ns": "19",
+            "proof": "6b8fffc38f669ff14bb5d172d66e1434d12b95b283302aaaeab4bd94eb1436d0",
+            "actual": "fail",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "latched_violation_cannot_change_effect",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "proof": "d0a747491f0bd90d9c94668f34ae489a3d52a0e208f0e85a3b0ce225d93e660b"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "20",
+            "sample_ns": "19",
+            "proof": "6b8fffc38f669ff14bb5d172d66e1434d12b95b283302aaaeab4bd94eb1436d0",
+            "actual": "pass",
+            "effect": "pass",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "latched_violation_cannot_retract_exit",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "proof": "d0a747491f0bd90d9c94668f34ae489a3d52a0e208f0e85a3b0ce225d93e660b"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "20",
+            "sample_ns": "19",
+            "proof": "6b8fffc38f669ff14bb5d172d66e1434d12b95b283302aaaeab4bd94eb1436d0",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "pass",
+            "exit": "fail"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "late_history_failure_then_exit_verified",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "fail"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "110",
+            "sample_ns": "109",
+            "proof": "59fe553535df7a2e18e6b8f3364739edc7e6809a4ef896315e62dadf005d95a2",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "fail",
+            "exit": "fail"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "120",
+            "sample_ns": "119",
+            "proof": "9fe127a55af083ffa0397f291fb083e6ea862323f1c627131502cf3bd05595b7",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "fail",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "fail",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "late_violation_then_exit_verified",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "fail"
+          },
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "110",
+            "proof": "e93f51ca8f081be26420f22d2aa5d8f517ec1200beb541abdcb61f9c089ae2ed"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "120",
+            "sample_ns": "119",
+            "proof": "9fe127a55af083ffa0397f291fb083e6ea862323f1c627131502cf3bd05595b7",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "fail",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "late_violation_cannot_erase_verified_exit",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "pass"
+          },
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "110",
+            "proof": "e93f51ca8f081be26420f22d2aa5d8f517ec1200beb541abdcb61f9c089ae2ed"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "120",
+            "sample_ns": "119",
+            "proof": "9fe127a55af083ffa0397f291fb083e6ea862323f1c627131502cf3bd05595b7",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "unknown"
+          }
+        ]
+      },
+      "expected": {
+        "next": "invalid",
+        "reason": "invalid_recovery",
+        "attempt": null,
+        "run": null,
+        "goal": null,
+        "exit": null
+      }
+    },
+    {
+      "name": "verified_then_violation_then_unmet",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "fail"
+          },
+          {
+            "op": "violation",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "proof": "d0a747491f0bd90d9c94668f34ae489a3d52a0e208f0e85a3b0ce225d93e660b"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "20",
+            "sample_ns": "19",
+            "proof": "6b8fffc38f669ff14bb5d172d66e1434d12b95b283302aaaeab4bd94eb1436d0",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "unknown",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "fail",
+        "exit": "pass"
+      }
+    },
+    {
+      "name": "verified_then_history_fail_then_unmet",
+      "packet": {
+        "contract": {
+          "recovery": "1",
+          "mission": "218f8774ce451a1d3ae93c6d4df4c25d43bb369708e0238e7adf1850283dd8f3",
+          "start_ns": "0",
+          "deadline_ns": "100",
+          "limit": 3
+        },
+        "events": [
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "10",
+            "sample_ns": "9",
+            "proof": "02a530a5b73c57d9f1956178fe3e40840e79552a03804eab2b9e62b0edcc08e3",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "pass",
+            "history": "pass",
+            "exit": "fail"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "15",
+            "sample_ns": "14",
+            "proof": "65381773fddd11701e35fab6fdc032e0c13cec9ce384a3874f1e11f289b3480f",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "fail",
+            "exit": "fail"
+          },
+          {
+            "op": "assess",
+            "task": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+            "attempt": 1,
+            "at_ns": "20",
+            "sample_ns": "19",
+            "proof": "6b8fffc38f669ff14bb5d172d66e1434d12b95b283302aaaeab4bd94eb1436d0",
+            "actual": "pass",
+            "effect": "fail",
+            "goal": "fail",
+            "history": "unknown",
+            "exit": "pass"
+          }
+        ]
+      },
+      "expected": {
+        "next": "stop",
+        "reason": "violation",
+        "attempt": 1,
+        "run": "70888a0d62f568f6483b8f90b3c5d17587cde2d4874521f4fb21d214d2da5495",
+        "goal": "fail",
+        "exit": "pass"
+      }
+    }
+  ]
+}
