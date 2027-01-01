@@ -1,6 +1,6 @@
 # 从当前状态补救原任务 · Recovery 1
 
-[执行与局部效果](ROUTINES.md) · [接续与在途责任](TRANSITION.md) · [实际使用](USE2.md) · [程序与学习](PROGRAMS.md) · [可重放案例](recovery-cases.json)
+[执行与局部效果](ROUTINES.md) · [接续与在途责任](TRANSITION.md) · [实际使用](USE2.md) · [程序与学习](PROGRAMS.md) · [补救需要的证据](RECOVERY-EVIDENCE.md) · [可重放案例](recovery-cases.json)
 
 这是织翎 0.2 的可选约定。它回答一项**仍有原目标的任务**能否从当前现场重新安排一次尝试。接收端可以用新的规划，也可选经独立核准的补救流程。一次选择只消耗该任务的一个尝试名额，不能写设备。协议不指定算法、语言、进程和通信层。
 

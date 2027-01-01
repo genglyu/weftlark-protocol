@@ -63,7 +63,7 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [技能参数的本机辨识 Identification 1](IDENTIFICATION.md)分离共享算法、本机参数与独立见证。先冻结拟合结果，再复核新观测。用 `python3 -B test_identification.py -- /path/to/reader` 比较[成功与冻结反例](identification-cases.json)。
 
-[从当前状态补救原任务 Recovery 1](RECOVERY.md)保留原目标、全程约束和剩余预算。一次尝试失败后，依据新现场选择新计划或已核准的补救流程。用 `python3 -B test_recovery.py -- /path/to/reader` 核对[跨尝试回放](recovery-cases.json)。
+[从当前状态补救原任务 Recovery 1](RECOVERY.md)保留原目标、全程约束和剩余预算。一次尝试失败后，依据新现场选择新计划或已核准的补救流程。[证据选择示例](RECOVERY-EVIDENCE.md)说明何时值得再测，何时需要事前记录。用 `python3 -B test_recovery.py -- /path/to/reader` 核对[跨尝试回放](recovery-cases.json)。
 
 [个体与集合学习 Collective 1](COLLECTIVE.md) 规定同构复用、镜像适配、多来源合并及成员组合的独立复测。用 `python3 -B conformance.py --collective --list` 查看案例。[工业 AGV 应用约束](INDUSTRIAL.md)规定默认使用确定性行为树，迭代能力需经独立人工审核后才能使用。
 
