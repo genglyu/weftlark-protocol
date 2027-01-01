@@ -82,9 +82,9 @@ def evaluate(raw):
     return dict(state="reviewed", groups=groups)
 
 
-def packet(rows, plans=("A", "B")):
-    basis = dict(task="deliver", phase="select", domain="line.1", model="m.1",
-                 epoch="e1", plans=list(plans))
+def packet(rows, plans=("A", "B"), task="deliver", epoch="e1"):
+    basis = dict(task=task, phase="select", domain="line.1", model="m.1",
+                 epoch=epoch, plans=list(plans))
     return dict(abstraction="1", basis=basis, current=dict(basis), scope=P, rows=rows)
 
 
@@ -101,6 +101,14 @@ def examples():
     pkt = packet(rows)
     yield pkt, report(group("loss", [1, 0]))
     yield packet([rows[0], ["x", "q", [F, P]]]), report(group("blind", [1, 0]))
+    # A still delivers at 3. C changes from 4 to 2 without a visible change.
+    lanes = ("A", "B", "C")
+    yield packet([["x","q",[P,F,F]], ["x","q",[F,F,P]]], lanes, "first", "e2"), report(
+        group("blind", [1,0,0]))
+    yield packet([["x","q",[P,F,F]], ["x","q",[P,F,P]]], lanes, "by.3", "e3"), report(
+        group("common", [None,0,0], ["A"]))
+    yield packet([["x","q",[U,U,U]]], lanes, "first", "e4"), report(
+        group(U, [None,None,None], count=1))
     yield packet([rows[0], ["y", "q", [F, F]]]), report(group("no_plan", [1, 1]))
     yield packet([rows[0], ["y", "q", [U, P]]]), report(group(U, [None, 0]))
     yield packet([rows[0], ["y", "q", [P, P]]]), report(group("common", [None, 0], ["A"]))
