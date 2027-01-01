@@ -1,0 +1,96 @@
+{
+  "program": {
+    "v": "routine.1",
+    "inputs": [
+      {"name": "present", "unit": "bool"},
+      {"name": "force", "unit": "mN"},
+      {"name": "aligned", "unit": "bool"}
+    ],
+    "axes": [
+      {"name": "close", "unit": "mrad"},
+      {"name": "height", "unit": "mm"}
+    ],
+    "actions": [
+      {
+        "name": "pinch",
+        "criterion": "advanced",
+        "target": [40, 0],
+        "step": [10, 0],
+        "execution": [
+          {"source": "finger.encoder", "unit": "mrad", "min": 8, "max": 12}
+        ],
+        "outcome": [
+          {"source": "gap.camera", "unit": "um", "min": 80, "max": 120}
+        ]
+      },
+      {
+        "name": "lift",
+        "criterion": "held_25mm",
+        "target": [0, 25],
+        "step": [0, 25],
+        "execution": [
+          {"source": "lift.encoder", "unit": "mm", "min": 24, "max": 26}
+        ],
+        "outcome": [
+          {"source": "pad.force", "unit": "mN", "min": 40, "max": 89},
+          {"source": "object.camera", "unit": "mm", "min": 23, "max": 27}
+        ]
+      }
+    ],
+    "nodes": [
+      {"name": "see", "op": "if", "input": "present", "at_least": 1, "yes": "pose", "no": "help"},
+      {"name": "pose", "op": "if", "input": "aligned", "at_least": 1, "yes": "guard", "no": "help"},
+      {"name": "guard", "op": "if", "input": "force", "at_least": 90, "yes": "help", "no": "contact"},
+      {"name": "contact", "op": "if", "input": "force", "at_least": 40, "yes": "raise", "no": "close"},
+      {"name": "close", "op": "call", "action": "pinch", "pass": "see", "fail": "help"},
+      {"name": "raise", "op": "call", "action": "lift", "pass": "done", "fail": "help"},
+      {"name": "help", "op": "ask"},
+      {"name": "done", "op": "finish"}
+    ],
+    "limit": 5,
+    "tick_ns": "1000000",
+    "ttl_ns": "5000000",
+    "wait_ns": "10000000"
+  },
+  "pin": "8b176f4a42a4c796a7f45d37386ae34879226ad4902fb91cd2afe133d826a72b",
+  "run": {"id": "dry.1", "resource": "hand", "task": "pick", "writer": "drive", "generation": 7, "starts_ns": "0", "deadline_ns": "50000000", "initial": [0, 0]},
+  "events": [
+    {"op": "sense", "at_ns": "1000000", "sampled_ns": "1000000", "sample": 1, "clear": true, "values": [1, 0, 1]},
+    {"op": "written", "at_ns": "2000000", "ticket": "9738843c14a0f75fe4a5ea880279e779b1ac023fdcd036fa801b509a053c1824", "values": [10, 0]},
+    {
+      "op": "effect",
+      "at_ns": "3000000",
+      "write": "e371ec357b1f8f7a5ca32b47e3bcb85acf9e1c1d040c85b2fa240013aacf0e75",
+      "criterion": "advanced",
+      "readings": [
+        {"source": "finger.encoder", "unit": "mrad", "sampled_ns": "3000000", "value": 10, "proof": "2df45ba9f68ed69df7a99ae94d71f6730a6f5e7672994084f4d7dc1072e60030"},
+        {"source": "gap.camera", "unit": "um", "sampled_ns": "3000000", "value": 99, "proof": "01bfc1d20f3dc6640a13037ebf12e5fb2cd657a2a45393abdb2a767bcc35a1cb"}
+      ]
+    },
+    {"op": "sense", "at_ns": "5000000", "sampled_ns": "5000000", "sample": 2, "clear": true, "values": [1, 28, 1]},
+    {"op": "written", "at_ns": "6000000", "ticket": "24c69079a77259f96802e81fd4d9aeb3ae40a00fa1f0e6324de1dd4b75243650", "values": [20, 0]},
+    {
+      "op": "effect",
+      "at_ns": "7000000",
+      "write": "c882e952d8e91100d4a1d9250e3c24f8e2346a90276f1297ee016ff378f3cc34",
+      "criterion": "advanced",
+      "readings": [
+        {"source": "finger.encoder", "unit": "mrad", "sampled_ns": "7000000", "value": 10, "proof": "d52b5a5240e7fc2cbcbee4950d5c31df62e88c92a7b7f68ef1c97415ea096dd0"},
+        {"source": "gap.camera", "unit": "um", "sampled_ns": "7000000", "value": 99, "proof": "d8d700e3691f6c476c111af6a0b900e15f7e8acec9747359fadd6bec6a73308a"}
+      ]
+    },
+    {"op": "sense", "at_ns": "9000000", "sampled_ns": "9000000", "sample": 3, "clear": true, "values": [1, 52, 1]},
+    {"op": "written", "at_ns": "10000000", "ticket": "08b2c38919add20cdfb8ab30bc02e570ed10208ec80ee0daf414310518b69540", "values": [20, 25]},
+    {
+      "op": "effect",
+      "at_ns": "11000000",
+      "write": "910882c0936174afb27107a90164d0bd34b83098d0aade7b58a94168bb232908",
+      "criterion": "held_25mm",
+      "readings": [
+        {"source": "lift.encoder", "unit": "mm", "sampled_ns": "11000000", "value": 25, "proof": "bf9a3865874b726a31120ad1e460dc43febab24d104500b0f02b306e38693e55"},
+        {"source": "pad.force", "unit": "mN", "sampled_ns": "11000000", "value": 51, "proof": "c7992e3ebfb589e6d8871186a81fbedd974c603865befc3841b5f97059d84427"},
+        {"source": "object.camera", "unit": "mm", "sampled_ns": "11000000", "value": 24, "proof": "3a5f90b4a4650e9e304a02a517aecc21952f8a8194bc26c3e2680f873f0b7e4c"}
+      ]
+    }
+  ]
+}
