@@ -43,6 +43,28 @@ done
 * **C3-01 回信前撤销。** 同一个建议这次返回 `wrong_phase`。核对旧任务没有被重新唤醒，已发动作的后续证据仍可归档。
 * **C4-01 有回执但缺效果。** 结尾为 `missing_proof`。轨迹截断时仍无依据宣称成功或清场。
 
+## 怎样读机器资料
+
+用 Python 标准库查询当前提交。只读命令不会启动控制器或访问设备。
+
+```sh
+python3 -B reference.py --catalog
+python3 -B reference.py --operation commit
+python3 -B reference.py --case T-09
+python3 -B reference.py --case W-02
+```
+
+从 [基础操作表](reference/OPERATIONS.md) 或 `--catalog` 选操作。`--operation` 给出允许的角色、每个字段的类型和一份成功案例的位置。`example.step` 从 1 起算。每条案例保留 `steps[].line` 的原始输入文本和 `steps[].expected` 的独立预期。测试负例时将文本直接写入适配器，每条追加一个换行。重新序列化会丢失重复键等错误。
+
+| 核对顺序 | 例子 | 实际需要的证据 |
+| --- | --- | --- |
+| 原始 JSON 行 | W-02 中的 `1.0` 和重复字段 | 解析前后保留字面量与键的唯一性。[JSON Schema 的整数](https://json-schema.org/draft/2020-12/json-schema-validation#section-6.1.1)允许小数部分为零的数值，本协议要求整数字面量 |
+| 解析后的对象 | 空输入表可用，空执行轴表不可用 | [输入](reference/event.schema.json)与[输出](reference/reply.schema.json)是各自独立的 JSON Schema Draft 2020-12 文件。没有统一的最大轴数 |
+| 角色与状态 | T-09 第 5 步的 `commit` | 合法角色名仍可能无权提交。按前缀重放，比较 `wrong_role` 与空写入 |
+| 执行效果 | C4-01 有回执 | 缺少效果记录时仍为 `unknown`。结构检查和案例回放都不能证明实物运动 |
+
+目录格式版本 `format` 与基础协议版本 `base` 分开。当前导出只覆盖基础版，Scope 等扩展继续使用各自的规范和检查入口。开发者改动源材料后运行 `python3 -B reference.py --write`，评审生成差异，随后用 `python3 -B reference.py --check` 核对。生成器不会改写案例预期。
+
 ## 接上自己的适配器
 
 1. 按 [wire.json](wire.json) 严格解析。保留采样时刻与到达时刻，纳秒字段按十进制字符串读取。拒绝重复键、未知字段和隐式类型转换。

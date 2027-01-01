@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Weftlark 0.2 base reply",
+  "description": "Parsed JSON shape only. Check raw JSON Lines, role, state and timing separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ok",
+    "code",
+    "generation",
+    "phase",
+    "cause",
+    "outcome",
+    "write"
+  ],
+  "properties": {
+    "ok": {
+      "$ref": "#/$defs/bool"
+    },
+    "code": {
+      "$ref": "#/$defs/code"
+    },
+    "generation": {
+      "$ref": "#/$defs/u32"
+    },
+    "phase": {
+      "$ref": "#/$defs/phase"
+    },
+    "cause": {
+      "$ref": "#/$defs/cause"
+    },
+    "outcome": {
+      "$ref": "#/$defs/outcome"
+    },
+    "write": {
+      "$ref": "#/$defs/optional_write"
+    }
+  },
+  "$defs": {
+    "bool": {
+      "type": "boolean"
+    },
+    "code": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "invalid_event",
+        "unsupported_version",
+        "unconfigured",
+        "already_configured",
+        "invalid_profile",
+        "wrong_resource",
+        "clock_regression",
+        "wrong_role",
+        "busy",
+        "vetoed",
+        "wrong_epoch",
+        "wrong_generation",
+        "wrong_task",
+        "unsupported",
+        "wrong_context",
+        "wrong_goal",
+        "invalid_window",
+        "axis_count",
+        "input_count",
+        "out_of_scope",
+        "step_limit",
+        "wrong_phase",
+        "wrong_request",
+        "request_order",
+        "untrusted_time",
+        "unavailable_sample",
+        "sample_order",
+        "missing_sample",
+        "stale_sample",
+        "blocked",
+        "reobserve",
+        "sequence_order",
+        "no_candidate",
+        "overlap",
+        "write_failed",
+        "no_dispatch",
+        "proof_order",
+        "missing_proof",
+        "stale_proof",
+        "early_proof",
+        "not_exited",
+        "already_verified"
+      ]
+    },
+    "u32": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "running",
+        "waiting",
+        "review",
+        "retiring",
+        "closed"
+      ]
+    },
+    "cause": {
+      "type": "string",
+      "enum": [
+        "none",
+        "finished",
+        "revoked",
+        "vetoed",
+        "reconnected",
+        "context_changed",
+        "expired",
+        "help_expired",
+        "write_failed"
+      ]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "success",
+        "failure"
+      ]
+    },
+    "positive": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "ns": {
+      "type": "string",
+      "not": {
+        "pattern": "[^0-9]"
+      },
+      "pattern": "^(?:0|[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6][0-9]{0}|9223372036854775807)$"
+    },
+    "i32": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "vector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/i32"
+      },
+      "minItems": 1
+    },
+    "write": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seq",
+        "ends_ns",
+        "values"
+      ],
+      "properties": {
+        "seq": {
+          "$ref": "#/$defs/positive"
+        },
+        "ends_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "values": {
+          "$ref": "#/$defs/vector"
+        }
+      }
+    },
+    "optional_write": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/write"
+        }
+      ]
+    }
+  }
+}

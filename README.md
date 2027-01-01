@@ -8,6 +8,27 @@
 
 **织翎首先是一套协议。** 以本仓库中可观察的行为、数据含义和反例作为互操作依据。第三方可以独立实现，按所支持的基础版本及可选约定分别声明符合范围。官方 Rust 框架提供一种推荐实践。它的类型、调用顺序、插件形式和进程布局不构成协议要求。
 
+## 选择入口
+
+| 你要做什么 | 从这里开始 | 可以得到什么 |
+| --- | --- | --- |
+| 理解一次控制权交接 | [四个案例](GETTING_STARTED.md) · [信息流](FLOW.md) | 解释为什么设备已经回执，任务仍然是未知 |
+| 为设备编写适配器 | [操作速查表](reference/OPERATIONS.md) · [独立实现](#从一个可复核的分歧开始) | 核对每个操作的字段、角色和可重放轨迹 |
+| 让智能体查接口 | [AGENTS.md](AGENTS.md) · [短索引](llms.txt) · [机器目录](reference/catalog.json) | 每次只读一个操作或一条原始案例 |
+| 检查解析后的对象 | [输入模式](reference/event.schema.json) · [答复模式](reference/reply.schema.json) | 发现缺项、额外字段和越界值。执行许可仍由状态机判断 |
+
+```sh
+python3 -B reference.py --operation commit
+python3 -B reference.py --case T-09
+```
+
+尝试解释第二条轨迹第 5 行。消息有完整字段，提出提交的角色却是 `advisor`。执行端应返回 `wrong_role`，保持 `write: null`。参见[结构、权限与效果的区别](GETTING_STARTED.md#怎样读机器资料)。
+
+## 按问题查阅
+
+<details>
+<summary>任务、控制权与可执行策略</summary>
+
 [从一次动作看信息流](FLOW.md)给出职责图、完整的基础事件对照和成员替换时序。可跟踪同一条建议在撤销前后怎样得到不同结果，也可以从一笔写入反查观测、方案、组合、运行和版本。
 
 [可选的人机交互](INTERACTION.md)区分只读查看、提出建议、在推演中改选和现场接管。人和程序可以指向同一决定，受理和执行各自复核。
@@ -17,6 +38,11 @@
 [联合仿真研究](REFERENCES.md#co-simulation)与 [zLLM 步态案例](CO-SIMULATION.md)讨论如何从固件时序、电气约束和动作衔接中找到值得保留的模型细节。
 
 [基本动作与组合规则](ROUTINES.md)给出 Heuristic Learning 的一种可执行交付形式。局部按条件选择动作，收到写入记录后，分别用传感观测核对执行和效果。[夹持样例](routine-example.json)可在无在线模型时逐步回读。
+
+</details>
+
+<details>
+<summary>设备发现、组件生命周期与最终写入</summary>
 
 [独立扩展接入指南](EXTENSIONS.md)从提供一个端口开始，串起成员变化、能力组合、最终使用与退出，附[单轴与联合工位端口文件](extension-ports.json)。
 
@@ -36,6 +62,11 @@
 
 [联合触发和逐项退出](JOINT.md)对照两种不同的[工位端口](joint-ports.json)，给出从时钟映射、连续性、完整许可到逐成员与共享场地退出证明的复核方法。
 
+</details>
+
+<details>
+<summary>同伴感知与多资源询问</summary>
+
 [只读同伴观测](PEER.md)从两个相似工位出发，分清邻车看到了谁、哪一个位置受到约束、有哪些共同来源，以及什么情况下必须保留多个候选。附[端口](peer-ports.json)和[消息样本](peer-example.json)。
 
 [异步互助](ASSISTANCE.md)用[一次两车换料](assistance-example.json)说明邻车读到标签之后，如何分别核对料盒保管、独立动作、工单结果和通道归还。附[跨段反例](test_assistance.py)。
@@ -43,6 +74,11 @@
 [多资源共同询问与公平性](INQUIRY.md)用[三组两时隙样本](inquiry-example.json)核对部分暂留、共同读取和逐端退出。同一批观测可以支持“看到了目标”，仍无法证明“只有一件”。跨批另计每个主体的等待和漏单。下游占用另查[工位历史](inquiry-station.json)。
 
 [帮对方重新看见](VISIBILITY.md)把回答、建议让路、领单、停稳、退出和原机复采分开。附[匹配副本的删点记录](visibility-view.json)及[从任务核对 Use 2 起点](visibility-starts.json)的独立样本。
+
+</details>
+
+<details>
+<summary>来源、版本锁与运行隔离</summary>
 
 [来源约束 Scope 1](SCOPE.md) 是 0.2 的可选扩展。它区分仿真执行、物理执行和各次独立运行，限制推演、历史回放和仿真真值可以产生的作用。使用 `python3 -B conformance.py --scope --list` 查看配套案例。
 
@@ -53,6 +89,11 @@ python3 -B conformance.py --lock --case L-01 --emit
 python3 -B conformance.py --lock -- ./my-preflight
 ```
 
+</details>
+
+<details>
+<summary>观测、能力边界与技能切换</summary>
+
 [按需观测 Sampling 1](SAMPLING.md)区分采样选择、高层求助、采样区间、可用时刻、实际使用与最迟有效干预。用 `python3 -B conformance.py --sampling --list` 查看延迟、失效与回退案例。
 
 [取证与判别](DISCRIMINATION.md)给出采样与补救的接入例。分别核对可见历史、取证路径、观测能否区分不同决策、失去后续路径时的保护与退出。
@@ -61,6 +102,11 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [连续控制与技能切换 Transition 1](TRANSITION.md)在同一委托内检查继续反馈、切换候选和恢复余量。独立咨询不改变基础求助与写入规则。`python3 -B conformance.py --transition --list` 可查看跨拍案例。
 
+</details>
+
+<details>
+<summary>内部推演、世界表征与预测复核</summary>
+
 [内部推演 Forecast 1](FORECAST.md)允许将解析模型、仿真器和世界模型用于决策前比较或中途复核。每条分支只产生预测。用 `python3 -B conformance.py --forecast --list` 查看推演检查案例。
 
 [世界表征与决策复核 Abstraction 1](ABSTRACTION.md)用同一起点下的候选结果检验摘要是否足以选出达标方案，区分信息压缩损失与原始观测不可辨。用 `python3 -B test_abstraction.py --emit` 查看可交换的反例。另见[表征研究与教学模拟](REFERENCES.md#abstraction)。
@@ -68,6 +114,11 @@ python3 -B conformance.py --lock -- ./my-preflight
 [为问题选择推演方法](METHODS.md)说明怎样按误差范围和剩余时间决定是否需要精算。滑台几何与串行作业共用一条判断规则，推演方法和选择器都可以独立演进。
 
 [动作预测与实测核对 Residual 1](RESIDUAL.md)把动作前的预测与实际写入、回执和可比观测关联。用 `python3 -B conformance.py --residual --list` 查看预测成立、矛盾和证据不足的边界。
+
+</details>
+
+<details>
+<summary>程序交付、行为演进与跨主体共享</summary>
 
 [工作区交付 Authoring 1](AUTHORING.md)让编程智能体自行制作工具、提出知识假设和局部技能方案。接收方核对原始委托、当前选择与交付的实际内容。交付不授予控制权。用 `python3 -B conformance.py --authoring --list` 查看案例。
 
@@ -92,6 +143,8 @@ python3 -B conformance.py --lock -- ./my-preflight
 [从当前状态补救原任务 Recovery 1](RECOVERY.md)保留原目标、全程约束和剩余预算。一次尝试失败后，依据新现场选择新计划或已核准的补救流程。[证据选择示例](RECOVERY-EVIDENCE.md)说明何时值得再测，何时需要事前记录。用 `python3 -B test_recovery.py -- /path/to/reader` 核对[跨尝试回放](recovery-cases.json)。
 
 [个体与集合学习 Collective 1](COLLECTIVE.md) 规定同构复用、镜像适配、多来源合并及成员组合的独立复测。用 `python3 -B conformance.py --collective --list` 查看案例。[工业 AGV 应用约束](INDUSTRIAL.md)规定默认使用确定性行为树，迭代能力需经独立人工审核后才能使用。
+
+</details>
 
 此仓库只发布规范及符合性材料。[官方推荐框架](https://github.com/genglyu/weftlark-framework)是一个使用方。其他实现可以独立读取本仓库，不需要安装官方框架。两个仓库独立发布，接入时请固定协议提交。
 

@@ -35,6 +35,13 @@ def dump(value, *, sort_keys=False):
 
 
 WIRE = read("wire.json")
+INTEGER_BOUNDS = {
+    "positive": (1, 2**32 - 1),
+    "u32": (0, 2**32 - 1),
+    "i32": (-(2**31), 2**31 - 1),
+    "step": (1, 2**31 - 1),
+}
+NS_MAX = 2**63 - 1
 
 
 def matches(kind, value):
@@ -48,18 +55,13 @@ def matches(kind, value):
         return (
             isinstance(value, str)
             and re.fullmatch(r"0|[1-9][0-9]{0,18}", value)
-            and int(value) < 2**63
+            and int(value) <= NS_MAX
         )
     if kind == "bool":
         return type(value) is bool
-    if kind in ("positive", "u32", "i32", "step"):
-        lo, hi = {
-            "positive": (1, 2**32),
-            "u32": (0, 2**32),
-            "i32": (-(2**31), 2**31),
-            "step": (1, 2**31),
-        }[kind]
-        return type(value) is int and lo <= value < hi
+    if kind in INTEGER_BOUNDS:
+        lo, hi = INTEGER_BOUNDS[kind]
+        return type(value) is int and lo <= value <= hi
     if kind in ("axes", "vector", "inputs", "readings"):
         fields = {"axes": WIRE["axis"], "inputs": WIRE["input"]}.get(kind)
         return (
@@ -80,12 +82,8 @@ def record(fields, obj):
     )
 
 
-def valid_input(obj):
-    if not isinstance(obj, dict) or not isinstance(obj.get("op"), str):
-        return False
-    op = obj["op"]
-    if op not in WIRE["operations"]:
-        return False
+def input_fields(op):
+    """All required fields for a known base operation, before role/state checks."""
     fields = WIRE["common"] | WIRE["operations"][op][1]
     if op != "configure":
         fields.update(WIRE["timed"])
@@ -93,7 +91,14 @@ def valid_input(obj):
         fields.update(WIRE["key"])
     if op in WIRE["measured"]:
         fields.update(WIRE["measurement"])
-    return record(fields, obj)
+    return fields
+
+
+def valid_input(obj):
+    if not isinstance(obj, dict) or not isinstance(obj.get("op"), str):
+        return False
+    op = obj["op"]
+    return op in WIRE["operations"] and record(input_fields(op), obj)
 
 
 def traces():

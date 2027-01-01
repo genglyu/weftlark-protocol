@@ -1,0 +1,27 @@
+# Weftlark Protocol
+
+> Versioned, language-independent robot skill delegation and evidence. The portable base trace uses one JSON object per line. Use paths relative to this checkout.
+
+## Read first
+
+- [Agent guide](AGENTS.md): Commands, scope and contribution checks.
+- [Walkthrough](GETTING_STARTED.md): A successful action, interruption, revocation and missing proof.
+- [Specification](SPEC.md): Normative state and timing rules.
+- [Flow](FLOW.md): Roles, final writer and independent evidence.
+
+## Base trace tools
+
+- [Operation table](reference/OPERATIONS.md): Required fields, authorized roles and sample positions.
+- [Catalog](reference/catalog.json): Queryable operation names and case IDs.
+- [Event schema](reference/event.schema.json): Parsed input objects.
+- [Reply schema](reference/reply.schema.json): Parsed output objects.
+- [Reference lookup](reference.py): Original input lines and expected replies.
+- [Conformance](conformance.py): Execute the trace suite against an offline adapter.
+
+## Optional
+
+- [Profiles](README.md): Extension index and support boundaries.
+- [Scope](SCOPE.md): Keep simulation, physical measurements and replay separate.
+- [Device use](USE2.md): Freshness, continuous evidence and protection.
+- [Transport](TRANSPORT.md): Transport replacement and equivalence.
+- [Roadmap](ROADMAP.md): Planned work and change review.

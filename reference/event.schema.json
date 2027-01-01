@@ -1,0 +1,1095 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Weftlark 0.2 base event",
+  "description": "Parsed JSON shape only. Check raw JSON Lines, role, state and timing separately.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/op_configure"
+    },
+    {
+      "$ref": "#/$defs/op_tick"
+    },
+    {
+      "$ref": "#/$defs/op_veto"
+    },
+    {
+      "$ref": "#/$defs/op_reconnect"
+    },
+    {
+      "$ref": "#/$defs/op_context"
+    },
+    {
+      "$ref": "#/$defs/op_delegate"
+    },
+    {
+      "$ref": "#/$defs/op_observe"
+    },
+    {
+      "$ref": "#/$defs/op_ask"
+    },
+    {
+      "$ref": "#/$defs/op_advise"
+    },
+    {
+      "$ref": "#/$defs/op_resume"
+    },
+    {
+      "$ref": "#/$defs/op_propose"
+    },
+    {
+      "$ref": "#/$defs/op_commit"
+    },
+    {
+      "$ref": "#/$defs/op_ack"
+    },
+    {
+      "$ref": "#/$defs/op_finish"
+    },
+    {
+      "$ref": "#/$defs/op_revoke"
+    },
+    {
+      "$ref": "#/$defs/op_effect"
+    },
+    {
+      "$ref": "#/$defs/op_violation"
+    },
+    {
+      "$ref": "#/$defs/op_verify"
+    },
+    {
+      "$ref": "#/$defs/op_exit"
+    }
+  ],
+  "$defs": {
+    "version": {
+      "const": "0.2"
+    },
+    "token": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "[^A-Za-z0-9_.-]"
+      }
+    },
+    "positive": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "u32": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "ns": {
+      "type": "string",
+      "not": {
+        "pattern": "[^0-9]"
+      },
+      "pattern": "^(?:0|[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6][0-9]{0}|9223372036854775807)$"
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "unit"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/token"
+        },
+        "unit": {
+          "$ref": "#/$defs/token"
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/input"
+      },
+      "minItems": 0
+    },
+    "i32": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "step": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "unit",
+        "min",
+        "max",
+        "max_step",
+        "initial"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/token"
+        },
+        "unit": {
+          "$ref": "#/$defs/token"
+        },
+        "min": {
+          "$ref": "#/$defs/i32"
+        },
+        "max": {
+          "$ref": "#/$defs/i32"
+        },
+        "max_step": {
+          "$ref": "#/$defs/step"
+        },
+        "initial": {
+          "$ref": "#/$defs/i32"
+        }
+      }
+    },
+    "axes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/axis"
+      },
+      "minItems": 1
+    },
+    "op_configure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "profile",
+        "clock",
+        "frame",
+        "context",
+        "epoch",
+        "floor",
+        "skill",
+        "revision",
+        "mode",
+        "criterion",
+        "tick_ns",
+        "ttl_ns",
+        "inputs",
+        "axes"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "configure"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "profile": {
+          "$ref": "#/$defs/token"
+        },
+        "clock": {
+          "$ref": "#/$defs/token"
+        },
+        "frame": {
+          "$ref": "#/$defs/token"
+        },
+        "context": {
+          "$ref": "#/$defs/token"
+        },
+        "epoch": {
+          "$ref": "#/$defs/positive"
+        },
+        "floor": {
+          "$ref": "#/$defs/u32"
+        },
+        "skill": {
+          "$ref": "#/$defs/token"
+        },
+        "revision": {
+          "$ref": "#/$defs/token"
+        },
+        "mode": {
+          "$ref": "#/$defs/token"
+        },
+        "criterion": {
+          "$ref": "#/$defs/token"
+        },
+        "tick_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "ttl_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "inputs": {
+          "$ref": "#/$defs/inputs"
+        },
+        "axes": {
+          "$ref": "#/$defs/axes"
+        }
+      }
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "issuer",
+        "provider",
+        "observer",
+        "advisor",
+        "writer",
+        "device",
+        "verifier",
+        "platform"
+      ]
+    },
+    "op_tick": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "at_ns",
+        "by"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "tick"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        }
+      }
+    },
+    "bool": {
+      "type": "boolean"
+    },
+    "op_veto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "active",
+        "at_ns",
+        "by"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "veto"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "active": {
+          "$ref": "#/$defs/bool"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        }
+      }
+    },
+    "op_reconnect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "epoch",
+        "at_ns",
+        "by"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "reconnect"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "epoch": {
+          "$ref": "#/$defs/positive"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        }
+      }
+    },
+    "op_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "context",
+        "at_ns",
+        "by"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "context"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "context": {
+          "$ref": "#/$defs/token"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        }
+      }
+    },
+    "vector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/i32"
+      },
+      "minItems": 1
+    },
+    "op_delegate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "profile",
+        "epoch",
+        "context",
+        "skill",
+        "revision",
+        "mode",
+        "criterion",
+        "goal",
+        "deadline_ns",
+        "lower",
+        "upper",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "delegate"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "profile": {
+          "$ref": "#/$defs/token"
+        },
+        "epoch": {
+          "$ref": "#/$defs/positive"
+        },
+        "context": {
+          "$ref": "#/$defs/token"
+        },
+        "skill": {
+          "$ref": "#/$defs/token"
+        },
+        "revision": {
+          "$ref": "#/$defs/token"
+        },
+        "mode": {
+          "$ref": "#/$defs/token"
+        },
+        "criterion": {
+          "$ref": "#/$defs/token"
+        },
+        "goal": {
+          "$ref": "#/$defs/token"
+        },
+        "deadline_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "lower": {
+          "$ref": "#/$defs/vector"
+        },
+        "upper": {
+          "$ref": "#/$defs/vector"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "readings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/i32"
+      },
+      "minItems": 0
+    },
+    "op_observe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "sample",
+        "clear",
+        "values",
+        "at_ns",
+        "by",
+        "task",
+        "generation",
+        "clock",
+        "context",
+        "sampled_ns",
+        "error_ns"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "observe"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "sample": {
+          "$ref": "#/$defs/positive"
+        },
+        "clear": {
+          "$ref": "#/$defs/bool"
+        },
+        "values": {
+          "$ref": "#/$defs/readings"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        },
+        "clock": {
+          "$ref": "#/$defs/token"
+        },
+        "context": {
+          "$ref": "#/$defs/token"
+        },
+        "sampled_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "error_ns": {
+          "$ref": "#/$defs/ns"
+        }
+      }
+    },
+    "op_ask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "request",
+        "reason",
+        "until_ns",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "ask"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "request": {
+          "$ref": "#/$defs/positive"
+        },
+        "reason": {
+          "$ref": "#/$defs/token"
+        },
+        "until_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "op_advise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "request",
+        "context",
+        "goal",
+        "hint",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "advise"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "request": {
+          "$ref": "#/$defs/positive"
+        },
+        "context": {
+          "$ref": "#/$defs/token"
+        },
+        "goal": {
+          "$ref": "#/$defs/token"
+        },
+        "hint": {
+          "$ref": "#/$defs/token"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "op_resume": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "request",
+        "sample",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "resume"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "request": {
+          "$ref": "#/$defs/positive"
+        },
+        "sample": {
+          "$ref": "#/$defs/positive"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "op_propose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "seq",
+        "sample",
+        "expires_ns",
+        "values",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "propose"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "seq": {
+          "$ref": "#/$defs/positive"
+        },
+        "sample": {
+          "$ref": "#/$defs/positive"
+        },
+        "expires_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "values": {
+          "$ref": "#/$defs/vector"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "op_commit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "seq",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "commit"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "seq": {
+          "$ref": "#/$defs/positive"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "op_ack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "seq",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "ack"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "seq": {
+          "$ref": "#/$defs/u32"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "op_finish": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "finish"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "op_revoke": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "revoke"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "op_effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "proof",
+        "exited",
+        "at_ns",
+        "by",
+        "task",
+        "generation",
+        "clock",
+        "context",
+        "sampled_ns",
+        "error_ns"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "effect"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "proof": {
+          "$ref": "#/$defs/positive"
+        },
+        "exited": {
+          "$ref": "#/$defs/bool"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        },
+        "clock": {
+          "$ref": "#/$defs/token"
+        },
+        "context": {
+          "$ref": "#/$defs/token"
+        },
+        "sampled_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "error_ns": {
+          "$ref": "#/$defs/ns"
+        }
+      }
+    },
+    "op_violation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "proof",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "violation"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "proof": {
+          "$ref": "#/$defs/positive"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "finding": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "unknown"
+      ]
+    },
+    "op_verify": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "proof",
+        "criterion",
+        "goal",
+        "target",
+        "constraints",
+        "history",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "verify"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "proof": {
+          "$ref": "#/$defs/positive"
+        },
+        "criterion": {
+          "$ref": "#/$defs/token"
+        },
+        "goal": {
+          "$ref": "#/$defs/token"
+        },
+        "target": {
+          "$ref": "#/$defs/finding"
+        },
+        "constraints": {
+          "$ref": "#/$defs/finding"
+        },
+        "history": {
+          "$ref": "#/$defs/finding"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "op_exit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "op",
+        "resource",
+        "proof",
+        "at_ns",
+        "by",
+        "task",
+        "generation"
+      ],
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/version"
+        },
+        "op": {
+          "const": "exit"
+        },
+        "resource": {
+          "$ref": "#/$defs/token"
+        },
+        "proof": {
+          "$ref": "#/$defs/positive"
+        },
+        "at_ns": {
+          "$ref": "#/$defs/ns"
+        },
+        "by": {
+          "$ref": "#/$defs/role"
+        },
+        "task": {
+          "$ref": "#/$defs/token"
+        },
+        "generation": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    }
+  }
+}

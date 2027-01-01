@@ -1,0 +1,392 @@
+{
+  "format": "1",
+  "base": "0.2",
+  "operations": [
+    "configure",
+    "tick",
+    "veto",
+    "reconnect",
+    "context",
+    "delegate",
+    "observe",
+    "ask",
+    "advise",
+    "resume",
+    "propose",
+    "commit",
+    "ack",
+    "finish",
+    "revoke",
+    "effect",
+    "violation",
+    "verify",
+    "exit"
+  ],
+  "cases": [
+    {
+      "id": "C1-01",
+      "description": "Locally progress, then verify and release",
+      "events": 10
+    },
+    {
+      "id": "C1-02",
+      "description": "Unsupported mode",
+      "events": 2
+    },
+    {
+      "id": "C1-03",
+      "description": "Physical limit permits more than the delegated interval",
+      "events": 5
+    },
+    {
+      "id": "C1-04",
+      "description": "An advisor cannot redirect the task",
+      "events": 8
+    },
+    {
+      "id": "C2-01",
+      "description": "Review advice using a new observation, then commit",
+      "events": 15
+    },
+    {
+      "id": "C2-02",
+      "description": "Silence closes a request even without a reply",
+      "events": 7
+    },
+    {
+      "id": "C2-03",
+      "description": "A reply at the deadline is too late",
+      "events": 7
+    },
+    {
+      "id": "C2-04",
+      "description": "Replacing the map invalidates the request",
+      "events": 8
+    },
+    {
+      "id": "C2-05",
+      "description": "Conflict remains after review",
+      "events": 11
+    },
+    {
+      "id": "C3-01",
+      "description": "Same advice arrives after revocation",
+      "events": 11
+    },
+    {
+      "id": "C3-02",
+      "description": "Revoke between proposal and write",
+      "events": 12
+    },
+    {
+      "id": "C3-03",
+      "description": "Fence a still-running old session and its high sequence",
+      "events": 14
+    },
+    {
+      "id": "C3-04",
+      "description": "Reconnect discards the old queue and unspent old grants",
+      "events": 10
+    },
+    {
+      "id": "C3-05",
+      "description": "Rereading a sample does not extend its lifetime",
+      "events": 6
+    },
+    {
+      "id": "C3-06",
+      "description": "Local veto between proposal and write",
+      "events": 8
+    },
+    {
+      "id": "C3-07",
+      "description": "Unmapped remote clock cannot supply current state",
+      "events": 4
+    },
+    {
+      "id": "C4-01",
+      "description": "Device acknowledgement alone cannot complete a task",
+      "events": 8
+    },
+    {
+      "id": "C4-02",
+      "description": "A required final constraint is false",
+      "events": 9
+    },
+    {
+      "id": "C4-03",
+      "description": "A prior process violation survives successful final readings",
+      "events": 11
+    },
+    {
+      "id": "C4-04",
+      "description": "Stop acknowledgement cannot release the resource",
+      "events": 9
+    },
+    {
+      "id": "C4-05",
+      "description": "Reject another resource, task or generation as evidence",
+      "events": 10
+    },
+    {
+      "id": "T-01",
+      "description": "Start the entire tick before permission expires",
+      "events": 6
+    },
+    {
+      "id": "T-02",
+      "description": "Oldest possible sample time bounds a delayed commit",
+      "events": 5
+    },
+    {
+      "id": "T-03",
+      "description": "No future observation or clock regression",
+      "events": 7
+    },
+    {
+      "id": "T-04",
+      "description": "A sample taken before advice cannot pass review",
+      "events": 10
+    },
+    {
+      "id": "T-05",
+      "description": "No implicit resumption or reuse of a closed request",
+      "events": 11
+    },
+    {
+      "id": "T-06",
+      "description": "A failed proposal cannot move the step baseline",
+      "events": 7
+    },
+    {
+      "id": "T-07",
+      "description": "Proposals are replaceable, writes are one-shot and ticks cannot overlap",
+      "events": 12
+    },
+    {
+      "id": "T-08",
+      "description": "A new observation invalidates an older candidate",
+      "events": 7
+    },
+    {
+      "id": "T-09",
+      "description": "Only the final writer may commit",
+      "events": 6
+    },
+    {
+      "id": "T-10",
+      "description": "Evidence about an in-flight command cannot prove exit",
+      "events": 10
+    },
+    {
+      "id": "T-11",
+      "description": "Unknown evidence remains unknown and can be superseded",
+      "events": 12
+    },
+    {
+      "id": "T-12",
+      "description": "Reject stale exit proof at its exact expiry",
+      "events": 8
+    },
+    {
+      "id": "T-13",
+      "description": "Reusing an old generation after physical release",
+      "events": 10
+    },
+    {
+      "id": "T-14",
+      "description": "A veto remains latched until the platform clears it",
+      "events": 5
+    },
+    {
+      "id": "T-15",
+      "description": "Single live owner, fresh skill revision and profile",
+      "events": 6
+    },
+    {
+      "id": "T-16",
+      "description": "No acceptance without a dispatch and matching evidence",
+      "events": 6
+    },
+    {
+      "id": "T-17",
+      "description": "Advice from a different map cannot unblock a skill",
+      "events": 8
+    },
+    {
+      "id": "T-18",
+      "description": "Proof IDs are ordered and observations are not interchangeable",
+      "events": 12
+    },
+    {
+      "id": "T-19",
+      "description": "Expired permission wins even if a command arrives first",
+      "events": 5
+    },
+    {
+      "id": "T-20",
+      "description": "The earlier unresolved deadline determines termination on a large jump",
+      "events": 7
+    },
+    {
+      "id": "T-21",
+      "description": "Acknowledgements must name a committed sequence",
+      "events": 8
+    },
+    {
+      "id": "T-22",
+      "description": "Step checks survive a generation change",
+      "events": 13
+    },
+    {
+      "id": "T-23",
+      "description": "A grant cannot widen the declared envelope",
+      "events": 4
+    },
+    {
+      "id": "T-24",
+      "description": "A request cannot reset its identifier or deadline",
+      "events": 13
+    },
+    {
+      "id": "T-25",
+      "description": "A delayed help request drops an otherwise live proposal",
+      "events": 6
+    },
+    {
+      "id": "T-26",
+      "description": "Committed output cannot be repeated by another sender or stale task",
+      "events": 8
+    },
+    {
+      "id": "T-27",
+      "description": "Versioned context for exit proof after a map switch",
+      "events": 9
+    },
+    {
+      "id": "T-28",
+      "description": "A sample older than the grant cannot be relabelled",
+      "events": 4
+    },
+    {
+      "id": "T-29",
+      "description": "Reject an obsolete connection number",
+      "events": 6
+    },
+    {
+      "id": "T-30",
+      "description": "A newer effect cannot rewrite a conclusive finding",
+      "events": 12
+    },
+    {
+      "id": "H-01",
+      "description": "A two-axis local skill needs separate evidence of grip",
+      "events": 9
+    },
+    {
+      "id": "W-01",
+      "description": "Integer time above 2^53 and close to the maximum",
+      "events": 6
+    },
+    {
+      "id": "W-02",
+      "description": "Malformed input is inert and cannot manufacture a write",
+      "events": 18
+    },
+    {
+      "id": "W-03",
+      "description": "Profile limits must be consistent",
+      "events": 4
+    },
+    {
+      "id": "T-31",
+      "description": "Same clock value, but exit evidence arrived before revocation",
+      "events": 10
+    },
+    {
+      "id": "T-32",
+      "description": "A map change during retirement permits exit but cannot verify an old goal",
+      "events": 10
+    },
+    {
+      "id": "T-33",
+      "description": "A reconnect during retirement needs new exit evidence",
+      "events": 12
+    },
+    {
+      "id": "T-34",
+      "description": "A rejected role still advances the trusted receive clock",
+      "events": 8
+    },
+    {
+      "id": "T-35",
+      "description": "Reject every step that is too large, even across the full signed range",
+      "events": 4
+    },
+    {
+      "id": "T-36",
+      "description": "Restart floor fences grants even on a fresh instance",
+      "events": 3
+    },
+    {
+      "id": "T-37",
+      "description": "An uncertain measurement must lie entirely after advice",
+      "events": 9
+    },
+    {
+      "id": "T-38",
+      "description": "The verifier has a separate binding and cannot substitute the criterion",
+      "events": 11
+    },
+    {
+      "id": "T-39",
+      "description": "A new request cannot reuse a pre-interruption candidate",
+      "events": 9
+    },
+    {
+      "id": "W-04",
+      "description": "Input bounds, type safety and closed operation set",
+      "events": 13
+    },
+    {
+      "id": "W-05",
+      "description": "An overflowing permission window cannot be accepted",
+      "events": 2
+    },
+    {
+      "id": "W-06",
+      "description": "Reject byte-order marks and embedded NUL, accept integer negative zero as zero",
+      "events": 4
+    },
+    {
+      "id": "D-01",
+      "description": "No numeric measurement beyond the timed supervision bit",
+      "events": 14
+    },
+    {
+      "id": "D-02",
+      "description": "One signal, a single two-hand command",
+      "events": 14
+    },
+    {
+      "id": "D-03",
+      "description": "Dense measurements and one actuator",
+      "events": 14
+    },
+    {
+      "id": "D-04",
+      "description": "Independent tables on a non-power-of-two boundary",
+      "events": 14
+    },
+    {
+      "id": "D-05",
+      "description": "A large irregular vector, including the last element",
+      "events": 14
+    },
+    {
+      "id": "D-06",
+      "description": "More inputs than outputs",
+      "events": 14
+    }
+  ]
+}

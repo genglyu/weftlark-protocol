@@ -1,0 +1,23 @@
+name: Protocol checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  conformance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check derived files and the portable corpus
+        run: |
+          python3 -B reference.py --check
+          python3 -B conformance.py --lint
+          python3 -B -m unittest discover -s .
+      - name: Validate Draft 2020-12 against the same traces
+        run: |
+          python3 -m venv "$RUNNER_TEMP/schema"
+          "$RUNNER_TEMP/schema/bin/python" -m pip install jsonschema==4.26.0
+          "$RUNNER_TEMP/schema/bin/python" -B -c 'from jsonschema import Draft202012Validator'
+          "$RUNNER_TEMP/schema/bin/python" -B -m unittest -v test_reference.SchemaTests

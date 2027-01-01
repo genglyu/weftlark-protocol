@@ -1,0 +1,18 @@
+# Weftlark Protocol · instructions for coding agents
+
+This repository specifies observable behavior. The reference Rust implementation lives in a separate repository. Run the commands below from this directory with Python 3.10+. They use the standard library and no device.
+
+## Answer an integration question
+
+1. Read [VERSION](VERSION) and the relevant section of [SPEC.md](SPEC.md). Start with [the four-case walkthrough](GETTING_STARTED.md) if the task is unfamiliar.
+2. Run `python3 -B reference.py --operation commit` for one operation's required fields, authorized role and a successful example locator. Follow the returned `example.case` with `python3 -B reference.py --case C1-01`. Step numbers start at 1. The full list is in [catalog.json](reference/catalog.json).
+3. Compare `C2-01` with `C3-01` for an answer that arrived after revocation. Use `C4-01` for an acknowledgement with no proof of effect. Check `W-02` for malformed lines. Keep the exact `line` string when testing an adapter.
+4. Use the [event](reference/event.schema.json) and [reply](reference/reply.schema.json) schemas for parsed base objects only. Validate duplicate keys, integer literals and encoding before relying on the parsed value. An event can have the right shape and still be rejected for its role, timing or state.
+
+## Change a rule or a fixture
+
+- Authoritative sources are [SPEC.md](SPEC.md), [wire.json](wire.json), [suite.json](suite.json) and [dimensions.json](dimensions.json). Identify the specific optional profile when applicable. The base catalog does not include profile envelopes.
+- Write the expected reply independently of the adapter. Pair a permitted case with a nearby rejection. Check the [version rules](README.md#维护约定) before changing input meaning or authority.
+- Regenerate derived files with `python3 -B reference.py --write`. Review the patch. Run `python3 -B reference.py --check`, `python3 -B conformance.py --lint` and `python3 -B -m unittest discover -s .`. With `jsonschema` installed, discovery also validates Draft 2020-12 and the full base corpus.
+- For an actual adapter use `python3 -B conformance.py -- ./my-adapter` with an offline simulated writer. A lint result only describes the corpus. Report the revision, profile, command and first differing event.
+- A reference example carries no authority to issue commands, approve a behavior or report a physical result. Keep private observations and deployment credentials out of public reproductions.
