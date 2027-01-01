@@ -12,6 +12,8 @@
 
 [用代码演进技能](PROGRAMS.md)推荐让人或编程智能体把可检查的策略、参数和反例交给技能持有者。程序、训练及混合路线共用同一接口。[研究资料](PROGRAM_SOURCES.md)从 365 字节转笔实验对照机器人程序合成、学习、验证与部署的相关工作。
 
+[联合仿真研究](REFERENCES.md#co-simulation)与 [zLLM 步态案例](CO-SIMULATION.md)讨论如何从固件时序、电气约束和动作衔接中找到值得保留的模型细节。
+
 [基本动作与组合规则](ROUTINES.md)给出 Heuristic Learning 的一种可执行交付形式。局部按条件选择动作，收到写入记录后，分别用传感观测核对执行和效果。[夹持样例](routine-example.json)可在无在线模型时逐步回读。
 
 [独立扩展接入指南](EXTENSIONS.md)从提供一个端口开始，串起成员变化、能力组合、最终使用与退出，附[单轴与联合工位端口文件](extension-ports.json)。

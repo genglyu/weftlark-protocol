@@ -20,6 +20,7 @@
 | 想更快学会时，该练什么、该向谁求助 | [能力进步与学习选择](#progress) | [求助后的复核](ACHIEVEMENT.md) · [丢失后再学会](test_achievement.py) |
 | 程序变短、搜索空间变大，各能说明什么 | [代码搜索与泛化](#generalization) | [程序演进](PROGRAMS.md) · [已知反例与未见条件](COMPARISON.md) |
 | 保留哪些差别才足以选方案 | [表征研究与教学模拟](#abstraction) | [世界表征](ABSTRACTION.md) · [共同方案、压缩损失与不可辨](test_abstraction.py) |
+| 固件赶上控制周期，指令能否按时影响动作 | [代码演进与联合仿真](#co-simulation) | [zLLM 步态案例](CO-SIMULATION.md) · [使用前复核](USE2.md) |
 
 <a id="c1"></a>
 
@@ -136,6 +137,28 @@
 41. Grimm 等，[The Value Equivalence Principle for Model-Based Reinforcement Learning](https://proceedings.neurips.cc/paper/2020/hash/3bb585ea00014b0e3ebe4c6dd165a358-Abstract.html)，NeurIPS 2020。相对于指定策略集与函数集比较模型的 Bellman 更新。织翎也先限定用途，有限样本上存在共同达标方案这一判据无法推出价值等价。
 42. Huang 等，[Action-Sufficient State Representation Learning for Control with Structural Constraints](https://proceedings.mlr.press/v162/huang22f.html)，ICML 2022，9260–9279。研究部分可观测环境中对控制足够的状态表示。Abstraction 1 可以检查程序或学习模型保留的区别，既不限定学习方法，也不能据此证明表示最小。
 43. [Primer · Games](https://primerlearning.org/games)。用少量可调整的规则提出策略问题，例如观察多少次才做判断。借鉴这种呈现方式时，另行设计任务、世界规则、角色和验收。教学实验不能确认设备行为。
+
+<a id="co-simulation"></a>
+
+## 代码演进与联合仿真
+
+**原帖与它回应的挑战**　核阅于 2027-01-01。[步态案例](CO-SIMULATION.md)按提交定位评测代码、迭代记录与三个可复查的反例。
+
+44. Zevorn，[用联合仿真迭代步态控制器](https://x.com/zevorn86488/status/2138948906193182928)，2027-01-01。[zLLM Gait，提交 10f2d01](https://github.com/missionhub-oss/zllm/tree/10f2d01cf25f9429ed73275a2faa89aacc8b5723/demos/gait)与[合并请求 #14 的验证说明](https://github.com/missionhub-oss/zllm/pull/14)。编程智能体依据仿真反馈修改 C 控制器，固件通过模拟的设备接口闭环运行。演示中的路线完成、发送时序与真机迁移分别核对。
+45. 翁家翌，[Heuristic Learning 真机挑战修订说明](https://x.com/Trinkle23897/status/2138731170716414161)，2026-12-31 UTC。提出两个可分开检验的问题。一项任务需要保留多少世界细节？首次迁移后还需几次真机反馈才能改好？规则要求公开失败、冻结策略并提供独立真机试验。限制神经网络是该挑战的条件，织翎允许程序、学习策略和混合实现。
+
+**同一议题的独立讨论与实验**　以下资料未对上面的步态演示作独立复现。
+
+46. Eric Xu，[启发式的胜利，是归纳偏置的胜利](https://x.com/xleaps/status/2138473442848411762)，2026-12-31。以转笔为例，区分寻找适当假设的能力与用这些假设执行的效率。复用一个紧凑程序前，先列出周期性、对称性和可观测性等假设，再设计能推翻它们的条件。
+47. XuyangZz，[Does Heuristic Learning survive Sim-to-Real?](https://xuyangzz.github.io/writing/so101-sim-to-real.html)，2026-12-29，见关节摩擦、标定和重复执行各节及[作者讨论](https://www.reddit.com/r/robotics/comments/1ywt1qd/heuristic_learning_pass_sim2real/)。作者报告 SO-101 真机调整后，移杆往返 30/30，松动立柱上套双环 31/36。两项任务分别计数，不能用调整后的结果代替首次迁移成功率。
+48. Jiachen Zeng 与 Xiaoxiao Long，[Applications and Extensions of Heuristic Learning](https://arxiv.org/html/2612.48653v1#S3)，2026，预印本 v1 §3。用任务结果比较多个模块的组合，再在相同输入上替换单个决策。更贴近示范的参考姿势可能更难跟踪。可用于定位单项改善和全程退步为何并存。
+
+**工程先例与时钟边界**
+
+49. Jie Tan 等，[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots](https://arxiv.org/pdf/1804.10332#page=7)，2018，第 7 页。Minitaur 的消融试验分别检验执行器模型和延迟处理对迁移的影响。可借鉴实验设计，结果限于该机器人的学习控制器。
+50. Minhyun Cho，[A Modelica-Based Cyber-Physical Simulation Architecture for Firmware-in-the-Loop Testing of Robotic Vehicles](https://pretalx.com/amfc-2026/talk/PBC7AQ/)，American Modelica and FMI Conference 2026，报告摘要。用 FMI 3.0 连接车辆模型和在 QEMU 中运行的 ArduPilot 固件。与 zLLM 可比较同步方式，不能据此推断两者接口兼容。
+51. Modelica Association，[FMI 3.0.2](https://fmi-standard.org/docs/3.0.2/) §4，及 PX4 [Gazebo Classic · Lockstep](https://docs.px4.io/main/en/sim_gazebo_classic/index#lockstep)。前者描述子模型的通信点和独立推进，后者给出传感器输入、控制输出与仿真步进的具体次序。同步步进仍需单列传输和执行延迟。
+52. QEMU，[TCG Instruction Counting](https://www.qemu.org/docs/master/devel/tcg-icount.html)，开篇与虚拟时钟说明。指令计数可以推进虚拟时钟，无法由此推出目标芯片每条指令的实际耗时或最坏执行时间。
 
 ## 如何复核与维护
 
