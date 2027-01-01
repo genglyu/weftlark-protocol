@@ -8,7 +8,7 @@ For a new interoperability rule, propose the observable behavior, version, field
 
 ## 实现仓的命名
 
-协议仓固定为 `weftlark-protocol`。项目维护的语言实现按 `weftlark-<language>` 命名，语言名采用小写 ASCII 简称，例如 `rust`、`cpp`、`python`。`weftlark` 留给未来的项目总入口。仓库名与包的安装名、命名空间和技能标识分别维护。Rust 的 Cargo 包与 Python 的导入名均可为 `weftlark`。第三方作者可沿用自己的组织与包名。
+协议仓固定为 `weftlark-protocol`。项目维护的语言实现按 `weftlark-<language>` 命名，语言名采用小写 ASCII 简称，例如 `rust`、`cpp`、`python`。[`weftlark`](https://github.com/genglyu/weftlark) 维护项目总入口、理论与总体路线。仓库名与包的安装名、命名空间和技能标识分别维护。Rust 的 Cargo 包与 Python 的导入名均可为 `weftlark`。第三方作者可沿用自己的组织与包名。
 
 独立发行的实现维护自己的构建、文档、测试和协议版本锁。随宿主语言一起构建的薄绑定可以在宿主仓内分目录维护。跨实现对读显式列出版本和工具依赖。协议不反向引入任何语言实现。
 

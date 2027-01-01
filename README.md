@@ -1,6 +1,6 @@
 # 织翎协议 · Weftlark Protocol
 
-[第一次接入 · Start here](guides/getting-started.md) · [开发路线图](ROADMAP.md) · [命名与开发规范](CONTRIBUTING.md) · [MIT License](LICENSE)
+[织翎总入口](https://github.com/genglyu/weftlark) · [第一次接入 · Start here](guides/getting-started.md) · [开发路线图](ROADMAP.md) · [命名与开发规范](CONTRIBUTING.md) · [MIT License](LICENSE)
 
 **0.2 · 离线互操作草案**　[信息流与控制权](guides/flow.md) · [行为规范](SPEC.md) · [字段定义](base/wire.json) · [一致性样例](base/suite.json) · [检查工具](conformance.py) · [参考文献与设计对照](research/references.md)
 

@@ -1,5 +1,7 @@
 # Weftlark Protocol · instructions for coding agents
 
+See the [project index](https://github.com/genglyu/weftlark) for repository ownership and [compatibility](https://github.com/genglyu/weftlark/blob/main/COMPATIBILITY.md) for cross-language checks.
+
 This repository specifies observable behavior. The reference Rust implementation lives in a separate repository. Run the commands below from this directory with Python 3.10+. They use the standard library and no device.
 
 Use [the implementation directory](README.md#选择实现) for language-specific code. This repository owns the shared semantics, test vectors and offline tooling. Keep the checker independent of all three implementations.

@@ -2,6 +2,8 @@
 
 > Versioned, language-independent robot skill delegation and evidence. The portable base trace uses one JSON object per line. Use paths relative to this checkout.
 
+- [Project and repository index](https://github.com/genglyu/weftlark)
+
 ## Read first
 
 - [Agent guide](AGENTS.md): Commands, scope and contribution checks.

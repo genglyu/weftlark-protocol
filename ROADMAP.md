@@ -1,5 +1,7 @@
 # 协议开发路线图
 
+[织翎总体路线](https://github.com/genglyu/weftlark/blob/main/ROADMAP.md) · [跨实现兼容范围](https://github.com/genglyu/weftlark/blob/main/COMPATIBILITY.md)
+
 [首页](README.md) · [第一次接入](guides/getting-started.md) · [设计依据](research/references.md) · [框架路线图](https://github.com/genglyu/weftlark-rust/blob/main/ROADMAP.md)
 
 **0.2 基线**　[基础规范](SPEC.md)给出单资源确定性回放。委托、求助与复核、最终写入、结果与交还可以独立检查。可选约定按用途组合。以下是开发优先级与验收建议。提议进入规范及对应案例后才改变符合要求。
