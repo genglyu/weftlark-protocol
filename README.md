@@ -49,6 +49,8 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [内部推演 Forecast 1](FORECAST.md)允许将解析模型、仿真器和世界模型用于决策前比较或中途复核。每条分支只产生预测。用 `python3 -B conformance.py --forecast --list` 查看推演检查案例。
 
+[为问题选择推演方法](METHODS.md)说明怎样按误差范围和剩余时间决定是否需要精算。滑台几何与串行作业共用一条判断规则，推演方法和选择器都可以独立演进。
+
 [动作预测与实测核对 Residual 1](RESIDUAL.md)把动作前的预测与实际写入、回执和可比观测关联。用 `python3 -B conformance.py --residual --list` 查看预测成立、矛盾和证据不足的边界。
 
 [工作区交付 Authoring 1](AUTHORING.md)让编程智能体自行制作工具、提出知识假设和局部技能方案。接收方核对原始委托、当前选择与交付的实际内容。交付不授予控制权。用 `python3 -B conformance.py --authoring --list` 查看案例。
