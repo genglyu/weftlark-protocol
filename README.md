@@ -67,6 +67,8 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [集群怎样共享经验](SHARING.md)从代为观察、代做、传授技能讲到传递设计方法和共同练习。目录示例复用已有来源记录，说明怎样按需取件、发现分歧和比较接收方的学习成本。
 
+[求助后的能力进步](ACHIEVEMENT.md)用固定检查项区分首次通过、恢复、退步与缺证。用 `python3 -B test_achievement.py --emit` 导出四轮练习，参见[内在动机和选择帮手](REFERENCES.md#progress)。
+
 [接收方怎样核对适用性](ADAPTATION.md)给出能力范围、工况、参数和推演差异的接入例，区分补测、拟合、高层复核与当前动作的保护。
 
 [技能参数的本机辨识 Identification 1](IDENTIFICATION.md)分离共享算法、本机参数与独立见证。先冻结拟合结果，再复核新观测。用 `python3 -B test_identification.py -- /path/to/reader` 比较[成功与冻结反例](identification-cases.json)。

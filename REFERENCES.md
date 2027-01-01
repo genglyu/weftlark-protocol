@@ -17,6 +17,7 @@
 | 仿真真值、预测、回放能否作为本次测量 | [来源与运行隔离](#scope) | Scope 1 · `S-04` 至 `S-06` |
 | 如何在不同实现间重复同一次检验 | [编码与实现工具](#tools) | 规范 §7 · `W-01`、`W-06` |
 | 达标后还要不要继续搜，换工况会丢掉哪些办法 | [达标与覆盖](#coverage) | [选择与复测](COVERAGE.md) · [删去兼顾两端的方案](test_coverage.py) |
+| 想更快学会时，该练什么、该向谁求助 | [能力进步与学习选择](#progress) | [求助后的复核](ACHIEVEMENT.md) · [丢失后再学会](test_achievement.py) |
 | 程序变短、搜索空间变大，各能说明什么 | [代码搜索与泛化](#generalization) | [程序演进](PROGRAMS.md) · [已知反例与未见条件](COMPARISON.md) |
 
 <a id="c1"></a>
@@ -119,6 +120,13 @@
 38. Ellis 等，[DreamCoder](https://arxiv.org/abs/2006.08381)，2020 预印本。从已解任务抽取可复用的程序抽象，并学习如何引导后续搜索。对应[跨主体共享](SHARING.md)中可传授的求解方法。短程序可能借用了庞大的库，复核应覆盖实际依赖、局部参数和在线开销。
 
 **对 Everything as Code 的启发。** 分别留存作者能调用的程序库与搜索预算、选法、最终制品，以及未参与选择的测试结果。代码短、可复放、对新条件可靠是三项独立主张。以上文献没有给出“搜索空间越大，导出的程序越能泛化”的通则。
+
+<a id="progress"></a>
+
+## 能力进步与学习选择
+
+39. Adrien Baranes 与 Pierre-Yves Oudeyer，[Active Learning of Inverse Models with Intrinsically Motivated Goal Exploration in Robots](https://arxiv.org/abs/1301.4862)，*Robotics and Autonomous Systems* 61(1)，2013，49–73。SAGG-RIAC 依据能力进展选择要探索的目标。对应织翎在有限练习预算下选择下一项任务。论文中的进展量与这里按固定检查项首次通过的计数不同。
+40. Sao Mai Nguyen 与 Pierre-Yves Oudeyer，[Active choice of teachers, learning strategies and goals for a socially guided intrinsic motivation learner](https://arxiv.org/abs/1804.06819)，*Paladyn* 3(3)，2012，136–146，2018 年存档于 arXiv。SGIM-ACTS 用各策略的学习进展选择目标、老师和自主探索方式。织翎的[求助算例](ACHIEVEMENT.md)只研究固定求助次数下向谁请教，无法验证何时应当自行探索。
 
 ## 如何复核与维护
 
