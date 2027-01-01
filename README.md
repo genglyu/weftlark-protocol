@@ -26,6 +26,8 @@
 
 [使用前的连续证据与保护 Use 2](USE2.md) 把每项持续依赖的观测区间、检查到使用的保护保证和不可撤回的写入事实分开。指定 Use 2 的接收方拒绝 Use 1 输入。`python3 -B conformance.py --use2 --list` 查看授权中断、目录迟报、覆盖空窗与保护期限案例。
 
+[组件生命周期 Component 1](COMPONENT.md) 规定软件服务从等待依赖到就绪、停止接收调用和清理的顺序。同名替换须重新绑定，清理失败保留责任。可用[离线轨迹](component-cases.json)对照。
+
 [成员热插拔 Membership 1](MEMBERSHIP.md) 允许随时增减机器人和独立扩展，只撤销依赖丢失实例的组合，另行核实退出。`python3 -B conformance.py --membership --list` 查看加入、排空、替换和占用保留案例。
 
 [联合触发和逐项退出](JOINT.md)对照两种不同的[工位端口](joint-ports.json)，给出从时钟映射、连续性、完整许可到逐成员与共享场地退出证明的复核方法。
