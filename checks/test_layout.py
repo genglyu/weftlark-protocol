@@ -1,5 +1,6 @@
 """Check public paths, topic ownership and unittest discovery without a Git checkout."""
 
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +25,20 @@ DIRECTORIES = {".github", "base", "checks", "examples", "formal", "guides",
                "profiles", "reference", "research"}
 
 
+def check_modules(checks):
+    """Find misplaced tests even in directories unittest would silently skip."""
+    expected = set()
+    for script in checks.rglob("*.py"):
+        if script.parent != checks:
+            raise ValueError(f"place Python checks directly in checks/: {script}")
+        if script.name in ("__init__.py", "collective_vectors.py"):
+            continue
+        if not re.fullmatch(r"test_[a-z][a-z0-9_]*\.py", script.name):
+            raise ValueError(f"invalid check name: {script}")
+        expected.add(script.stem)
+    return expected
+
+
 def discovered_modules(suite):
     for item in suite:
         if isinstance(item, unittest.TestSuite):
@@ -43,13 +58,21 @@ class LayoutTests(unittest.TestCase):
             self.assertIn(item.name, DIRECTORIES if item.is_dir() else FILES)
         checks = ROOT / "checks"
         self.assertTrue((checks / "__init__.py").is_file())
-        for script in checks.glob("*.py"):
-            if script.name not in ("__init__.py", "collective_vectors.py"):
-                self.assertRegex(script.name, r"^test_[a-z][a-z0-9_]*\.py$")
+        expected = check_modules(checks)
         loader = unittest.TestLoader()
         suite = loader.discover(str(ROOT))
         self.assertFalse(loader.errors, loader.errors)
-        self.assertEqual(set(discovered_modules(suite)), {p.stem for p in checks.glob("test_*.py")})
+        self.assertEqual(set(discovered_modules(suite)), expected)
+
+    def test_unimported_subdirectory_is_detected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            checks = Path(tmp)
+            (checks / "test_visible.py").touch()
+            self.assertEqual(check_modules(checks), {"test_visible"})
+            (checks / "extra").mkdir()
+            (checks / "extra/test_skipped.py").touch()
+            with self.assertRaisesRegex(ValueError, "test_skipped"):
+                check_modules(checks)
 
     def test_sections_link_to_every_topic_and_material(self):
         entries = ref.topics()["topics"]
