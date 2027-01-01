@@ -33,7 +33,7 @@ def check_modules(checks):
             raise ValueError(f"place Python checks directly in checks/: {script}")
         if script.name in ("__init__.py", "collective_vectors.py"):
             continue
-        if not re.fullmatch(r"test_[a-z][a-z0-9_]*\.py", script.name):
+        if not re.fullmatch(r"test_[a-z][a-z0-9]*(?:_[a-z0-9]+)*\.py", script.name):
             raise ValueError(f"invalid check name: {script}")
         expected.add(script.stem)
     return expected
@@ -73,6 +73,16 @@ class LayoutTests(unittest.TestCase):
             (checks / "extra/test_skipped.py").touch()
             with self.assertRaisesRegex(ValueError, "test_skipped"):
                 check_modules(checks)
+
+    def test_check_names_have_no_empty_words(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            checks = Path(tmp)
+            for name in ("test_use__v2.py", "test_use_.py", "test_Use2.py"):
+                with self.subTest(name=name):
+                    (checks / name).touch()
+                    with self.assertRaisesRegex(ValueError, "invalid check name"):
+                        check_modules(checks)
+                    (checks / name).unlink()
 
     def test_sections_link_to_every_topic_and_material(self):
         entries = ref.topics()["topics"]
