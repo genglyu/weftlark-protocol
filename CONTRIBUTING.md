@@ -1,10 +1,16 @@
 # 织翎命名与开发规范 · Contributing
 
-[首页](README.md) · [行为规范](SPEC.md) · [路线图](ROADMAP.md) · [智能体入口](AGENTS.md) · [框架贡献指南](https://github.com/genglyu/weftlark-framework/blob/main/CONTRIBUTING.md)
+[首页](README.md) · [行为规范](SPEC.md) · [路线图](ROADMAP.md) · [智能体入口](AGENTS.md) · [框架贡献指南](https://github.com/genglyu/weftlark-rust/blob/main/CONTRIBUTING.md)
 
-**先确定谁需要同意这项改变。** 如果两个独立实现会对同一条输入给出不同的解释、权限或结果，先在 `weftlark-protocol` 写清规则和反例。框架的类型、包、调度、绑定和安装方式在 `weftlark-framework` 维护。第三方可以自由组织代码。互操作由所选版本的行为和数据决定。
+**先确定谁需要同意这项改变。** 如果两个独立实现会对同一条输入给出不同的解释、权限或结果，先在 `weftlark-protocol` 写清规则和反例。类型、包、调度、绑定和安装方式在相应的[实现仓库](README.md#选择实现)维护。第三方可以自由组织代码。互操作由所选版本的行为和数据决定。
 
 For a new interoperability rule, propose the observable behavior, version, fields and two independently judged traces here. Use [the topic index](reference/topics.json) to locate the sources. Keep implementation choices in the framework. Run the commands below from this repository.
+
+## 实现仓的命名
+
+协议仓固定为 `weftlark-protocol`。项目维护的语言实现按 `weftlark-<language>` 命名，语言名采用小写 ASCII 简称，例如 `rust`、`cpp`、`python`。`weftlark` 留给未来的项目总入口。仓库名与包的安装名、命名空间和技能标识分别维护。Rust 的 Cargo 包与 Python 的导入名均可为 `weftlark`。第三方作者可沿用自己的组织与包名。
+
+独立发行的实现维护自己的构建、文档、测试和协议版本锁。随宿主语言一起构建的薄绑定可以在宿主仓内分目录维护。跨实现对读显式列出版本和工具依赖。协议不反向引入任何语言实现。
 
 ## 内容放在哪里
 

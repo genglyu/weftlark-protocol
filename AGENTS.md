@@ -2,6 +2,8 @@
 
 This repository specifies observable behavior. The reference Rust implementation lives in a separate repository. Run the commands below from this directory with Python 3.10+. They use the standard library and no device.
 
+Use [the implementation directory](README.md#选择实现) for language-specific code. This repository owns the shared semantics, test vectors and offline tooling. Keep the checker independent of all three implementations.
+
 ## Answer an integration question
 
 Find sources by stable ID with `python3 -B reference.py --topic use-v2`. Use `--topics` or [topics.json](reference/topics.json) for all subjects. Each entry identifies its document, local assets, checks and related reading. Follow the document for exact dependencies and supported versions. [Profiles](profiles/README.md) and [application examples](examples/README.md) have different scopes.

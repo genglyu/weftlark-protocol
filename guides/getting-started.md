@@ -77,7 +77,7 @@ python3 -B conformance.py -- ./my-adapter
 python3 -B -m unittest discover -s .
 ```
 
-前两条验证你的实现。最后一条只检查本仓材料和工具。还没有适配器时，可使用[官方框架](https://github.com/genglyu/weftlark-framework)的 `weftlark-replay`，先核对两边的协议提交相同。
+前两条验证你的实现。最后一条只检查本仓材料和工具。还没有适配器时，可使用[官方框架](https://github.com/genglyu/weftlark-rust)的 `weftlark-replay`，先核对两边的协议提交相同。
 
 ## 选择扩展和记录结果
 

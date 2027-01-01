@@ -8,6 +8,16 @@
 
 **织翎首先是一套协议。** 以本仓库中可观察的行为、数据含义和反例作为互操作依据。第三方可以独立实现，按所支持的基础版本及可选约定分别声明符合范围。官方 Rust 框架提供一种推荐实践。它的类型、调用顺序、插件形式和进程布局不构成协议要求。
 
+## 选择实现
+
+| 仓库 | 使用场景 |
+| --- | --- |
+| [weftlark-rust](https://github.com/genglyu/weftlark-rust) | 官方推荐的 Rust 实现，`no_std` 控制核心和可选组件 |
+| [weftlark-cpp](https://github.com/genglyu/weftlark-cpp) | 独立 C++ 对照、CMake 接入和离线回放 |
+| [weftlark-python](https://github.com/genglyu/weftlark-python) | Python 原型、独立读取器、仿真接入及跨语言复核 |
+
+各仓单独发布。比较实现时，先核对各仓 `git rev-parse HEAD:protocol` 的输出及实际支持的扩展版本。协议检查工具用 Python 标准库编写，不依赖以上任何实现。
+
 ## 从问题选择入口
 
 | 我想知道 | 先看 | 然后查 |
@@ -53,7 +63,7 @@ python3 -B conformance.py -- ./my-adapter
 
 - `VERSION` 标识基础行为和回放格式。0.x 精确匹配。可选协议分别选定版本。实现者应锁定具体提交并记录所通过的案例。
 - [命名、升版与开发流程](CONTRIBUTING.md)说明新材料放在哪里、怎样维护主题 ID 和独立预期。使用旧文件路径的项目请先看[路径迁移](CONTRIBUTING.md#路径迁移)。
-- [官方推荐框架](https://github.com/genglyu/weftlark-framework)独立发布。第三方实现可直接使用本仓库，无需安装框架。
+- [官方推荐框架](https://github.com/genglyu/weftlark-rust)独立发布。第三方实现可直接使用本仓库，无需安装框架。
 
 ## For implementers
 
