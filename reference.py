@@ -1,10 +1,17 @@
-"""Offline, read-only lookups for Weftlark base traces. No adapter or network."""
+"""Offline lookups for Weftlark topics and base traces. No adapter or network."""
 
 import argparse
 import json
+import re
 import sys
+from pathlib import Path
 
-import conformance as c
+if __package__:
+    from . import conformance as c
+else:
+    if __name__ == "__main__":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import conformance as c
 
 ROOT = c.ROOT / "reference"
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
@@ -123,8 +130,8 @@ def manual(operations):
     rows = [
         f"# Weftlark {BASE} · 基础事件速查",
         "",
-        "[接入指南](../GETTING_STARTED.md) · [规范](../SPEC.md) · "
-        "[机器查询](../AGENTS.md) · [字段表](../wire.json)",
+        "[接入指南](../guides/getting-started.md) · [规范](../SPEC.md) · "
+        "[机器查询](../AGENTS.md) · [字段表](../base/wire.json)",
         "",
         "由 `reference.py --write` 生成。每行列出全部必填字段，示例指向一次接受该事件的轨迹和行号，从 1 开始计数。",
         "Authorized role is checked at execution. The `local` configuration has no `by` field.",
@@ -143,9 +150,86 @@ def encode(value):
     return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
 
 
+# Paths may change independently of the base wire format. Keys are stable IDs.
+SECTIONS = {"base": "base", "profiles": "profile", "examples": "example",
+            "guides": "guide", "research": "research"}
+SHARED_CHECKS = {
+    "spec": "conformance", "scope-v1": "conformance",
+    "membership-v1": "lifecycle", "use-v1": "lifecycle", "extensions": "lifecycle",
+    "use-v2": "use2", "joint": "flow", "getting-started": "reference",
+}
+
+
+def topic_checks(key, root):
+    if key == "formal":
+        return ["formal/check.py", "formal/mutations.py"]
+    name = SHARED_CHECKS.get(key, key.removesuffix("-v1").replace("-", "_"))
+    path = f"checks/test_{name}.py"
+    return [path] if (root / path).is_file() else []
+
+
+def local_links(page):
+    """Resolve repository-relative inline Markdown links, ignoring anchors and URLs."""
+    for link in re.findall(r"\]\(([^)#\s]+)", page.read_text(encoding="utf-8")):
+        if "://" not in link and not link.startswith("mailto:"):
+            yield (page.parent / link).resolve()
+
+
+def topics(root=c.ROOT):
+    """Index each subject once. Normative dependencies remain in the documents."""
+    root = root.resolve()
+    pages = {root / "SPEC.md": "base", root / "FORMAL.md": "formal"}
+    assets = []
+    for section, kind in SECTIONS.items():
+        for path in sorted((root / section).rglob("*")):
+            if path.suffix == ".md" and path.name != "README.md":
+                pages[path] = kind
+            elif path.suffix == ".json":
+                assets.append(path)
+
+    keys = {page: page.stem.lower() for page in pages}
+    entries = {}
+    for page, kind in pages.items():
+        key = keys[page]
+        path = page.relative_to(root)
+        if key in entries:
+            raise ValueError(f"duplicate topic {key}: {entries[key]['document']}, {path}")
+        if page.parent != root:
+            depth = 3 if kind in ("profile", "example") else 2
+            if len(path.parts) != depth or any(
+                    not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", part)
+                    for part in (*path.parts[:-1], page.stem)):
+                raise ValueError(f"invalid topic path: {path}")
+            version = re.search(r"-v([0-9]+)$", key)
+            if (kind == "profile") != bool(version) or (version and version[1].startswith("0")):
+                raise ValueError(f"invalid topic version: {path}")
+        title = re.match(r"# ([^\n]+)", page.read_text(encoding="utf-8"))
+        if not title:
+            raise ValueError(f"missing topic title: {path}")
+        entries[key] = {
+            "kind": kind, "title": title[1].strip(), "document": path.as_posix(),
+            "assets": [], "checks": topic_checks(key, root),
+            "related": sorted({keys[p] for p in local_links(page) if p in keys and p != page}),
+        }
+
+    for asset in assets:
+        path = asset.relative_to(root).as_posix()
+        if path in ("base/wire.json", "base/suite.json"):
+            owner = "spec"
+        else:
+            owners = [key for page, key in keys.items() if page.parent == asset.parent
+                      and re.fullmatch(rf"{re.escape(key)}(?:-[a-z0-9]+)*", asset.stem)]
+            if len(owners) != 1:
+                raise ValueError(f"expected one topic for {path}, found {owners}")
+            owner = owners[0]
+        entries[owner]["assets"].append(path)
+    return {"format": "1", "base": BASE, "topics": dict(sorted(entries.items()))}
+
+
 def files():
     ops, cases = examples()
     return {
+        "topics.json": encode(topics()),
         "catalog.json": encode(catalog(ops, cases)),
         "event.schema.json": encode(schema("event")),
         "reply.schema.json": encode(schema("reply")),
@@ -163,6 +247,8 @@ def check():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--topics", action="store_true", help="list topics across the protocol")
+    action.add_argument("--topic", metavar="ID", help="locate a topic, its materials and checks")
     action.add_argument("--catalog", action="store_true", help="list base operations and case IDs")
     action.add_argument("--operation", metavar="OP", help="show role, field types and a case locator")
     action.add_argument("--case", metavar="ID", help="show raw lines paired with independent answers")
@@ -175,6 +261,13 @@ def main():
         ROOT.mkdir(exist_ok=True)
         for name, body in files().items():
             (ROOT / name).write_bytes(body.encode())
+    elif args.topics or args.topic is not None:
+        result = topics()
+        if args.topic is not None:
+            if args.topic not in result["topics"]:
+                parser.error(f"unknown topic {args.topic!r}. Use --topics")
+            result = {"id": args.topic, **result["topics"][args.topic]}
+        sys.stdout.buffer.write(encode(result).encode())
     else:
         ops, cases = examples()
         if args.catalog:

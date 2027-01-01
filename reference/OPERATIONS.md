@@ -1,6 +1,6 @@
 # Weftlark 0.2 · 基础事件速查
 
-[接入指南](../GETTING_STARTED.md) · [规范](../SPEC.md) · [机器查询](../AGENTS.md) · [字段表](../wire.json)
+[接入指南](../guides/getting-started.md) · [规范](../SPEC.md) · [机器查询](../AGENTS.md) · [字段表](../base/wire.json)
 
 由 `reference.py --write` 生成。每行列出全部必填字段，示例指向一次接受该事件的轨迹和行号，从 1 开始计数。
 Authorized role is checked at execution. The `local` configuration has no `by` field.

@@ -30,10 +30,12 @@ jobs:
         run: |
           python3 -B reference.py --check
           python3 -B conformance.py --lint
+          # A missing checks/__init__.py would otherwise silently discover zero tests.
+          python3 -B -m unittest checks.test_layout.LayoutTests.test_public_root_and_test_discovery
           python3 -B -m unittest discover -s .
       - name: Validate Draft 2020-12 against the same traces
         run: |
           python3 -m venv "$RUNNER_TEMP/schema"
           "$RUNNER_TEMP/schema/bin/python" -m pip install jsonschema==4.26.0
           "$RUNNER_TEMP/schema/bin/python" -B -c 'from jsonschema import Draft202012Validator'
-          "$RUNNER_TEMP/schema/bin/python" -B -m unittest -v test_reference.SchemaTests
+          "$RUNNER_TEMP/schema/bin/python" -B -m unittest -v checks.test_reference.SchemaTests

@@ -13,6 +13,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+if __name__ == "__main__" and not __package__:
+    # The stand-alone checker also supports python -I (no script directory).
+    sys.path.insert(0, str(ROOT))
 
 
 def unique(pairs):
@@ -34,7 +37,7 @@ def dump(value, *, sort_keys=False):
     return json.dumps(value, separators=(",", ":"), allow_nan=False, sort_keys=sort_keys)
 
 
-WIRE = read("wire.json")
+WIRE = read("base/wire.json")
 INTEGER_BOUNDS = {
     "positive": (1, 2**32 - 1),
     "u32": (0, 2**32 - 1),
@@ -104,7 +107,7 @@ def valid_input(obj):
 def traces():
     if WIRE["version"] != (ROOT / "VERSION").read_text().strip():
         raise ValueError("VERSION and wire.json disagree")
-    suite = read("suite.json")
+    suite = read("base/suite.json")
     used, ids = set(), set()
     for case in suite["cases"]:
         name = case["id"]
@@ -153,7 +156,7 @@ def traces():
 
 def dimension_traces(suite):
     """Expand scale samples. The expected decisions come from dimensions.json."""
-    table = read("dimensions.json")
+    table = read("base/dimensions.json")
     frames = suite["frames"]
     for name, m, n, description in table["cases"]:
         prefix = "robot.cell.assembly.front.left.controller."
@@ -197,8 +200,8 @@ def dimension_traces(suite):
 
 
 def scoped_traces():
-    spec, vectors = read("scope.json"), read("scope-cases.json")
-    table = read("suite.json")
+    spec, vectors = read("profiles/runtime/scope-v1.json"), read("profiles/runtime/scope-v1-cases.json")
+    table = read("base/suite.json")
     receiver = vectors["receiver"]
     by_op = {op: name for name, ops in spec["sources"].items() for op in ops}
     if (
@@ -254,7 +257,7 @@ def _id(obj):
 
 def membership_traces():
     """Expand named events, declared claim sets and explicit expected changes."""
-    spec, vectors = read("membership.json"), read("membership-cases.json")
+    spec, vectors = read("profiles/runtime/membership-v1.json"), read("profiles/runtime/membership-v1-cases.json")
     seen = set()
     for name, description, steps, changes, expected in vectors["cases"]:
         if name in seen:
@@ -298,6 +301,10 @@ def membership_traces():
         yield name, description, [line], [reply]
 
 
+def execution_data(stem):
+    return read(f"profiles/execution/{stem}.json"), read(f"profiles/execution/{stem}-cases.json")
+
+
 def use_traces():
     return _use_traces("use")
 
@@ -308,7 +315,8 @@ def use2_traces():
 
 def _use_traces(profile):
     """Expand hand-labelled use windows and identity links, without a decision rule."""
-    spec, vectors = read(profile + ".json"), read(profile + "-cases.json")
+    stem = "use-v2" if profile == "use2" else "use-v1"
+    spec, vectors = execution_data(stem)
     original = _id(vectors["sample"]["intent"])
     grades = {r: k for k, rs in spec["reasons"].items() for r in rs}
     states = {r: k for k, rs in spec["write_reasons"].items() for r in rs}
@@ -361,7 +369,7 @@ def _use_traces(profile):
 
 def capability_traces():
     """Expand links only. The corpus names the chosen steps, times and refusals."""
-    spec, vectors = read("capability.json"), read("capability-cases.json")
+    spec, vectors = read("profiles/runtime/capability-v1.json"), read("profiles/runtime/capability-v1-cases.json")
     seen = set()
     for name, description, changes, answer in vectors["cases"]:
         if name in seen:
@@ -400,7 +408,7 @@ def capability_traces():
 
 def authoring_traces():
     """Keep the original offer and the delivered bytes independent of the author."""
-    spec, vectors = read("authoring.json"), read("authoring-cases.json")
+    spec, vectors = read("profiles/learning/authoring-v1.json"), read("profiles/learning/authoring-v1-cases.json")
     seen = set()
     for name, description, changes, error, proposal_id in vectors["cases"]:
         if (name in seen or (error is not None and error not in spec["errors"])
@@ -420,8 +428,8 @@ def authoring_traces():
 
 def learning_traces():
     """Link the input records. Acceptance and error codes come from the fixtures."""
-    spec, vectors = read("learning.json"), read("learning-cases.json")
-    base = read("lock-cases.json")["sample"]["release"]
+    spec, vectors = read("profiles/learning/learning-v1.json"), read("profiles/learning/learning-v1-cases.json")
+    base = read("profiles/runtime/lock-v1-cases.json")["sample"]["release"]
     seen = set()
     for name, description, action, changes, error in vectors["cases"]:
         if name in seen or (error is not None and error not in spec["errors"]):
@@ -454,7 +462,7 @@ def learning_traces():
 
 def forecast_traces():
     """Link question IDs. Expected decisions are supplied by the fixture."""
-    spec, vectors = read("forecast.json"), read("forecast-cases.json")
+    spec, vectors = read("profiles/planning/forecast-v1.json"), read("profiles/planning/forecast-v1-cases.json")
     seen = set()
     for name, description, changes, error, stage, hint in vectors["cases"]:
         if name in seen or (error is not None and error not in spec["errors"]):
@@ -486,7 +494,7 @@ def residual_traces():
 
 
 def _linked_traces(profile, source, reference):
-    spec, vectors = read(profile + ".json"), read(profile + "-cases.json")
+    spec, vectors = execution_data(f"{profile}-v1")
     seen = set()
     for name, description, changes, error, state, reason in vectors["cases"]:
         if name in seen or (error is not None and error not in spec["errors"]):
@@ -510,7 +518,7 @@ def _linked_traces(profile, source, reference):
 
 def transition_traces():
     """Expand authored decision sequences, keeping expected outcomes independent of timing."""
-    spec, vectors = read("transition.json"), read("transition-cases.json")
+    spec, vectors = read("profiles/execution/transition-v1.json"), read("profiles/execution/transition-v1-cases.json")
     seen = set()
     states = {r: k for k, reasons in spec["reasons"].items() for r in reasons}
     for name, description, size, changes, expected in vectors["cases"]:
@@ -550,14 +558,17 @@ def transition_traces():
 
 def collective_traces():
     """Collective 1 extends a Learning 1 promotion with target and source records."""
-    from collective_vectors import vectors
+    if __package__:
+        from .checks.collective_vectors import vectors
+    else:
+        from checks.collective_vectors import vectors
 
     yield from vectors(read, _id, _patch, dump)
 
 
 def lock_traces():
     """Expand the independent preflight cases without running a lock implementation."""
-    spec, vectors = read("lock.json"), read("lock-cases.json")
+    spec, vectors = read("profiles/runtime/lock-v1.json"), read("profiles/runtime/lock-v1-cases.json")
     seen = set()
     for name, description, changes, error in vectors["cases"]:
         if name in seen or (error is not None and error not in spec["errors"]):

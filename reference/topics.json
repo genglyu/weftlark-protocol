@@ -1,0 +1,998 @@
+{
+  "format": "1",
+  "base": "0.2",
+  "topics": {
+    "abstraction-v1": {
+      "kind": "profile",
+      "title": "世界表征与决策复核 · Abstraction 1",
+      "document": "profiles/planning/abstraction-v1.md",
+      "assets": [],
+      "checks": [
+        "checks/test_abstraction.py"
+      ],
+      "related": [
+        "comparison-v1",
+        "discrimination",
+        "forecast-v1",
+        "learning-v1",
+        "methods",
+        "residual-v1",
+        "self-model"
+      ]
+    },
+    "achievement": {
+      "kind": "example",
+      "title": "求助之后，接收者学到了什么",
+      "document": "examples/learning/achievement.md",
+      "assets": [],
+      "checks": [
+        "checks/test_achievement.py"
+      ],
+      "related": [
+        "comparison-v1",
+        "exchange",
+        "industrial",
+        "learning-v1",
+        "references",
+        "sharing"
+      ]
+    },
+    "adaptation": {
+      "kind": "example",
+      "title": "接收方怎样判断共享技能是否适用",
+      "document": "examples/learning/adaptation.md",
+      "assets": [
+        "examples/learning/adaptation-cases.json"
+      ],
+      "checks": [
+        "checks/test_adaptation.py"
+      ],
+      "related": [
+        "authoring-v1",
+        "capability-v1",
+        "collective-v1",
+        "forecast-v1",
+        "identification-v1",
+        "industrial",
+        "lock-v1",
+        "residual-v1",
+        "sharing",
+        "transition-v1",
+        "use-v2"
+      ]
+    },
+    "assistance": {
+      "kind": "example",
+      "title": "异步互助 · 读取、保管、动作和通道归还",
+      "document": "examples/cooperation/assistance.md",
+      "assets": [
+        "examples/cooperation/assistance-example.json"
+      ],
+      "checks": [
+        "checks/test_assistance.py"
+      ],
+      "related": [
+        "capability-v1",
+        "inquiry",
+        "lock-v1",
+        "membership-v1",
+        "peer",
+        "spec",
+        "use-v1",
+        "use-v2"
+      ]
+    },
+    "authoring-v1": {
+      "kind": "profile",
+      "title": "智能体工作区交付 Authoring 1",
+      "document": "profiles/learning/authoring-v1.md",
+      "assets": [
+        "profiles/learning/authoring-v1-cases.json",
+        "profiles/learning/authoring-v1.json"
+      ],
+      "checks": [
+        "checks/test_authoring.py"
+      ],
+      "related": [
+        "industrial",
+        "learning-v1",
+        "lock-v1",
+        "programs"
+      ]
+    },
+    "branches": {
+      "kind": "example",
+      "title": "同一技能怎样适应不同构型，又怎样继续演进",
+      "document": "examples/learning/branches.md",
+      "assets": [],
+      "checks": [
+        "checks/test_branches.py"
+      ],
+      "related": [
+        "capability-set-v1",
+        "collective-v1",
+        "comparison-v1",
+        "coverage",
+        "exchange",
+        "identification-v1",
+        "lock-v1",
+        "visibility"
+      ]
+    },
+    "capability-set-v1": {
+      "kind": "profile",
+      "title": "能力清单的版本管理 · Capability Set 1",
+      "document": "profiles/runtime/capability-set-v1.md",
+      "assets": [
+        "profiles/runtime/capability-set-v1.json"
+      ],
+      "checks": [
+        "checks/test_capability_set.py"
+      ],
+      "related": [
+        "adaptation",
+        "branches",
+        "capability-v1",
+        "collective-v1",
+        "comparison-v1",
+        "industrial",
+        "learning-v1",
+        "lock-v1"
+      ]
+    },
+    "capability-v1": {
+      "kind": "profile",
+      "title": "能力发现与组合 · Capability 1",
+      "document": "profiles/runtime/capability-v1.md",
+      "assets": [
+        "profiles/runtime/capability-v1-cases.json",
+        "profiles/runtime/capability-v1-optical-ports.json",
+        "profiles/runtime/capability-v1.json"
+      ],
+      "checks": [
+        "checks/test_capability.py"
+      ],
+      "related": [
+        "capability-set-v1",
+        "industrial",
+        "joint",
+        "learning-v1",
+        "lock-v1",
+        "membership-v1",
+        "spec",
+        "use-v1"
+      ]
+    },
+    "co-simulation": {
+      "kind": "research",
+      "title": "一步跨过栏杆，下一步能否走稳",
+      "document": "research/co-simulation.md",
+      "assets": [],
+      "checks": [],
+      "related": [
+        "abstraction-v1",
+        "comparison-v1",
+        "discrimination",
+        "program-sources",
+        "programs",
+        "references",
+        "sampling-v1",
+        "transition-v1",
+        "use-v2"
+      ]
+    },
+    "collective-v1": {
+      "kind": "profile",
+      "title": "个体与集合学习 Collective 1",
+      "document": "profiles/learning/collective-v1.md",
+      "assets": [
+        "profiles/learning/collective-v1-cases.json",
+        "profiles/learning/collective-v1.json"
+      ],
+      "checks": [
+        "checks/test_collective.py"
+      ],
+      "related": [
+        "capability-set-v1",
+        "identification-v1",
+        "industrial",
+        "learning-v1",
+        "lock-v1",
+        "sharing"
+      ]
+    },
+    "comparison-v1": {
+      "kind": "profile",
+      "title": "行为迭代的配对复核 Comparison 1",
+      "document": "profiles/learning/comparison-v1.md",
+      "assets": [
+        "profiles/learning/comparison-v1.json"
+      ],
+      "checks": [
+        "checks/test_comparison.py"
+      ],
+      "related": [
+        "capability-set-v1",
+        "collective-v1",
+        "coverage",
+        "industrial",
+        "learning-v1",
+        "lock-v1",
+        "programs"
+      ]
+    },
+    "component-v1": {
+      "kind": "profile",
+      "title": "组件生命周期 · Component 1",
+      "document": "profiles/runtime/component-v1.md",
+      "assets": [
+        "profiles/runtime/component-v1-cases.json"
+      ],
+      "checks": [
+        "checks/test_component.py"
+      ],
+      "related": [
+        "capability-v1",
+        "extensions",
+        "membership-v1",
+        "use-v1",
+        "use-v2"
+      ]
+    },
+    "coverage": {
+      "kind": "example",
+      "title": "何时已有达标方案，哪些分支值得保留",
+      "document": "examples/learning/coverage.md",
+      "assets": [],
+      "checks": [
+        "checks/test_coverage.py"
+      ],
+      "related": [
+        "branches",
+        "capability-set-v1",
+        "capability-v1",
+        "comparison-v1",
+        "forecast-v1",
+        "industrial",
+        "learning-v1",
+        "lock-v1",
+        "references",
+        "self-model",
+        "transition-v1",
+        "use-v2"
+      ]
+    },
+    "dimensions": {
+      "kind": "base",
+      "title": "从能力推导规模",
+      "document": "base/dimensions.md",
+      "assets": [
+        "base/dimensions.json"
+      ],
+      "checks": [
+        "checks/test_dimensions.py"
+      ],
+      "related": [
+        "lock-v1",
+        "spec",
+        "transport"
+      ]
+    },
+    "discrimination": {
+      "kind": "example",
+      "title": "怎样判断还缺什么信息",
+      "document": "examples/decisions/discrimination.md",
+      "assets": [],
+      "checks": [
+        "checks/test_discrimination.py"
+      ],
+      "related": [
+        "learning-v1",
+        "peer",
+        "recovery-evidence",
+        "residual-v1",
+        "sampling-v1",
+        "self-model",
+        "use-v2"
+      ]
+    },
+    "exchange": {
+      "kind": "example",
+      "title": "练习中的成果交换",
+      "document": "examples/learning/exchange.md",
+      "assets": [],
+      "checks": [
+        "checks/test_exchange.py"
+      ],
+      "related": [
+        "branches",
+        "collective-v1",
+        "comparison-v1",
+        "learning-v1",
+        "lock-v1"
+      ]
+    },
+    "extensions": {
+      "kind": "guide",
+      "title": "如何独立实现织翎扩展",
+      "document": "guides/extensions.md",
+      "assets": [
+        "guides/extensions-ports.json"
+      ],
+      "checks": [
+        "checks/test_lifecycle.py"
+      ],
+      "related": [
+        "capability-v1",
+        "component-v1",
+        "flow",
+        "membership-v1",
+        "peer",
+        "transport",
+        "use-v1",
+        "use-v2"
+      ]
+    },
+    "flow": {
+      "kind": "guide",
+      "title": "织翎的信息流与控制权",
+      "document": "guides/flow.md",
+      "assets": [],
+      "checks": [
+        "checks/test_flow.py"
+      ],
+      "related": [
+        "assistance",
+        "authoring-v1",
+        "capability-v1",
+        "collective-v1",
+        "comparison-v1",
+        "component-v1",
+        "dimensions",
+        "extensions",
+        "forecast-v1",
+        "industrial",
+        "inquiry",
+        "interaction",
+        "learning-v1",
+        "lock-v1",
+        "membership-v1",
+        "peer",
+        "programs",
+        "recovery-v1",
+        "residual-v1",
+        "routine",
+        "sampling-v1",
+        "scope-v1",
+        "spec",
+        "transition-v1",
+        "transport",
+        "use-v1",
+        "use-v2",
+        "visibility"
+      ]
+    },
+    "forecast-v1": {
+      "kind": "profile",
+      "title": "脑内推演 Forecast 1",
+      "document": "profiles/planning/forecast-v1.md",
+      "assets": [
+        "profiles/planning/forecast-v1-cases.json",
+        "profiles/planning/forecast-v1.json"
+      ],
+      "checks": [
+        "checks/test_forecast.py"
+      ],
+      "related": [
+        "abstraction-v1",
+        "coverage",
+        "learning-v1",
+        "lock-v1",
+        "methods",
+        "residual-v1",
+        "scope-v1",
+        "spec"
+      ]
+    },
+    "formal": {
+      "kind": "formal",
+      "title": "织翎 0.2 的数学语义与可机检性质",
+      "document": "FORMAL.md",
+      "assets": [],
+      "checks": [
+        "formal/check.py",
+        "formal/mutations.py"
+      ],
+      "related": [
+        "spec"
+      ]
+    },
+    "getting-started": {
+      "kind": "guide",
+      "title": "用四条轨迹读懂织翎协议",
+      "document": "guides/getting-started.md",
+      "assets": [],
+      "checks": [
+        "checks/test_reference.py"
+      ],
+      "related": [
+        "capability-v1",
+        "comparison-v1",
+        "component-v1",
+        "forecast-v1",
+        "learning-v1",
+        "lock-v1",
+        "membership-v1",
+        "scope-v1",
+        "spec",
+        "transition-v1",
+        "use-v2"
+      ]
+    },
+    "identification-v1": {
+      "kind": "profile",
+      "title": "技能参数的本机辨识 · Identification 1",
+      "document": "profiles/learning/identification-v1.md",
+      "assets": [
+        "profiles/learning/identification-v1-cases.json",
+        "profiles/learning/identification-v1.json"
+      ],
+      "checks": [
+        "checks/test_identification.py"
+      ],
+      "related": [
+        "adaptation",
+        "authoring-v1",
+        "branches",
+        "collective-v1",
+        "industrial",
+        "learning-v1",
+        "lock-v1",
+        "programs",
+        "use-v2"
+      ]
+    },
+    "industrial": {
+      "kind": "guide",
+      "title": "工业 AGV 的稳定执行与能力审核",
+      "document": "guides/industrial.md",
+      "assets": [],
+      "checks": [],
+      "related": [
+        "collective-v1",
+        "learning-v1",
+        "lock-v1",
+        "spec"
+      ]
+    },
+    "inquiry": {
+      "kind": "example",
+      "title": "多资源共同询问与公平性",
+      "document": "examples/cooperation/inquiry.md",
+      "assets": [
+        "examples/cooperation/inquiry-example.json",
+        "examples/cooperation/inquiry-station.json"
+      ],
+      "checks": [
+        "checks/test_inquiry.py"
+      ],
+      "related": [
+        "assistance",
+        "capability-v1",
+        "flow",
+        "joint",
+        "lock-v1",
+        "membership-v1",
+        "peer",
+        "use-v1"
+      ]
+    },
+    "interaction": {
+      "kind": "guide",
+      "title": "可选的人机交互",
+      "document": "guides/interaction.md",
+      "assets": [],
+      "checks": [],
+      "related": [
+        "abstraction-v1",
+        "comparison-v1",
+        "flow",
+        "forecast-v1",
+        "industrial",
+        "learning-v1",
+        "membership-v1",
+        "sampling-v1",
+        "scope-v1",
+        "spec",
+        "transition-v1",
+        "use-v2"
+      ]
+    },
+    "joint": {
+      "kind": "example",
+      "title": "联合触发与逐项退出 · 跨协议接入复核",
+      "document": "examples/cooperation/joint.md",
+      "assets": [
+        "examples/cooperation/joint-ports.json"
+      ],
+      "checks": [
+        "checks/test_flow.py"
+      ],
+      "related": [
+        "capability-v1",
+        "flow",
+        "membership-v1",
+        "use-v1",
+        "use-v2"
+      ]
+    },
+    "learning-v1": {
+      "kind": "profile",
+      "title": "学习记录 Learning 1",
+      "document": "profiles/learning/learning-v1.md",
+      "assets": [
+        "profiles/learning/learning-v1-cases.json",
+        "profiles/learning/learning-v1.json"
+      ],
+      "checks": [
+        "checks/test_learning.py"
+      ],
+      "related": [
+        "authoring-v1",
+        "branches",
+        "capability-set-v1",
+        "collective-v1",
+        "comparison-v1",
+        "forecast-v1",
+        "industrial",
+        "lock-v1",
+        "programs",
+        "scope-v1",
+        "sharing"
+      ]
+    },
+    "lock-v1": {
+      "kind": "profile",
+      "title": "版本锁 Lock 1",
+      "document": "profiles/runtime/lock-v1.md",
+      "assets": [
+        "profiles/runtime/lock-v1-cases.json",
+        "profiles/runtime/lock-v1.json"
+      ],
+      "checks": [
+        "checks/test_lock.py"
+      ],
+      "related": [
+        "collective-v1",
+        "industrial",
+        "learning-v1",
+        "scope-v1",
+        "spec",
+        "transport"
+      ]
+    },
+    "membership-v1": {
+      "kind": "profile",
+      "title": "成员热插拔 · Membership 1",
+      "document": "profiles/runtime/membership-v1.md",
+      "assets": [
+        "profiles/runtime/membership-v1-cases.json",
+        "profiles/runtime/membership-v1.json"
+      ],
+      "checks": [
+        "checks/test_lifecycle.py"
+      ],
+      "related": [
+        "capability-v1",
+        "component-v1",
+        "industrial",
+        "joint",
+        "lock-v1",
+        "spec",
+        "use-v1"
+      ]
+    },
+    "methods": {
+      "kind": "example",
+      "title": "为问题选择推演方法",
+      "document": "examples/decisions/methods.md",
+      "assets": [],
+      "checks": [],
+      "related": [
+        "abstraction-v1",
+        "authoring-v1",
+        "forecast-v1",
+        "learning-v1",
+        "programs",
+        "residual-v1"
+      ]
+    },
+    "peer": {
+      "kind": "example",
+      "title": "只读同伴观测 · 两个相似工位",
+      "document": "examples/cooperation/peer.md",
+      "assets": [
+        "examples/cooperation/peer-dependencies.json",
+        "examples/cooperation/peer-example.json",
+        "examples/cooperation/peer-ports.json"
+      ],
+      "checks": [
+        "checks/test_peer.py"
+      ],
+      "related": [
+        "assistance",
+        "capability-v1",
+        "flow",
+        "joint",
+        "lock-v1",
+        "membership-v1",
+        "scope-v1",
+        "spec",
+        "use-v1",
+        "use-v2",
+        "visibility"
+      ]
+    },
+    "program-sources": {
+      "kind": "research",
+      "title": "可执行策略与代码演进的研究资料",
+      "document": "research/program-sources.md",
+      "assets": [],
+      "checks": [],
+      "related": [
+        "co-simulation",
+        "flow",
+        "programs",
+        "references",
+        "routine"
+      ]
+    },
+    "programs": {
+      "kind": "guide",
+      "title": "用代码演进技能 · Everything as Code",
+      "document": "guides/programs.md",
+      "assets": [],
+      "checks": [],
+      "related": [
+        "authoring-v1",
+        "capability-set-v1",
+        "collective-v1",
+        "comparison-v1",
+        "coverage",
+        "flow",
+        "identification-v1",
+        "industrial",
+        "learning-v1",
+        "lock-v1",
+        "methods",
+        "program-sources",
+        "recovery-v1",
+        "references",
+        "routine",
+        "scope-v1",
+        "spec",
+        "use-v1"
+      ]
+    },
+    "recovery-evidence": {
+      "kind": "example",
+      "title": "失手后，需要什么证据才能再尝试",
+      "document": "examples/decisions/recovery-evidence.md",
+      "assets": [],
+      "checks": [],
+      "related": [
+        "discrimination",
+        "identification-v1",
+        "methods",
+        "recovery-v1",
+        "sampling-v1"
+      ]
+    },
+    "recovery-v1": {
+      "kind": "profile",
+      "title": "从当前状态补救原任务 · Recovery 1",
+      "document": "profiles/execution/recovery-v1.md",
+      "assets": [
+        "profiles/execution/recovery-v1-cases.json"
+      ],
+      "checks": [
+        "checks/test_recovery.py"
+      ],
+      "related": [
+        "adaptation",
+        "industrial",
+        "learning-v1",
+        "lock-v1",
+        "programs",
+        "recovery-evidence",
+        "routine",
+        "scope-v1",
+        "transition-v1",
+        "use-v2"
+      ]
+    },
+    "references": {
+      "kind": "research",
+      "title": "织翎协议的参考文献与设计对照",
+      "document": "research/references.md",
+      "assets": [],
+      "checks": [
+        "checks/test_references.py"
+      ],
+      "related": [
+        "abstraction-v1",
+        "achievement",
+        "adaptation",
+        "branches",
+        "co-simulation",
+        "comparison-v1",
+        "coverage",
+        "discrimination",
+        "forecast-v1",
+        "identification-v1",
+        "program-sources",
+        "programs",
+        "scope-v1",
+        "self-model",
+        "sharing",
+        "spec",
+        "use-v2"
+      ]
+    },
+    "residual-v1": {
+      "kind": "profile",
+      "title": "动作预测与实测核对 Residual 1",
+      "document": "profiles/execution/residual-v1.md",
+      "assets": [
+        "profiles/execution/residual-v1-cases.json",
+        "profiles/execution/residual-v1.json"
+      ],
+      "checks": [
+        "checks/test_residual.py"
+      ],
+      "related": [
+        "abstraction-v1",
+        "forecast-v1",
+        "learning-v1",
+        "lock-v1",
+        "sampling-v1",
+        "scope-v1",
+        "spec",
+        "transition-v1"
+      ]
+    },
+    "routine": {
+      "kind": "example",
+      "title": "用规则组合基本动作 · Routine 1",
+      "document": "examples/decisions/routine.md",
+      "assets": [
+        "examples/decisions/routine-example.json"
+      ],
+      "checks": [
+        "checks/test_routine.py"
+      ],
+      "related": [
+        "authoring-v1",
+        "flow",
+        "learning-v1",
+        "lock-v1",
+        "peer",
+        "programs",
+        "recovery-v1",
+        "scope-v1",
+        "spec",
+        "use-v1"
+      ]
+    },
+    "sampling-v1": {
+      "kind": "profile",
+      "title": "按需观测 Sampling 1",
+      "document": "profiles/execution/sampling-v1.md",
+      "assets": [
+        "profiles/execution/sampling-v1-cases.json",
+        "profiles/execution/sampling-v1.json"
+      ],
+      "checks": [
+        "checks/test_sampling.py"
+      ],
+      "related": [
+        "dimensions",
+        "discrimination",
+        "industrial",
+        "learning-v1",
+        "lock-v1",
+        "recovery-evidence",
+        "scope-v1",
+        "spec"
+      ]
+    },
+    "scope-v1": {
+      "kind": "profile",
+      "title": "来源约束 Scope 1",
+      "document": "profiles/runtime/scope-v1.md",
+      "assets": [
+        "profiles/runtime/scope-v1-cases.json",
+        "profiles/runtime/scope-v1.json"
+      ],
+      "checks": [
+        "checks/test_conformance.py"
+      ],
+      "related": [
+        "forecast-v1",
+        "lock-v1",
+        "references",
+        "spec",
+        "transport"
+      ]
+    },
+    "self-model": {
+      "kind": "example",
+      "title": "自我模型如何判断还缺什么",
+      "document": "examples/decisions/self-model.md",
+      "assets": [],
+      "checks": [
+        "checks/test_self_model.py"
+      ],
+      "related": [
+        "assistance",
+        "branches",
+        "capability-v1",
+        "coverage",
+        "discrimination",
+        "use-v2"
+      ]
+    },
+    "sharing": {
+      "kind": "example",
+      "title": "集群怎样共享经验",
+      "document": "examples/learning/sharing.md",
+      "assets": [],
+      "checks": [],
+      "related": [
+        "adaptation",
+        "authoring-v1",
+        "capability-set-v1",
+        "capability-v1",
+        "collective-v1",
+        "flow",
+        "industrial",
+        "learning-v1",
+        "lock-v1",
+        "membership-v1",
+        "peer"
+      ]
+    },
+    "spec": {
+      "kind": "base",
+      "title": "织翎 0.2 · 有界委托与执行",
+      "document": "SPEC.md",
+      "assets": [
+        "base/suite.json",
+        "base/wire.json"
+      ],
+      "checks": [
+        "checks/test_conformance.py"
+      ],
+      "related": [
+        "capability-v1",
+        "collective-v1",
+        "component-v1",
+        "coverage",
+        "dimensions",
+        "flow",
+        "formal",
+        "industrial",
+        "learning-v1",
+        "membership-v1",
+        "references",
+        "residual-v1",
+        "sampling-v1",
+        "transition-v1",
+        "use-v1",
+        "use-v2"
+      ]
+    },
+    "transition-v1": {
+      "kind": "profile",
+      "title": "连续控制与技能切换 Transition 1",
+      "document": "profiles/execution/transition-v1.md",
+      "assets": [
+        "profiles/execution/transition-v1-cases.json",
+        "profiles/execution/transition-v1.json"
+      ],
+      "checks": [
+        "checks/test_transition.py"
+      ],
+      "related": [
+        "dimensions",
+        "forecast-v1",
+        "lock-v1",
+        "scope-v1",
+        "spec"
+      ]
+    },
+    "transport": {
+      "kind": "guide",
+      "title": "通信边界与替换判据",
+      "document": "guides/transport.md",
+      "assets": [],
+      "checks": [],
+      "related": [
+        "flow",
+        "lock-v1",
+        "membership-v1",
+        "scope-v1",
+        "spec",
+        "use-v1",
+        "use-v2"
+      ]
+    },
+    "use-v1": {
+      "kind": "profile",
+      "title": "首次写入与持续监督 · Use 1",
+      "document": "profiles/execution/use-v1.md",
+      "assets": [
+        "profiles/execution/use-v1-cases.json",
+        "profiles/execution/use-v1.json"
+      ],
+      "checks": [
+        "checks/test_lifecycle.py"
+      ],
+      "related": [
+        "capability-v1",
+        "joint",
+        "lock-v1",
+        "membership-v1",
+        "residual-v1",
+        "scope-v1",
+        "spec",
+        "transport",
+        "use-v2"
+      ]
+    },
+    "use-v2": {
+      "kind": "profile",
+      "title": "使用前的连续证据与保护 · Use 2",
+      "document": "profiles/execution/use-v2.md",
+      "assets": [
+        "profiles/execution/use-v2-cases.json",
+        "profiles/execution/use-v2.json"
+      ],
+      "checks": [
+        "checks/test_use2.py"
+      ],
+      "related": [
+        "capability-v1",
+        "flow",
+        "lock-v1",
+        "membership-v1",
+        "spec",
+        "use-v1",
+        "visibility"
+      ]
+    },
+    "visibility": {
+      "kind": "example",
+      "title": "帮对方重新看见",
+      "document": "examples/cooperation/visibility.md",
+      "assets": [
+        "examples/cooperation/visibility-example.json",
+        "examples/cooperation/visibility-starts.json",
+        "examples/cooperation/visibility-view.json"
+      ],
+      "checks": [
+        "checks/test_visibility.py"
+      ],
+      "related": [
+        "branches",
+        "capability-v1",
+        "flow",
+        "lock-v1",
+        "membership-v1",
+        "spec",
+        "use-v1",
+        "use-v2"
+      ]
+    }
+  }
+}

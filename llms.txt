@@ -5,10 +5,12 @@
 ## Read first
 
 - [Agent guide](AGENTS.md): Commands, scope and contribution checks.
-- [Walkthrough](GETTING_STARTED.md): A successful action, interruption, revocation and missing proof.
+- [Naming and development](CONTRIBUTING.md): File ownership, stable topic IDs, version rules and migration.
+- [Topic directory](reference/topics.json): Resolve one subject with `python3 -B reference.py --topic use-v2`.
+- [Walkthrough](guides/getting-started.md): A successful action, interruption, revocation and missing proof.
 - [Specification](SPEC.md): Normative state and timing rules.
 - [Formal semantics](FORMAL.md): Control and evidence projections, theorems, assumptions and counterexamples.
-- [Flow](FLOW.md): Roles, final writer and independent evidence.
+- [Flow](guides/flow.md): Roles, final writer and independent evidence.
 
 ## Base trace tools
 
@@ -21,8 +23,10 @@
 
 ## Optional
 
-- [Profiles](README.md): Extension index and support boundaries.
-- [Scope](SCOPE.md): Keep simulation, physical measurements and replay separate.
-- [Device use](USE2.md): Freshness, continuous evidence and protection.
-- [Transport](TRANSPORT.md): Transport replacement and equivalence.
+- [Profiles](profiles/README.md): Versioned extensions by responsibility.
+- [Examples](examples/README.md): Application-specific compositions.
+- [Checks](checks/README.md): Independent readers and local tests.
+- [Scope](profiles/runtime/scope-v1.md): Keep simulation, physical measurements and replay separate.
+- [Device use](profiles/execution/use-v2.md): Freshness, continuous evidence and protection.
+- [Transport](guides/transport.md): Transport replacement and equivalence.
 - [Roadmap](ROADMAP.md): Planned work and change review.
