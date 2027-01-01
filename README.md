@@ -49,6 +49,8 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [取证与判别](DISCRIMINATION.md)给出采样与补救的接入例。分别核对可见历史、取证路径、观测能否区分不同决策、失去后续路径时的保护与退出。
 
+[自我模型与能力边界](SELF-MODEL.md)比较多个方案。先找所有情形下都可用的同一方案，再看哪些分歧能靠观测解决，哪些需要补算、改方案或求助。[独立算例](test_self_model.py)覆盖观测重叠、任务精度变化、求解缺证和范围内排除。
+
 [连续控制与技能切换 Transition 1](TRANSITION.md)在同一委托内检查继续反馈、切换候选和恢复余量。独立咨询不改变基础求助与写入规则。`python3 -B conformance.py --transition --list` 可查看跨拍案例。
 
 [内部推演 Forecast 1](FORECAST.md)允许将解析模型、仿真器和世界模型用于决策前比较或中途复核。每条分支只产生预测。用 `python3 -B conformance.py --forecast --list` 查看推演检查案例。
