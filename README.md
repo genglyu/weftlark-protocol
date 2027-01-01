@@ -71,6 +71,8 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [构型切换与分支演进](BRANCHES.md)用腕部相机和快拆夹爪区分可共享程序、本地参数及当前遮挡。另给出按任务选择下一轮练习候选的示例。用 `python3 -B test_branches.py -- /path/to/reader` 核对单批与多轮输入。
 
+[练习中的成果交换](EXCHANGE.md)区分各自练习、继续交流和带着共同练习的成果断开通信。用 `python3 -B test_exchange.py -- /path/to/reader` 核对来源、收件及继承的预算。
+
 [从当前状态补救原任务 Recovery 1](RECOVERY.md)保留原目标、全程约束和剩余预算。一次尝试失败后，依据新现场选择新计划或已核准的补救流程。[证据选择示例](RECOVERY-EVIDENCE.md)说明何时值得再测，何时需要事前记录。用 `python3 -B test_recovery.py -- /path/to/reader` 核对[跨尝试回放](recovery-cases.json)。
 
 [个体与集合学习 Collective 1](COLLECTIVE.md) 规定同构复用、镜像适配、多来源合并及成员组合的独立复测。用 `python3 -B conformance.py --collective --list` 查看案例。[工业 AGV 应用约束](INDUSTRIAL.md)规定默认使用确定性行为树，迭代能力需经独立人工审核后才能使用。
