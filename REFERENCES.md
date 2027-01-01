@@ -2,11 +2,11 @@
 
 [协议入口](README.md) · [行为规范 0.2](SPEC.md) · [来源约束 Scope 1](SCOPE.md)
 
-2026-12-30 新增独立的[可执行策略与代码演进资料](PROGRAM_SOURCES.md)，覆盖转笔案例、程序合成、LLM 工具制作和确定性验证。下文保留此前的控制与协作对照。
+**0.2 阅读路径**　从[达标、分支覆盖与事前选择](#coverage)看何时可以停止搜索、保留多种方案有什么用。从[代码搜索与泛化](#generalization)区分可表达的方案、搜索方法和实际保留的程序。另见[转笔、程序合成、LLM 工具制作和确定性验证](PROGRAM_SOURCES.md)。
 
 **先看一个区别。** 技能请求停止，设备确认收到，随后观测到机构停稳。三件事可能发生在三个时刻。任务也可能尚未达标。阅读各协议时，先问它回答的是哪一个问题，再看哪个角色能给出相应的证据。
 
-这是一份资料性对照，核阅于 2026-12-29。基线为 0.1 和可选的 Scope 1。早期提交没有逐项记录设计来源，以下条目记录本次实际核阅的先例与可借鉴之处。文中没有追溯性地声称依赖某个项目、实现其接口或通过其认证。符合性依据仍是本仓的规范、字段和案例。
+第 1–23 项按 2026-12-29 的 0.1 与 Scope 1 基线核阅，第 24 项起按 2027-01-01 的 0.2 可选接入例补充。早期提交没有逐项记录设计来源。列出的先例供对照，不表示依赖某个项目、实现其接口或通过其认证。符合性依据仍是本仓的规范、字段和案例。
 
 | 要解决的问题 | 相关工作 | 本仓的核对入口 |
 | --- | --- | --- |
@@ -16,6 +16,8 @@
 | 已收到、已退出和已达标分别由谁证明 | [完成与证据](#c4) | 规范 §6 · `C4-01`、`C4-03`、`C4-04` |
 | 仿真真值、预测、回放能否作为本次测量 | [来源与运行隔离](#scope) | Scope 1 · `S-04` 至 `S-06` |
 | 如何在不同实现间重复同一次检验 | [编码与实现工具](#tools) | 规范 §7 · `W-01`、`W-06` |
+| 达标后还要不要继续搜，换工况会丢掉哪些办法 | [达标与覆盖](#coverage) | [选择与复测](COVERAGE.md) · [删去兼顾两端的方案](test_coverage.py) |
+| 程序变短、搜索空间变大，各能说明什么 | [代码搜索与泛化](#generalization) | [程序演进](PROGRAMS.md) · [已知反例与未见条件](COMPARISON.md) |
 
 <a id="c1"></a>
 
@@ -80,6 +82,43 @@
 
 22. Rysana. FTLC 0.5.4，[Agent 编译与结构化诊断](https://github.com/rysana-os/ftlc/blob/7773ef165f5602d729ad668c44235d5949c898c5/docs/agents.md)、[构建期数据检查](https://github.com/rysana-os/ftlc/blob/7773ef165f5602d729ad668c44235d5949c898c5/plugins/data/example.cpp)与[量纲示例](https://github.com/rysana-os/ftlc/blob/7773ef165f5602d729ad668c44235d5949c898c5/plugins/si/example.cpp)。建议在本地修改技能时缩短编译反馈，将静态单位和常量错误定位到声明位置。插件属于独立实验，能力匹配、时限、撤销与测量检查仍须在运行时执行。
 23. Anomaly. Blood，提交 [9ead517d](https://github.com/anomalyco/blood/tree/9ead517d7f63b5e1d267e46b50eb316628a2579b/pkg/verify)。参考[显式服务依赖](https://github.com/anomalyco/blood/blob/9ead517d7f63b5e1d267e46b50eb316628a2579b/docs/guide/effects.md)、[逐步符合性检查](https://github.com/anomalyco/blood/blob/9ead517d7f63b5e1d267e46b50eb316628a2579b/pkg/verify/conform.blood)和[差分测试](https://github.com/anomalyco/blood/blob/9ead517d7f63b5e1d267e46b50eb316628a2579b/pkg/verify/compare.blood)。适合把时钟与设备作为可替换输入，在相同事件序列上逐步比较状态和写入。有分歧时保留失败类别并缩短反例。随机抽样通过只代表抽到的轨迹，不能写成对所有交错的证明。
+
+<a id="coverage"></a>
+
+## 达标、分支覆盖与事前选择
+
+### 当前任务的停止条件
+
+24. Herbert A. Simon，[Rational Decision-Making in Business Organizations](https://www.nobelprize.org/uploads/2018/06/simon-lecture.pdf#page=14)，1978 年诺贝尔纪念讲座，印刷页 356–357。有限理性下可以设定满意水平，找到满足它的选项便结束搜索。对应[达标条件](COVERAGE.md)中的停止原因。搜索者无权自行放宽任务约定的硬限制。
+25. Steven M. LaValle，*Planning Algorithms*，2006，[第 1 章 A criterion](https://www.lavalle.pl/planning/node25.html) 和[第 11 章 Sensors and Information Spaces](https://lavalle.pl/planning/book.pdf#page=288)。先说明怎样算到达目标，再决定是否优化。感知有限时，选法依据可取得的信息。[自我模型](SELF-MODEL.md)据此检查同一方案能否覆盖仍可能的情形。
+26. Likhachev、Gordon 与 Thrun，[ARA*](https://papers.nips.cc/paper_files/paper/2003/hash/ee8fe9093fbbb687bef15a38facc44d2-Abstract.html)，NIPS 2003。随着时间增加复用搜索工作、逐步收紧解的次优界。可在[推演](FORECAST.md)中保存已有方案，另列改进预算。算法在其假设下的解质量界不能保证设备响应时间或闭环效果。
+
+### 练习中为什么保留多种做法
+
+27. Lehman 与 Stanley，[Abandoning Objectives: Evolution Through the Search for Novelty Alone](https://pubmed.ncbi.nlm.nih.gov/20868264/)，*Evolutionary Computation* 19(2)，2011。文中的迷宫与双足行走实例表明，沿表面目标改进可能把搜索引向死路。可单列探索名额，行为新颖本身不能通过任务验收。
+28. Mouret 与 Clune，[Illuminating Search Spaces by Mapping Elites](https://arxiv.org/abs/1504.04909)，2015。MAP-Elites 按选定的行为描述维度保存不同类型的高质量解。可启发[分支演进](BRANCHES.md)按工况保存互补方法。行为描述和接收方的任务分组可能不同，格子填满也不能推出工况已覆盖。
+29. Pierrot 等，[Multi-Objective Quality Diversity Optimization](https://arxiv.org/abs/2202.03057v2)，2022。将每格一份优胜解扩展到每格一组帕累托解。适合作为分工况后再比较速度、耗能等代价的对照。现有分支样例只计算给定批次内的前沿，未实现整套进化算法。
+30. Cully、Clune、Tarapore 与 Mouret，[Robots That Can Adapt Like Animals](https://arxiv.org/abs/1407.3501v4)，*Nature* 521，2015。用事先构建的行为集合引导受损后试验。对应[接收方适用性](ADAPTATION.md)与[参数辨识](IDENTIFICATION.md)。原构型积累的经验适合生成候选，换装后仍须核实新的身体、反馈和可承受的试验。
+
+### 事后看见好解，事前能否选到
+
+31. John R. Rice，[The Algorithm Selection Problem](https://www.sciencedirect.com/science/article/pii/S0065245808605203)，*Advances in Computers* 15，1976，65–118。区分实例、特征、算法及性能判据。候选不变，选择器也能独立迭代。若选择依据只有事后可见，必须另找可及时获得的特征。
+32. Bischl 等，[ASlib](https://arxiv.org/abs/1506.02465v3)，*Artificial Intelligence* 237，2016，41–58，参见[互补求解器及特征开销](https://ada.liacs.leidenuniv.nl/papers/BisEtAl16.pdf#page=7)。单一方法与逐例理想选择可有较大差距。[覆盖算例](COVERAGE.md)另加按可见信息分组的单选上界，并保留切换、失败和未知。两套记录不能直接互读。
+33. Sakcak、Weinstein 与 LaValle，[The Limits of Learning and Planning](https://arxiv.org/abs/2212.00523)，2022 预印本。用信息状态上的转移系统研究给定感知、记忆和任务时需要哪些信息。对应[取证与判别](DISCRIMINATION.md)。本例只检验一个选择时刻的有限表，不声称已经找出多步任务所需的最小记忆。
+
+按事前资格筛列、沿用当前合格方案、复算整个拟留子集，以及把结果分成固定选法、同组单选上界和逐案并集，是本仓为便于复核而选的计算约定。
+
+<a id="generalization"></a>
+
+## 代码搜索与泛化
+
+34. [AXIOMATA FS06 · 双重下降](https://axiomata.cc/fs06/)，v6.1，讲稿第 2–6 幕。演示用 12 个带噪样本和随机傅里叶特征观察插值附近的测试误差。它提供了一个可改变表示和求解方法的教学例子，未检验机器人策略的迁移。
+35. Belkin 等，[Reconciling Modern Machine Learning Practice and the Bias-Variance Trade-Off](https://arxiv.org/abs/1812.11118v2)，2019。展示模型复杂度跨过插值阈值后测试误差再次下降的现象。不能从一次拟合零误差或参数数量直接推出新条件表现。
+36. Mei 与 Montanari，[The Generalization Error of Random Features Regression](https://arxiv.org/abs/1908.05355v5)，2020 预印本修订版。在特定分布和比例渐近条件下研究随机特征岭回归。有限的教学例、任意程序语法和真实闭环控制都不能直接套用其渐近结论。
+37. Padhi、Millstein、Nori 与 Sharma，[Overfitting in Synthesis](https://arxiv.org/abs/1905.07457v3)，2019。研究语法引导的程序合成中，表达力与有限反例上过拟合的关系。对应[行为复核](COMPARISON.md)保留已暴露反例并另取未见条件。程序搜索与随机特征回归有不同的假设和评价对象。
+38. Ellis 等，[DreamCoder](https://arxiv.org/abs/2006.08381)，2020 预印本。从已解任务抽取可复用的程序抽象，并学习如何引导后续搜索。对应[跨主体共享](SHARING.md)中可传授的求解方法。短程序可能借用了庞大的库，复核应覆盖实际依赖、局部参数和在线开销。
+
+**对 Everything as Code 的启发。** 分别留存作者能调用的程序库与搜索预算、选法、最终制品，以及未参与选择的测试结果。代码短、可复放、对新条件可靠是三项独立主张。以上文献没有给出“搜索空间越大，导出的程序越能泛化”的通则。
 
 ## 如何复核与维护
 

@@ -73,6 +73,8 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [构型切换与分支演进](BRANCHES.md)用腕部相机和快拆夹爪区分可共享程序、本地参数及当前遮挡。另给出按任务选择下一轮练习候选的示例。用 `python3 -B test_branches.py -- /path/to/reader` 核对单批与多轮输入。
 
+[按任务达标与保留互补方案](COVERAGE.md)约定何时可以结束搜索，怎样核对缩减分支后的实际损失。用 `python3 -B test_coverage.py --emit` 导出逐案都有解、事前却无法同时兼顾的反例。参见[有限理性、质量多样性与算法选择](REFERENCES.md#coverage)和[代码搜索与泛化](REFERENCES.md#generalization)。
+
 [练习中的成果交换](EXCHANGE.md)区分各自练习、继续交流和带着共同练习的成果断开通信。用 `python3 -B test_exchange.py -- /path/to/reader` 核对来源、收件及继承的预算。
 
 [从当前状态补救原任务 Recovery 1](RECOVERY.md)保留原目标、全程约束和剩余预算。一次尝试失败后，依据新现场选择新计划或已核准的补救流程。[证据选择示例](RECOVERY-EVIDENCE.md)说明何时值得再测，何时需要事前记录。用 `python3 -B test_recovery.py -- /path/to/reader` 核对[跨尝试回放](recovery-cases.json)。
