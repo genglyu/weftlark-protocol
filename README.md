@@ -59,6 +59,8 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [集群怎样共享经验](SHARING.md)从代为观察、代做、传授技能讲到传递设计方法和共同练习。目录示例复用已有来源记录，说明怎样按需取件、发现分歧和比较接收方的学习成本。
 
+[接收方怎样核对适用性](ADAPTATION.md)给出能力范围、工况、参数和推演差异的接入例，区分补测、拟合、高层复核与当前动作的保护。
+
 [个体与集合学习 Collective 1](COLLECTIVE.md) 规定同构复用、镜像适配、多来源合并及成员组合的独立复测。用 `python3 -B conformance.py --collective --list` 查看案例。[工业 AGV 应用约束](INDUSTRIAL.md)规定默认使用确定性行为树，迭代能力需经独立人工审核后才能使用。
 
 此仓库只发布规范及符合性材料。[官方推荐框架](https://github.com/genglyu/weftlark-framework)是一个使用方。其他实现可以独立读取本仓库，不需要安装官方框架。两个私有仓库分别控制读取权限。

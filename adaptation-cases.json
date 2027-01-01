@@ -1,0 +1,65 @@
+{
+  "snapshot": {
+    "origin": "0101010101010101010101010101010101010101010101010101010101010101",
+    "parent": "0202020202020202020202020202020202020202020202020202020202020202",
+    "context": "0303030303030303030303030303030303030303030303030303030303030303",
+    "epoch": "0404040404040404040404040404040404040404040404040404040404040404",
+    "mapping": "0505050505050505050505050505050505050505050505050505050505050505",
+    "evidence": "0606060606060606060606060606060606060606060606060606060606060606",
+    "rules": {
+      "speed": [
+        "capacity",
+        25,
+        180
+      ],
+      "load": [
+        "domain",
+        0,
+        20
+      ],
+      "k": [
+        "fit",
+        380,
+        420,
+        330,
+        470
+      ]
+    },
+    "facts": {
+      "speed": [
+        20,
+        200
+      ],
+      "load": [
+        9,
+        11
+      ],
+      "k": [
+        431,
+        439
+      ]
+    },
+    "rehearsal": "pass",
+    "trial": "pass"
+  },
+  "cases": [
+    {"name":"local_fit","patch":{},"expected":"fit"},
+    {"name":"at_edges","patch":{"facts":{"speed":[25,180],"load":[0,20],"k":[380,420]}},"expected":"compare"},
+    {"name":"too_slow","patch":{"facts":{"speed":[20,150]}},"expected":"refuse"},
+    {"name":"cannot_slow","patch":{"facts":{"speed":[26,220]}},"expected":"refuse"},
+    {"name":"partial_cover","patch":{"facts":{"load":[19,22]}},"expected":"observe"},
+    {"name":"one_point","patch":{"facts":{"load":[20,22]}},"expected":"observe"},
+    {"name":"outside","patch":{"facts":{"load":[21,22]}},"expected":"review"},
+    {"name":"fit_edge","patch":{"facts":{"k":[330,470]}},"expected":"fit"},
+    {"name":"fit_exceeded","patch":{"facts":{"k":[329,410]}},"expected":"review"},
+    {"name":"unknown","patch":{"facts":{"k":null}},"expected":"observe"},
+    {"name":"rehearsal_failure","patch":{"rehearsal":"fail","trial":"skipped"},"expected":"review"},
+    {"name":"trial_failure","patch":{"facts":{"k":[400,401]},"trial":"fail"},"expected":"review"},
+    {"name":"new_measurement","patch":{"trial":"unknown"},"expected":"observe"},
+    {"name":"hard_limit_first","patch":{"facts":{"speed":[50,100],"k":null},"trial":"fail"},"expected":"refuse"},
+    {"name":"bad_range","patch":{"facts":{"load":[21,18]}},"expected":"invalid_assessment"},
+    {"name":"malformed_even_if_unknown","patch":{"facts":{"k":null},"rules":{"k":["fit",360,420,390,470]}},"expected":"invalid_assessment"},
+    {"name":"extra_fact","patch":{"facts":{"temperature":null}},"expected":"invalid_assessment"},
+    {"name":"invalid_signal","patch":{"trial":true},"expected":"invalid_assessment"}
+  ]
+}
