@@ -37,7 +37,7 @@ $$
 
 ## 2　控制权、求助与最终写入
 
-一次授权的键为 $k=(r,\mathrm{task},g)$，新代次满足 $g'>\max(g,\mathrm{floor})$。控制状态取
+一次授权的键为 $k=(r,\mathrm{task},g)$，新代次满足 $g' \gt \max(g,\mathrm{floor})$。控制状态取
 
 $$
 G=(g,\phi,q,p,H).
@@ -47,14 +47,14 @@ $$
 
 - 只有 `idle` 或 `closed` 可接受新一代。此时重置 $q=0$ 和 $p=\varnothing$。
 - 运行中收到新观测或接受 `ask` 时清空 $p$。`waiting` 收到建议进入 `review`。`resume` 需要新观测，恢复后仍须另提候选。等待或复核超时进入 `retiring`，这依赖宿主在静默时驱动时钟。
-- 新候选只在 `running` 下以 $q'>q$ 替换。成功写入消费候选并更新 $H$。重叠导致的拒绝可以保留候选，不能把一次拒绝计为一次写入。
+- 新候选只在 `running` 下以 $q' \gt q$ 替换。成功写入消费候选并更新 $H$。重叠导致的拒绝可以保留候选，不能把一次拒绝计为一次写入。
 - 撤销、否决、到期、正常结束等退出屏障清空候选。`exit` 只能让资源进入 `closed`。解除否决也无法恢复原代。
 
 `Control` 把 $H$ 当作跨代保留的辅助量。实际实现可以在换代时重置本代计时，因为合格退出要求 $H\le L_{\rm exit}\le t_{\rm exit}$，此后同资源时钟单调。若重启后没有这一连续性，须先按 [C1](SPEC.md) 重新建立可接管条件。
 
 ### 计算一次提交能否覆盖整拍
 
-令观测标称时刻为 $m$、误差界为 $\epsilon$，真实采样时刻 $\tau\in[L,U]=[m-\epsilon,m+\epsilon]$。受理时刻为 $a$，到达时刻为 $t_o$。必须先有 $a\le L\le U\le t_o$。求助后恢复还要求 $L>t_{\rm advice}$。
+令观测标称时刻为 $m$、误差界为 $\epsilon$，真实采样时刻 $\tau\in[L,U]=[m-\epsilon,m+\epsilon]$。受理时刻为 $a$，到达时刻为 $t_o$。必须先有 $a\le L\le U\le t_o$。求助后恢复还要求 $L \gt t_{\rm advice}$。
 
 令周期为 $\Delta$、候选截止为 $X$、委托截止为 $D$、观测寿命为 $T$。窗口 $w=(\Delta,X,D,L,T)$ 在检查时刻 $t$ 的必要条件为
 
@@ -77,8 +77,8 @@ $$
 
 $$
 s\xrightarrow{A}t\to^*u\xrightarrow{B}v
-\ \Longrightarrow\
-f_A\le b_B\ \land\
+\ \Longrightarrow
+f_A\le b_B\ \land
 \big(g_A<g_B\ \lor\ (g_A=g_B\land q_A<q_B)\big).
 $$
 
@@ -89,11 +89,11 @@ $$
 在同一代中，设最新效果证明号为 $p_e$，最新退出屏障的时刻为 $B$，处理屏障时已经见过的最大证明号为 $c$，本代最后一次写入的结束时刻为 $F$。当前代未写时 $F=0$。效果证明号从正数开始且严格递增。核验请求引用 $p$，最新效果的采样下界为 $L_e$。
 
 $$
-\operatorname{Final}(p,t)\iff p=p_e\ \land\ c<p\
+\operatorname{Final}(p,t)\iff p=p_e\ \land\ c<p
 \land\ \max(B,F)\le L_e\le t\ \land\ t<L_e+T.
 $$
 
-每次退出中的新屏障都更新 $(B,c)$，保留首次退出原因。`verify` 和 `exit` 共用这个时间与顺序判据。`exit` 另需仍在退出中并有 `exited=true`。验收要求正常结束且本代已有写入，即 $F>0$。原连接与环境、目标、判据和独立来源也须核实。
+每次退出中的新屏障都更新 $(B,c)$，保留首次退出原因。`verify` 和 `exit` 共用这个时间与顺序判据。`exit` 另需仍在退出中并有 `exited=true`。验收要求正常结束且本代已有写入，即 $F \gt 0$。原连接与环境、目标、判据和独立来源也须核实。
 
 令评分向量 $z=(\mathrm{target},\mathrm{constraints},\mathrm{history})$。对尚未确定的结论，符合条件的验收给出
 
