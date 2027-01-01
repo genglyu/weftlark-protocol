@@ -18,6 +18,8 @@
 
 [能力发现与组合 Capability 1](CAPABILITY.md) 在锁定版本前，将驱动接口、标称与已验证工作域、基础行为和已选记忆匹配到应用需求。[光学工作台端口示例](optical-ports.json)给出通道顺序、安装几何、信号缺失、原子写入和验收约定。`python3 -B conformance.py --capability --list` 列出组合、拒绝和歧义案例。
 
+[能力清单的版本管理 Capability Set 1](CAPABILITY-SET.md)记录本机各版对外提供什么，分开比较本地前驱与异构来源。`python3 -B test_capability_set.py --emit` 导出新增、保留、更新、重新定义和主动退役同时出现的样例。
+
 [首次写入与监督 Use 1](USE.md) 分开记录候选在期限内、启动条件仍成立、实际写入与后续监督。`python3 -B conformance.py --use --list` 查看时钟、撤销、缺证和延迟案例。
 
 [使用前的连续证据与保护 Use 2](USE2.md) 把每项持续依赖的观测区间、检查到使用的保护保证和不可撤回的写入事实分开。指定 Use 2 的接收方拒绝 Use 1 输入。`python3 -B conformance.py --use2 --list` 查看授权中断、目录迟报、覆盖空窗与保护期限案例。

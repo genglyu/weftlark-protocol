@@ -1,0 +1,13 @@
+{
+  "capability_set": "1",
+  "input": ["previous", "source", "revision"],
+  "revision": ["capability_set", "scope", "previous", "source", "entries", "withdrawn"],
+  "scope": ["subject", "world", "domain"],
+  "entry": ["need", "criterion", "kind", "implementation", "code", "selection"],
+  "target": ["need", "criterion"],
+  "output": ["error", "revision_id", "changes", "source_only"],
+  "change": ["added", "retired", "redefined", "updated", "unchanged"],
+  "errors": ["invalid_revision", "wrong_selection", "stale_revision", "wrong_source", "wrong_withdrawal", "wrong_policy"],
+  "match": ["revision", "name", "snapshot"],
+  "match_additional_errors": ["invalid_revision", "wrong_selection", "stale_revision", "unlisted", "wrong_scope", "wrong_goal", "wrong_implementation"]
+}
