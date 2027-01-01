@@ -45,6 +45,8 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [按需观测 Sampling 1](SAMPLING.md)区分采样选择、高层求助、采样区间、可用时刻、实际使用与最迟有效干预。用 `python3 -B conformance.py --sampling --list` 查看延迟、失效与回退案例。
 
+[取证与判别](DISCRIMINATION.md)给出采样与补救的接入例。分别核对可见历史、取证路径、观测能否区分不同决策、失去后续路径时的保护与退出。
+
 [连续控制与技能切换 Transition 1](TRANSITION.md)在同一委托内检查继续反馈、切换候选和恢复余量。独立咨询不改变基础求助与写入规则。`python3 -B conformance.py --transition --list` 可查看跨拍案例。
 
 [内部推演 Forecast 1](FORECAST.md)允许将解析模型、仿真器和世界模型用于决策前比较或中途复核。每条分支只产生预测。用 `python3 -B conformance.py --forecast --list` 查看推演检查案例。
