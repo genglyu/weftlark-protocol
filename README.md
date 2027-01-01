@@ -1,5 +1,7 @@
 # 织翎协议 · Weftlark Protocol
 
+[第一次接入 · Start here](GETTING_STARTED.md) · [开发路线图与贡献方式](ROADMAP.md) · [MIT License](LICENSE)
+
 **0.2 · 离线互操作草案**　[信息流与控制权](FLOW.md) · [行为规范](SPEC.md) · [字段定义](wire.json) · [一致性样例](suite.json) · [检查工具](conformance.py) · [参考文献与设计对照](REFERENCES.md)
 
 织翎约定一项技能何时可以自主推进，何时应暂停和求助，谁能让动作生效，以及用哪些证据验收和交还资源。任务板位于系统外部。技能可以由固定程序、反馈控制器、学习策略或它们的组合提供。内部层数、开发语言、传输方式和训练过程由实现者选择。
@@ -91,7 +93,9 @@ python3 -B conformance.py --lock -- ./my-preflight
 
 [个体与集合学习 Collective 1](COLLECTIVE.md) 规定同构复用、镜像适配、多来源合并及成员组合的独立复测。用 `python3 -B conformance.py --collective --list` 查看案例。[工业 AGV 应用约束](INDUSTRIAL.md)规定默认使用确定性行为树，迭代能力需经独立人工审核后才能使用。
 
-此仓库只发布规范及符合性材料。[官方推荐框架](https://github.com/genglyu/weftlark-framework)是一个使用方。其他实现可以独立读取本仓库，不需要安装官方框架。两个私有仓库分别控制读取权限。
+此仓库只发布规范及符合性材料。[官方推荐框架](https://github.com/genglyu/weftlark-framework)是一个使用方。其他实现可以独立读取本仓库，不需要安装官方框架。两个仓库独立发布，接入时请固定协议提交。
+
+本项目原创规范文本、检查程序与配套案例按 [MIT 许可](LICENSE)提供。转载或分发时保留版权和许可声明。原论文、外链项目、商标及第三方素材遵循各自的权利说明。MIT 许可不构成设备安全认证。
 
 ## 从一个可复核的分歧开始
 
