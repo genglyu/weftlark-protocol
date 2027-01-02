@@ -9,6 +9,7 @@
 - [Feedback example](examples/decisions/feedback.md) compares progress, evidence dependencies and release across 14 simulated runs.
 - [Completion 1](profiles/execution/completion-v1.md) grades a named roster or an independently surveyed set. Query `python3 -B reference.py --topic completion-v1`. An empty queue cannot establish completion.
 - [Evidence Window 1](profiles/execution/evidence-window-v1.md) binds a sequence of passive measurements to one question. Keep gaps explicit and check the sampling phase. Query `python3 -B reference.py --topic evidence-window-v1`.
+- [Active observation](examples/learning/active-observation.md) separates same-history rechecks, changes of outcome and added information or delay. Query `python3 -B reference.py --topic active-observation`.
 - [Cross Review 1](profiles/learning/cross-review-v1.md) compares two actions and two read-only graders against independent truth. Query `python3 -B reference.py --topic cross-review-v1`. Report abstentions and regressions separately. Keep challenge cases out of the holdout.
 
 - [Agent guide](AGENTS.md): Commands, scope and contribution checks.

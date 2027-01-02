@@ -78,6 +78,29 @@ def consensus : List Grade → Grade
   | [] => .unknown
   | g :: rest => if rest.all (fun h => decide (h = g)) then g else .unknown
 
+/-- Finite causal feedback, newest observations first. Hidden state may include
+a clock and a fixed disturbance stream. The last observation needs no action. -/
+def history {S O A : Type} (read : S → O) (step : S → A → S)
+    (policy : List O → A) : Nat → S → List O → List O
+  | 0, s, seen => read s :: seen
+  | n + 1, s, seen =>
+    let h := read s :: seen
+    history read step policy n (step s (policy h)) h
+
+/- Equal sensor outputs and closure under each common input suffice, even
+when the next input is chosen from the entire available observation history. -/
+theorem feedback_equivalence {S O A : Type} (read : S → O) (step : S → A → S)
+    (policy : List O → A) (R : S → S → Prop)
+    (same : ∀ x y, R x y → read x = read y)
+    (closed : ∀ x y a, R x y → R (step x a) (step y a))
+    (n : Nat) (x y : S) (seen : List O) (related : R x y) :
+    history read step policy n x seen = history read step policy n y seen := by
+  induction n generalizing x y seen with
+  | zero => simp only [history, same x y related]
+  | succ n ih =>
+    simp only [history, same x y related]
+    exact ih _ _ _ (closed x y _ related)
+
 theorem consensus_exact (items : List Grade) (g : Grade) (known : g ≠ .unknown) :
     consensus items = g ↔ items ≠ [] ∧ ∀ h ∈ items, h = g := by
   cases items with
@@ -239,6 +262,7 @@ theorem indistinguishable {Obs : Type} (judge : Obs → Grade) {hit miss : Obs}
   subst miss
   cases h : judge hit <;> simp_all
 
+#print axioms feedback_equivalence
 #print axioms consensus_exact
 #print axioms refinement
 #print axioms indistinguishable

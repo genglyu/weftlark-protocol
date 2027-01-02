@@ -8,6 +8,8 @@ Use [the implementation directory](README.md#选择实现) for language-specific
 
 ## Answer an integration question
 
+For active observation, query `python3 -B reference.py --topic active-observation`. Keep both off-diagonal decisions for each start. Account for additional observations and late answers separately.
+
 For multiple readings of one event history, query `python3 -B reference.py --topic evidence-window-v1`. Check phase and timing before combining readings. Keep archived results separate from reruns with added instruments.
 
 When a change affects both behavior and acceptance, query `python3 -B reference.py --topic cross-review-v1`. Freeze the evaluation before revealing holdouts. Compare both graders on each original trace. A successful offline comparison grants no authority.

@@ -1,0 +1,18 @@
+{
+  "order": ["truth_0", "v00", "v01", "truth_1", "v10", "v11"],
+  "rows": [
+    ["both_alone", "pupppp", "ppp"],
+    ["neither_alone", "puupup", "puu"],
+    ["verifier_alone", "puppup", "ppu"],
+    ["action_alone", "puuppp", "pup"],
+    ["known_failure", "fuffuf", "ffu"],
+    ["wrong_cross_read", "fupfff", "fpf"],
+    ["regression", "puufff", null],
+    ["recovery", "fuuppp", null],
+    ["unconfirmed_truth", "uuuppp", null],
+    ["missing_new_truth", "puuuup", null],
+    ["still_unknown", "puupuu", null],
+    ["new_error", "fuuffp", null],
+    ["already_known", "pppppp", null]
+  ]
+}

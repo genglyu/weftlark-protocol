@@ -22,6 +22,7 @@
 
 ## 技能演进 · learning
 
+- [主动观察的分项复核](learning/active-observation.md)检查原来的未知能否判清，改动作后哪些起点保住了成功。
 - [共享经验](learning/sharing.md)和[练习期间交换成果](learning/exchange.md)分别核对可移植资产、来源和预算。
 - [接收方检查适用性](learning/adaptation.md)与[快拆夹爪的分支演进](learning/branches.md)区分复用程序、本机参数和当前构型。
 - [达标与保留互补方案](learning/coverage.md)检查精简分支丢掉了哪些任务。[求助后的学习](learning/achievement.md)检查接收者下次能否自己完成。

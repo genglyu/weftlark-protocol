@@ -37,6 +37,23 @@
         "sharing"
       ]
     },
+    "active-observation": {
+      "kind": "example",
+      "title": "原来的未知怎样变成了已知 · 主动观察",
+      "document": "examples/learning/active-observation.md",
+      "assets": [
+        "examples/learning/active-observation-cases.json"
+      ],
+      "checks": [
+        "checks/test_active_observation.py"
+      ],
+      "related": [
+        "cross-review-v1",
+        "discrimination",
+        "evidence-window-v1",
+        "formal"
+      ]
+    },
     "adaptation": {
       "kind": "example",
       "title": "接收方怎样判断共享技能是否适用",
@@ -292,6 +309,7 @@
         "checks/test_cross_review.py"
       ],
       "related": [
+        "active-observation",
         "comparison-v1",
         "completion-v1",
         "discrimination",
@@ -474,6 +492,7 @@
         "formal/mutations.py"
       ],
       "related": [
+        "active-observation",
         "completion-v1",
         "cross-review-v1",
         "evidence-window-v1",
