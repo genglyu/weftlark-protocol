@@ -295,6 +295,7 @@
         "comparison-v1",
         "completion-v1",
         "discrimination",
+        "evidence-window-v1",
         "learning-v1",
         "programs"
       ]
@@ -331,6 +332,23 @@
         "sampling-v1",
         "self-model",
         "use-v2"
+      ]
+    },
+    "evidence-window-v1": {
+      "kind": "profile",
+      "title": "多拍补证 · Evidence Window 1",
+      "document": "profiles/execution/evidence-window-v1.md",
+      "assets": [
+        "profiles/execution/evidence-window-v1-cases.json"
+      ],
+      "checks": [
+        "checks/test_evidence_window.py"
+      ],
+      "related": [
+        "cross-review-v1",
+        "discrimination",
+        "formal",
+        "sampling-v1"
       ]
     },
     "exchange": {
@@ -458,6 +476,7 @@
       "related": [
         "completion-v1",
         "cross-review-v1",
+        "evidence-window-v1",
         "spec"
       ]
     },

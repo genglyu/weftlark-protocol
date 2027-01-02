@@ -18,6 +18,7 @@
 | --- | --- |
 | 第一次写入及后续监督分别依据什么 | [Use 1](execution/use-v1.md) 给出逐项复核。[Use 2](execution/use-v2.md) 增加连续证据与写入前保护。双方预先选定版本，旧记录缺失的证明保持未知 |
 | 何时重新观察，如何发现实际效果偏离预测 | [Sampling 1](execution/sampling-v1.md) 分开采集、使用和干预期限。[Residual 1](execution/residual-v1.md) 冻结预测后再核对实测 |
+| 怎样核对同一问题的多拍读数 | [Evidence Window 1](execution/evidence-window-v1.md) 先核实来源、时刻与相位，再看所有相容解释是否一致 |
 | 计划变更或尝试失败后怎么办 | [Transition 1](execution/transition-v1.md) 核对保持、切换及交接。[Recovery 1](execution/recovery-v1.md) 在原任务预算内从当前状态补救 |
 | 候选已空，怎样核实所有目标都已达成 | [Completion 1](execution/completion-v1.md) 对照冻结清单，用逐件结果和独立的范围覆盖见证给 C4 提供目标项 |
 

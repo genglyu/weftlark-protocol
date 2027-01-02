@@ -24,6 +24,7 @@
 | --- | --- | --- |
 | 指令发出后，怎样确认执行和结果 | [四个案例](guides/getting-started.md) | [接入指南](guides/README.md) · [信息流](guides/flow.md) |
 | 桌面上已找不到下一件，整单完成了吗 | [逐件目标验收](profiles/execution/completion-v1.md) | [真机案例与反例](research/references.md#completion) |
+| 旧记录无法判定，怎样组合多拍观测 | [多拍补证](profiles/execution/evidence-window-v1.md) | [主动取证](examples/decisions/discrimination.md) |
 | 动作和验收都改过，怎样看出误判和退步 | [交叉复核](profiles/learning/cross-review-v1.md) | [交付与反例](guides/programs.md) |
 | 独立实现必须遵守什么 | [基础规范](SPEC.md) | [字段和回放](base/README.md) · [核对实现](checks/README.md) |
 | 如何接入可替换设备、切换技能或共享经验 | [可选协议](profiles/README.md) | [应用案例](examples/README.md) · [只读同伴观测](examples/cooperation/peer.md) |

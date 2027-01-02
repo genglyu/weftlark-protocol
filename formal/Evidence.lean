@@ -72,6 +72,43 @@ def completion (covered allowEmpty : Bool) (items : List Grade) : Grade :=
   else if .unknown ∈ items then .unknown
   else .pass
 
+/-- Conditional on a covering model and a faithful list of the remaining
+explanations. Empty indicates a conflict, projected to unknown. -/
+def consensus : List Grade → Grade
+  | [] => .unknown
+  | g :: rest => if rest.all (fun h => decide (h = g)) then g else .unknown
+
+theorem consensus_exact (items : List Grade) (g : Grade) (known : g ≠ .unknown) :
+    consensus items = g ↔ items ≠ [] ∧ ∀ h ∈ items, h = g := by
+  cases items with
+  | nil => simp [consensus, Ne.symm known]
+  | cons x xs =>
+    simp only [consensus, List.all_eq_true, decide_eq_true_eq]
+    constructor
+    · intro eq
+      split at eq
+      · rename_i same
+        exact ⟨by simp, by
+          intro h mem
+          rcases List.mem_cons.mp mem with rfl | tail
+          · exact eq
+          · exact (same h tail).trans eq⟩
+      · exact False.elim (known eq.symm)
+    · rintro ⟨_, all⟩
+      have head := all x (by simp)
+      have tail : ∀ h ∈ xs, h = x := fun h mem =>
+        (all h (List.mem_cons_of_mem x mem)).trans head.symm
+      rw [if_pos tail, head]
+
+/-- Adding constraints can preserve a definite result or expose a conflict.
+The nonempty subset premise excludes that conflict. -/
+theorem refinement (old fresh : List Grade) (g : Grade) (known : g ≠ .unknown)
+    (was : consensus old = g) (possible : fresh ≠ [])
+    (subset : ∀ h ∈ fresh, h ∈ old) : consensus fresh = g := by
+  have all := ((consensus_exact old g known).mp was).2
+  exact (consensus_exact fresh g known).mpr
+    ⟨possible, fun h mem => all h (subset h mem)⟩
+
 theorem completion_pass (covered allowEmpty : Bool) (items : List Grade) :
     completion covered allowEmpty items = .pass ↔
       covered = true ∧ (items ≠ [] ∨ allowEmpty = true) ∧
@@ -202,6 +239,8 @@ theorem indistinguishable {Obs : Type} (judge : Obs → Grade) {hit miss : Obs}
   subst miss
   cases h : judge hit <;> simp_all
 
+#print axioms consensus_exact
+#print axioms refinement
 #print axioms indistinguishable
 #print axioms failure_sticks
 #print axioms success_origin

@@ -21,6 +21,8 @@ CHANGES = {
         ("keep candidate across ask", ".waiting, pending := none", ".waiting, pending := s.pending"),
     ],
     "Evidence": [
+        ("vacuous consensus", "| [] => .unknown", "| [] => .pass"),
+        ("choose first explanation", "if rest.all (fun h => decide (h = g))", "if rest.length ≥ 0"),
         ("ignore coverage", "else if covered = false", "else if covered ≠ covered"),
         ("empty always passes", "items = [] ∧ allowEmpty = false", "items ≠ items ∧ allowEmpty = false"),
         ("forget a failed subject", "if .fail ∈ items", "if .fail ∈ items ∧ covered = true"),
