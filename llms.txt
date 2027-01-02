@@ -6,6 +6,7 @@
 
 ## Read first
 
+- [Model Revision 1](profiles/learning/model-revision-v1.md) covers adaptive history queries and paired original, masked and revised trials. Compare `python3 -B checks/test_model_revision.py -- <reader>`.
 - [Sensor View 1](profiles/planning/sensor-view-v1.md) restricts simulation inputs to the declared measurements for each recipient. Query `python3 -B reference.py --topic sensor-view-v1`.
 - [Feedback example](examples/decisions/feedback.md) compares progress, evidence dependencies and release across 14 simulated runs.
 - [Completion 1](profiles/execution/completion-v1.md) grades a named roster or an independently surveyed set. Query `python3 -B reference.py --topic completion-v1`. An empty queue cannot establish completion.

@@ -237,6 +237,7 @@
         "industrial",
         "learning-v1",
         "lock-v1",
+        "model-revision-v1",
         "programs"
       ]
     },
@@ -498,6 +499,7 @@
         "completion-v1",
         "cross-review-v1",
         "evidence-window-v1",
+        "model-revision-v1",
         "reconsideration-v1",
         "spec"
       ]
@@ -702,6 +704,27 @@
         "programs",
         "reconsideration-v1",
         "residual-v1"
+      ]
+    },
+    "model-revision-v1": {
+      "kind": "profile",
+      "title": "内部模型修订 · Model Revision 1",
+      "document": "profiles/learning/model-revision-v1.md",
+      "assets": [
+        "profiles/learning/model-revision-v1-cases.json"
+      ],
+      "checks": [
+        "checks/test_model_revision.py"
+      ],
+      "related": [
+        "authoring-v1",
+        "comparison-v1",
+        "cross-review-v1",
+        "forecast-v1",
+        "identification-v1",
+        "learning-v1",
+        "sampling-v1",
+        "sensor-view-v1"
       ]
     },
     "peer": {
@@ -976,6 +999,7 @@
         "abstraction-v1",
         "active-observation",
         "forecast-v1",
+        "model-revision-v1",
         "scope-v1",
         "spec"
       ]
