@@ -1,0 +1,11 @@
+[
+  {"id":"serial","events":["dispatch","written","dispatch","written"],"expected":[2,0,false,"written"]},
+  {"id":"busy","events":["dispatch","dispatch","ack"],"expected":[1,1,false,"pending"]},
+  {"id":"duplicates","events":["dispatch","written","written","dispatch","old_seq"],"expected":[2,2,false,"pending"]},
+  {"id":"origin","events":["dispatch","old_binding","old_epoch","old_resource","old_task","old_generation"],"expected":[1,1,false,"pending"]},
+  {"id":"unknown","events":["dispatch","unknown","dispatch","old_binding","ack"],"expected":[1,1,true,"unknown"]},
+  {"id":"late","events":["dispatch","unknown","written","dispatch"],"expected":[1,0,true,"written"]},
+  {"id":"rejected","events":["dispatch","unwritten","dispatch"],"expected":[1,0,true,"unwritten"]},
+  {"id":"barrier","events":["dispatch","retire","dispatch","written","dispatch"],"expected":[1,0,true,"written"]},
+  {"id":"before","events":["retire","dispatch"],"expected":[0,0,true,"none"]}
+]

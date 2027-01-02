@@ -1122,8 +1122,12 @@
       "kind": "guide",
       "title": "通信边界与替换判据",
       "document": "guides/transport.md",
-      "assets": [],
-      "checks": [],
+      "assets": [
+        "guides/transport-cases.json"
+      ],
+      "checks": [
+        "checks/test_transport.py"
+      ],
       "related": [
         "flow",
         "lock-v1",
