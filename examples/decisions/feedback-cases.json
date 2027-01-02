@@ -1,0 +1,19 @@
+{
+  "columns": ["case", "mm", "writes", "acks", "asks", "phase", "cause", "outcome"],
+  "rows": [
+    ["normal",       47, 5, 5, 0, "closed",   "finished",     "success"],
+    ["slip",         47, 6, 6, 0, "closed",   "finished",     "success"],
+    ["bias",         42, 5, 5, 0, "closed",   "finished",     "failure"],
+    ["same",         42, 5, 5, 0, "closed",   "finished",     "unknown"],
+    ["calibration",  42, 5, 5, 0, "closed",   "finished",     "unknown"],
+    ["untraced",     47, 5, 5, 0, "closed",   "finished",     "unknown"],
+    ["missing",      47, 5, 5, 0, "retiring", "finished",     "unknown"],
+    ["held",         47, 5, 5, 0, "retiring", "finished",     "success"],
+    ["jam",           0, 3, 3, 0, "closed",   "revoked",      "unknown"],
+    ["jam_held",      0, 3, 3, 0, "retiring", "revoked",      "unknown"],
+    ["budget",       20, 2, 2, 0, "closed",   "revoked",      "unknown"],
+    ["recover",      47, 5, 5, 1, "closed",   "finished",     "success"],
+    ["silent",       30, 3, 3, 1, "closed",   "help_expired", "unknown"],
+    ["stale",        47, 5, 5, 0, "closed",   "finished",     "success"]
+  ]
+}

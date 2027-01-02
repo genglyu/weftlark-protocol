@@ -31,6 +31,8 @@ python3 -B conformance.py --case C1-01 --expect
 
 ## 改变一个条件
 
+想把这些轨迹接成程序，先看[滑台的反馈、无进展处置和验收来源](../examples/decisions/feedback.md)。[Rust 独立示例](https://github.com/genglyu/weftlark-rust/tree/main/examples/feedback)用模拟执行器运行同一组条件。
+
 ```sh
 for case_id in C2-01 C3-01 C4-01
 do

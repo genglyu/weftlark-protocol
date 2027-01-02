@@ -6,6 +6,8 @@
 
 ## Read first
 
+- [Feedback example](examples/decisions/feedback.md) compares progress, evidence dependencies and release across 14 simulated runs.
+
 - [Agent guide](AGENTS.md): Commands, scope and contribution checks.
 - [Naming and development](CONTRIBUTING.md): File ownership, stable topic IDs, version rules and migration.
 - [Topic directory](reference/topics.json): Resolve one subject with `python3 -B reference.py --topic use-v2`.

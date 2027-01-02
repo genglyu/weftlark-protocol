@@ -8,6 +8,8 @@ Use [the implementation directory](README.md#选择实现) for language-specific
 
 ## Answer an integration question
 
+For a first application, query `python3 -B reference.py --topic feedback`. The [feedback case](examples/decisions/feedback.md) covers stalled motion, help, stale candidates and shared measurement errors. Its application table adds no required wire fields.
+
 Find sources by stable ID with `python3 -B reference.py --topic use-v2`. Use `--topics` or [topics.json](reference/topics.json) for all subjects. Each entry identifies its document, local assets, checks and related reading. Follow the document for exact dependencies and supported versions. [Profiles](profiles/README.md) and [application examples](examples/README.md) have different scopes.
 
 1. Read [VERSION](VERSION) and the relevant section of [SPEC.md](SPEC.md). Start with [the four-case walkthrough](guides/getting-started.md) if the task is unfamiliar.

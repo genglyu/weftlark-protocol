@@ -16,6 +16,8 @@
 
 ## 局部决策 · decisions
 
+[单轴反馈控制](decisions/feedback.md)将 14 个场景的实际位移、写入、求助、验收和交还分开。先试一次卡死，再把验收量尺换成与控制器共用标定的传感器。
+
 先看[规则组合基本动作](decisions/routine.md)。如果局部程序无法判断，借助[自我模型](decisions/self-model.md)明确当前身体能观察什么，再判断[补什么信息能区分候选](decisions/discrimination.md)。对比[选择推演方法](decisions/methods.md)与[失手后的证据选择](decisions/recovery-evidence.md)，识别哪些问题必须在行动前留下记录。
 
 ## 技能演进 · learning

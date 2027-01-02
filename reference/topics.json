@@ -333,6 +333,21 @@
         "use-v2"
       ]
     },
+    "feedback": {
+      "kind": "example",
+      "title": "一个滑台怎样判断有进展、已到位、可交还",
+      "document": "examples/decisions/feedback.md",
+      "assets": [
+        "examples/decisions/feedback-cases.json"
+      ],
+      "checks": [
+        "checks/test_feedback.py"
+      ],
+      "related": [
+        "getting-started",
+        "spec"
+      ]
+    },
     "flow": {
       "kind": "guide",
       "title": "织翎的信息流与控制权",
@@ -419,6 +434,7 @@
         "capability-v1",
         "comparison-v1",
         "component-v1",
+        "feedback",
         "forecast-v1",
         "learning-v1",
         "lock-v1",
