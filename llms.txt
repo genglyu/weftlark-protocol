@@ -20,6 +20,8 @@
 - [Formal semantics](FORMAL.md): Control and evidence projections, theorems, assumptions and counterexamples.
 - [Flow](guides/flow.md): Roles, final writer and independent evidence.
 
+- [Reconsideration 1](profiles/planning/reconsideration-v1.md) bounds local deferrals after unproductive attempts. Remote hints have no authority to renew them.
+
 ## Base trace tools
 
 - [Operation table](reference/OPERATIONS.md): Required fields, authorized roles and sample positions.

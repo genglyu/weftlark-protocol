@@ -87,6 +87,41 @@ def history {S O A : Type} (read : S → O) (step : S → A → S)
     let h := read s :: seen
     history read step policy n (step s (policy h)) h
 
+/- Reconsideration 1 projects only validated events for one receiver and scope.
+An unfunded offer, like a peer hint, leaves the balance unchanged. -/
+inductive Review where
+  | consider | peer | reset | localFlat
+
+def reviewStep (limit credits : Nat) : Review → Nat × Nat
+  | .consider => if credits = 0 then (0, 0) else (credits - 1, 1)
+  | .peer => (credits, 0)
+  | .reset => (0, 0)
+  | .localFlat => (limit, 0)
+
+def deferrals (limit credits : Nat) : List Review → Nat
+  | [] => 0
+  | x :: xs =>
+    let step := reviewStep limit credits x
+    step.2 + deferrals limit step.1 xs
+
+theorem bounded_deferral (k n : Nat) (xs : List Review) (noneNew : Review.localFlat ∉ xs) :
+    deferrals k n xs ≤ n := by
+  induction xs generalizing n with
+  | nil => simp [deferrals]
+  | cons x xs ih =>
+    simp only [List.mem_cons, not_or] at noneNew
+    cases x with
+    | localFlat => exact (noneNew.1 rfl).elim
+    | peer => simpa [deferrals, reviewStep] using ih n noneNew.2
+    | reset => simpa [deferrals, reviewStep] using Nat.le_trans (ih 0 noneNew.2) (Nat.zero_le n)
+    | consider =>
+      cases n with
+      | zero => simpa [deferrals, reviewStep] using ih 0 noneNew.2
+      | succ m =>
+        have bound := ih m noneNew.2
+        simp [deferrals, reviewStep]
+        omega
+
 /- Equal sensor outputs and closure under each common input suffice, even
 when the next input is chosen from the entire available observation history. -/
 theorem feedback_equivalence {S O A : Type} (read : S → O) (step : S → A → S)
@@ -262,6 +297,7 @@ theorem indistinguishable {Obs : Type} (judge : Obs → Grade) {hit miss : Obs}
   subst miss
   cases h : judge hit <;> simp_all
 
+#print axioms bounded_deferral
 #print axioms feedback_equivalence
 #print axioms consensus_exact
 #print axioms refinement

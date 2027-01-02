@@ -21,6 +21,8 @@ CHANGES = {
         ("keep candidate across ask", ".waiting, pending := none", ".waiting, pending := s.pending"),
     ],
     "Evidence": [
+        ("relay refresh", "| .peer => (credits, 0)", "| .peer => (limit, 0)"),
+        ("free deferral", "else (credits - 1, 1)", "else (credits, 1)"),
         ("vacuous consensus", "| [] => .unknown", "| [] => .pass"),
         ("choose first explanation", "if rest.all (fun h => decide (h = g))", "if rest.length ≥ 0"),
         ("ignore coverage", "else if covered = false", "else if covered ≠ covered"),

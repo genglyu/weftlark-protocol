@@ -1,0 +1,22 @@
+[
+  ["peer_alone", "2 10 p,1 p,2 o,2,1,o", "hint hint recheck"],
+  ["renew_locally", "1 10 o,0,1,o l,1,1,0,f o,2,2,o o,3,3,o l,4,3,4,f o,5,4,o", "recheck recorded defer recheck recorded defer"],
+  ["relay_does_not_refresh", "1 10 o,0,1,o l,0,1,0,f o,1,2,o p,2 p,2 o,3,3,o", "recheck recorded defer hint hint recheck"],
+  ["ttl_from_sample", "2 5 o,0,1,o l,4,1,1,f o,5,2,o o,6,3,o", "recheck recorded defer recheck"],
+  ["expired_report", "2 5 o,0,1,o l,5,1,0,f o,5,2,o", "recheck cleared recheck"],
+  ["no_budget", "1 9 o,0,1,o l,1,1,0,f o,1,2,b o,2,3,o o,2,4,o", "recheck recorded budget defer recheck"],
+  ["unpaid", "1 9 o,0,1,b l,0,1,0,f o,1,2,o", "budget invalid obsolete"],
+  ["only_path", "2 10 o,0,1,o l,1,1,1,f o,2,2,p o,3,3,o", "recheck recorded recheck recheck"],
+  ["surprise", "2 10 o,0,1,o l,1,1,0,f o,2,2,o l,3,2,3,u o,4,3,o", "recheck recorded defer cleared recheck"],
+  ["no_witness", "2 10 o,1,1,p l,1,1,1,? o,2,2,o", "recheck cleared recheck"],
+  ["bad_guard", "1 9 o,0,1,x p,1", "invalid obsolete"],
+  ["bad_effect", "1 9 o,1,1,o l,1,1,1,x p,2", "recheck invalid obsolete"],
+  ["wrong_sample", "1 10 o,1,1,o l,1,1,0,f p,2", "recheck invalid obsolete"],
+  ["duplicate", "2 5 o,1,1,o l,2,1,2,f l,2,1,2,f o,3,2,o", "recheck recorded invalid obsolete"],
+  ["late", "2 5 o,0,1,o o,0,2,o l,0,1,0,f", "recheck recheck invalid"],
+  ["clock", "2 10 o,3,1,o p,2 o,4,2,o", "recheck obsolete obsolete"],
+  ["context", "2 10 o,1,1,o l,1,1,1,f x,2,context o,3,2,o", "recheck recorded obsolete obsolete"],
+  ["zero_limit", "0 10 o,0,1,o l,1,1,0,f o,2,2,o", "recheck recorded recheck"],
+  ["zero_ttl", "1 0 p,0", "invalid"],
+  ["no_wrap", "1 2 o,9223372036854775806,1,o l,9223372036854775807,1,9223372036854775806,f o,9223372036854775807,2,o", "recheck recorded defer"]
+]

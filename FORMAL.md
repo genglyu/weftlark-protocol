@@ -158,6 +158,12 @@ $$
 
 Lean 对剩余解释的三值列表证明充要条件和非空子集性质。它不证明领域模型覆盖真实状态，也不证明读头精度、输入筛选、执行时限或旧程序遵守上述判据。
 
+### 一条经验最多能推迟多少次复查
+
+[Reconsideration 1](profiles/planning/reconsideration-v1.md) 只将核实后的本机无进展记录投影为 `localFlat`，补充 $K$ 次推迟机会。在相邻两次这样的记录之间，令 $b$ 为期初余额，$d$ 为发出的 `defer` 答复数（即使随后仍做了检查）。可选且有余额时用去一次，受保护或失效时清零，同伴建议、预算不足等不增加余额。这一段始终有 $d \le b$。第一份本地证据前取 $b=0$。因此有 $m$ 份合格记录的单个实例最多建议推迟 $mK$ 次。
+
+Lean 证明的是每段的上界。宿主负责将时间、身份和原始记录正确投影，并保证机会被呈报。如果宿主根本不再调度某方法，这个上界仍成立，却不能发现任何变化。
+
 ## 4　证明清单
 
 | Lean 定理 | 可据此推断的性质 |
@@ -172,6 +178,7 @@ Lean 对剩余解释的三值列表证明充要条件和非空子集性质。它
 | `Evidence.need_new_effect` | 屏障后没有新效果记录时，任意多条后续事实都不能让旧证明通过最终检查 |
 | `Evidence.completion_pass`、`Evidence.completion_failure` | 对可选 Completion 1 的逐件评分列表，目标通过和失败分别满足上面的充要条件 |
 | `Evidence.consensus_exact`、`Evidence.refinement` | 多拍补证只有非空且意见一致才有确定结论，非空收窄保留确定结论 |
+| `Evidence.bounded_deferral` | 没有新本地依据时，任意长的建议与复查序列都不能超支期初余额 |
 | `Evidence.feedback_equivalence` | 在上述关系下，因果反馈不能打破观测历史的相等性 |
 | `Evidence.indistinguishable` | 固定验收程序面对可见输入相同的成败对，若两类错误都不犯，只能同时报未知 |
 

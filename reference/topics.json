@@ -215,6 +215,7 @@
         "industrial",
         "learning-v1",
         "lock-v1",
+        "reconsideration-v1",
         "sharing"
       ]
     },
@@ -496,6 +497,7 @@
         "completion-v1",
         "cross-review-v1",
         "evidence-window-v1",
+        "reconsideration-v1",
         "spec"
       ]
     },
@@ -697,6 +699,7 @@
         "forecast-v1",
         "learning-v1",
         "programs",
+        "reconsideration-v1",
         "residual-v1"
       ]
     },
@@ -768,6 +771,23 @@
         "scope-v1",
         "spec",
         "use-v1"
+      ]
+    },
+    "reconsideration-v1": {
+      "kind": "profile",
+      "title": "何时重查一条无效经验 · Reconsideration 1",
+      "document": "profiles/planning/reconsideration-v1.md",
+      "assets": [
+        "profiles/planning/reconsideration-v1-cases.json"
+      ],
+      "checks": [
+        "checks/test_reconsideration.py"
+      ],
+      "related": [
+        "active-observation",
+        "collective-v1",
+        "formal",
+        "methods"
       ]
     },
     "recovery-evidence": {

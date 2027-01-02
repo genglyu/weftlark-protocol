@@ -26,6 +26,8 @@
 
 [Forecast 1](planning/forecast-v1.md) 记录推演起点、候选、有效期和后续实测。[Abstraction 1](planning/abstraction-v1.md) 检查简化表征能否支持这次选择。任务变化时，需要复核省略的信息是否会改变结论。参见[表征研究](../research/references.md#abstraction)。
 
+[Reconsideration 1](planning/reconsideration-v1.md) 限制一条经验能让接收者把可选方法推迟多少次、多久。转发无权延长。保护最后一种可行组合，单列付不起和不知道。
+
 ## 行为演进 · learning
 
 - **从哪里来，谁能采纳。** [Authoring 1](learning/authoring-v1.md) 记录工作区的候选交付。[Learning 1](learning/learning-v1.md) 记录练习、复测、采纳与回退。

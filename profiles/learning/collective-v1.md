@@ -70,6 +70,8 @@ python3 -B conformance.py --collective --case G-40 --expect
 python3 -B conformance.py --collective -- ./my-collective-checker
 ```
 
+共享“这个方法通常无效”的经验时，可用 [Reconsideration 1](../planning/reconsideration-v1.md) 分开处理排序建议和接收者的本机复核。报告旧条件、新条件下的漏做以及为发现变化多花的费用。
+
 ## 五　从复测到使用
 
 检查器验证材料之间的关系。应用必须独立取得可接受的来源、共同基础、当前成员与标定，核实来源历史、映射及实际内容。不能仅让候选自报这些摘要。还须核验复测独立性、证据含义、实际时间、授权及审批状态。仅增加一个运行号不能令旧证据变新。群体共同结果要覆盖诸如占用是否重叠、交接是否完整、载荷是否归属唯一等跨成员条件。各成员单独成功不能代替整体判定。
