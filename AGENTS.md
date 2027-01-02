@@ -8,6 +8,8 @@ Use [the implementation directory](README.md#选择实现) for language-specific
 
 ## Answer an integration question
 
+For bounded thinking, query `python3 -B reference.py --topic deliberation-v1`. Separate actuator tracking from task progress. Reserve time for action, verification and fallback. Exercise an exact fit, late handback, changed evidence and an unasked case. Read the [timing projection](formal/Deliberation.lean).
+
 For competing explanations, query `python3 -B reference.py --topic hypothesis-v1`. Keep possible cases separate from prediction methods. Check the same program in each case, including conflicts and missing forecasts. Compare the [planning projection](formal/Hypothesis.lean) and report regressions against every frozen version.
 
 For an adaptive model, query `python3 -B reference.py --topic model-revision-v1`. Bind each question to an immutable prefix. Test an expired read and a measured zero. Compare the original, masked and revised runs at every planned start, including unused opportunities.

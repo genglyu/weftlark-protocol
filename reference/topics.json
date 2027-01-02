@@ -320,6 +320,26 @@
         "programs"
       ]
     },
+    "deliberation-v1": {
+      "kind": "profile",
+      "title": "思考时间与任务进展 · Deliberation 1",
+      "document": "profiles/planning/deliberation-v1.md",
+      "assets": [
+        "profiles/planning/deliberation-v1-cases.json"
+      ],
+      "checks": [
+        "checks/test_deliberation.py"
+      ],
+      "related": [
+        "comparison-v1",
+        "forecast-v1",
+        "formal",
+        "hypothesis-v1",
+        "sampling-v1",
+        "spec",
+        "transition-v1"
+      ]
+    },
     "dimensions": {
       "kind": "base",
       "title": "从能力推导规模",
@@ -476,6 +496,7 @@
       "related": [
         "abstraction-v1",
         "coverage",
+        "deliberation-v1",
         "hypothesis-v1",
         "learning-v1",
         "lock-v1",
@@ -499,6 +520,7 @@
         "active-observation",
         "completion-v1",
         "cross-review-v1",
+        "deliberation-v1",
         "evidence-window-v1",
         "hypothesis-v1",
         "model-revision-v1",
@@ -831,6 +853,7 @@
       "related": [
         "active-observation",
         "collective-v1",
+        "deliberation-v1",
         "formal",
         "methods"
       ]

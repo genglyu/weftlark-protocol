@@ -10,6 +10,16 @@ from check import HERE, main as check_baseline
 
 # Keep each edit local to a model definition. Never change the claim to match.
 CHANGES = {
+    "Deliberation": [
+        ("skip handback protection", "w.fallback - w.toFallback", "w.fallback"),
+        ("skip actuation delay", "w.effect - w.toEffect", "w.effect"),
+        ("skip remaining task", "w.completion - w.toCompletion", "w.completion"),
+        ("admit zero duration", "0 < slice ∧", "0 ≤ slice ∧"),
+        ("discard an exact fit", "slice ≤ cut w", "slice < cut w"),
+        ("touch ticket expiry", "t < start + slice", "t ≤ start + slice"),
+        ("ignore tightening", "t < cut w", "0 ≤ cut w"),
+        ("skip the first fit", "if fits w start d", "if !fits w start d"),
+    ],
     "Hypothesis": [
         ("uncovered cases", "closed && !live.isEmpty", "(closed || !closed) && !live.isEmpty"),
         ("no live cases", "!live.isEmpty", "true"),

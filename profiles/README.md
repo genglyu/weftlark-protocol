@@ -24,6 +24,8 @@
 
 ## 推演和决策 · planning
 
+[Deliberation 1](planning/deliberation-v1.md) 分开跟踪执行器与任务对象，给推理、后续行动、验收和保全留时间。已有满足需求的方案时结束可选搜索。
+
 [Hypothesis 1](planning/hypothesis-v1.md) 核对同一动作在各个可能工况下是否有合格模型支持、是否存在反证。模型换版时同时查历次成功中的退步。
 
 [Sensor View 1](planning/sensor-view-v1.md) 限定同步仿真中每个接收者能得到的仪器读数，隐藏世界参数，分开推演、传感验收和事后评分。

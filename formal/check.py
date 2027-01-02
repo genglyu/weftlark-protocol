@@ -7,6 +7,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 EXPORTS = {
+    "Deliberation": {"cut_iff", "entire_slice", "no_extension", "first_fit"},
     "Hypothesis": {"supported_iff", "retained", "conditional"},
     "Control": {"pending_only_running", "proposal_origin", "ordered_writes",
                 "no_return", "entire_tick"},
