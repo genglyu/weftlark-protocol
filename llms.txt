@@ -6,6 +6,7 @@
 
 ## Read first
 
+- [Hypothesis 1](profiles/planning/hypothesis-v1.md) checks support for a fixed program across possible cases and retained successes across versions. Run `python3 -B checks/test_hypothesis.py -- <reader>`.
 - [Model Revision 1](profiles/learning/model-revision-v1.md) covers adaptive history queries and paired original, masked and revised trials. Compare `python3 -B checks/test_model_revision.py -- <reader>`.
 - [Sensor View 1](profiles/planning/sensor-view-v1.md) restricts simulation inputs to the declared measurements for each recipient. Query `python3 -B reference.py --topic sensor-view-v1`.
 - [Feedback example](examples/decisions/feedback.md) compares progress, evidence dependencies and release across 14 simulated runs.

@@ -7,6 +7,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 EXPORTS = {
+    "Hypothesis": {"supported_iff", "retained", "conditional"},
     "Control": {"pending_only_running", "proposal_origin", "ordered_writes",
                 "no_return", "entire_tick"},
     "Evidence": {"failure_sticks", "success_origin", "need_new_effect",

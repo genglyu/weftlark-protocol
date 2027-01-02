@@ -8,6 +8,8 @@ Use [the implementation directory](README.md#选择实现) for language-specific
 
 ## Answer an integration question
 
+For competing explanations, query `python3 -B reference.py --topic hypothesis-v1`. Keep possible cases separate from prediction methods. Check the same program in each case, including conflicts and missing forecasts. Compare the [planning projection](formal/Hypothesis.lean) and report regressions against every frozen version.
+
 For an adaptive model, query `python3 -B reference.py --topic model-revision-v1`. Bind each question to an immutable prefix. Test an expired read and a measured zero. Compare the original, masked and revised runs at every planned start, including unused opportunities.
 
 For a simulated outside world, query `python3 -B reference.py --topic sensor-view-v1`. Bind each audience before the trial. Compare decisions on identical prefixes and score hidden truth only after closing the run.

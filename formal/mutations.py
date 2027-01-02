@@ -10,6 +10,13 @@ from check import HERE, main as check_baseline
 
 # Keep each edit local to a model definition. Never change the claim to match.
 CHANGES = {
+    "Hypothesis": [
+        ("uncovered cases", "closed && !live.isEmpty", "(closed || !closed) && !live.isEmpty"),
+        ("no live cases", "!live.isEmpty", "true"),
+        ("trust fit alone", "m.prediction = .pass", "m.prediction = m.prediction"),
+        ("ignore contrary claims", "!(row.any (witness .fail))", "true"),
+        ("pick the convenient case", "live.all", "live.any"),
+    ],
     "Control": [
         ("same generation", "s.gen < g", "s.gen ≤ g"),
         ("recycle a sequence", "s.seq < n", "s.seq ≤ n"),

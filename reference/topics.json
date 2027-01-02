@@ -476,6 +476,7 @@
       "related": [
         "abstraction-v1",
         "coverage",
+        "hypothesis-v1",
         "learning-v1",
         "lock-v1",
         "methods",
@@ -499,6 +500,7 @@
         "completion-v1",
         "cross-review-v1",
         "evidence-window-v1",
+        "hypothesis-v1",
         "model-revision-v1",
         "reconsideration-v1",
         "spec"
@@ -525,6 +527,24 @@
         "spec",
         "transition-v1",
         "use-v2"
+      ]
+    },
+    "hypothesis-v1": {
+      "kind": "profile",
+      "title": "工况假说与模型选择 · Hypothesis 1",
+      "document": "profiles/planning/hypothesis-v1.md",
+      "assets": [
+        "profiles/planning/hypothesis-v1-cases.json"
+      ],
+      "checks": [
+        "checks/test_hypothesis.py"
+      ],
+      "related": [
+        "comparison-v1",
+        "forecast-v1",
+        "formal",
+        "model-revision-v1",
+        "residual-v1"
       ]
     },
     "identification-v1": {
@@ -721,6 +741,7 @@
         "comparison-v1",
         "cross-review-v1",
         "forecast-v1",
+        "hypothesis-v1",
         "identification-v1",
         "learning-v1",
         "sampling-v1",
