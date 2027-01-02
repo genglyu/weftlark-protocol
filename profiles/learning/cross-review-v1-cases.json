@@ -1,0 +1,16 @@
+{
+  "cross_review": "1",
+  "order": ["truth_0", "v00", "v01", "truth_1", "v10", "v11"],
+  "rows": [
+    ["fixed_failure",      "fpffpf", "fpff", "fpf", "fpf"],
+    ["now_abstains",       "fpufpu", "fpfu", "fpu", "fpu"],
+    ["new_false_pass",     "ffpffp", "fffp", "ffp", "ffp"],
+    ["better_action",      "fppppp", "fppp", "fpp", "ppp"],
+    ["lost_stop",          "pppfff", "ppff", "ppp", "fff"],
+    ["lost_confirmation",  "ppuppu", "pppu", "ppu", "ppu"],
+    ["new_false_reject",   "ppfppf", "pppf", "ppf", "ppf"],
+    ["truth_unavailable",  "upupfp", "uppp", "upu", "pfp"],
+    ["changed_population", "pfufup", "pffp", "pfu", "fup"],
+    ["all_unknown",        "uuuuuu", "uuuu", "uuu", "uuu"]
+  ]
+}

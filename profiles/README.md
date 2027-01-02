@@ -30,6 +30,7 @@
 - **从哪里来，谁能采纳。** [Authoring 1](learning/authoring-v1.md) 记录工作区的候选交付。[Learning 1](learning/learning-v1.md) 记录练习、复测、采纳与回退。
 - **哪些可以迁移。** [Collective 1](learning/collective-v1.md) 保留主体、角色和组合。[Identification 1](learning/identification-v1.md) 分离共享辨识方法、本机拟合与独立见证。
 - **原有任务有没有退步。** [Comparison 1](learning/comparison-v1.md) 在同一起点分别统计挽回、损失和未知。
+- **改了动作和验收，哪一项起作用。** [Cross Review 1](learning/cross-review-v1.md) 让两版验收读取同一轨迹，按独立裁判结论分开统计误放、误拒和未知。
 
 ## 找到一项约定的配套材料
 

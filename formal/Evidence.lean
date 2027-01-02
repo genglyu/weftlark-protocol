@@ -193,6 +193,16 @@ example : replay [.dispatch 4, .barrier 4 true, .effect 1 4 false,
 example : replay [.dispatch 4, .barrier 4 true, .effect 1 4 true, .exit,
     .verify 1 4 .pass .pass .pass, .violation] = .failure := by decide
 
+/-- One actual success and one actual failure produce exactly the same input.
+Any fixed three-way grader that avoids both errors must abstain on both. -/
+theorem indistinguishable {Obs : Type} (judge : Obs → Grade) {hit miss : Obs}
+    (same : hit = miss) (noFalsePass : judge miss ≠ .pass)
+    (noFalseFail : judge hit ≠ .fail) :
+    judge hit = .unknown ∧ judge miss = .unknown := by
+  subst miss
+  cases h : judge hit <;> simp_all
+
+#print axioms indistinguishable
 #print axioms failure_sticks
 #print axioms success_origin
 #print axioms need_new_effect

@@ -8,6 +8,8 @@ Use [the implementation directory](README.md#选择实现) for language-specific
 
 ## Answer an integration question
 
+When a change affects both behavior and acceptance, query `python3 -B reference.py --topic cross-review-v1`. Freeze the evaluation before revealing holdouts. Compare both graders on each original trace. A successful offline comparison grants no authority.
+
 If the last candidate disappears, query `python3 -B reference.py --topic completion-v1`. Look for the original roster, item evidence and any required coverage witness. Only the verifier can use that grade in C4.
 
 For a first application, query `python3 -B reference.py --topic feedback`. The [feedback case](examples/decisions/feedback.md) covers stalled motion, help, stale candidates and shared measurement errors. Its application table adds no required wire fields.

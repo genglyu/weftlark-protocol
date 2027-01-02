@@ -10,7 +10,7 @@ EXPORTS = {
     "Control": {"pending_only_running", "proposal_origin", "ordered_writes",
                 "no_return", "entire_tick"},
     "Evidence": {"failure_sticks", "success_origin", "need_new_effect",
-                 "completion_pass", "completion_failure"},
+                 "completion_pass", "completion_failure", "indistinguishable"},
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
