@@ -21,6 +21,10 @@ CHANGES = {
         ("keep candidate across ask", ".waiting, pending := none", ".waiting, pending := s.pending"),
     ],
     "Evidence": [
+        ("ignore coverage", "else if covered = false", "else if covered ≠ covered"),
+        ("empty always passes", "items = [] ∧ allowEmpty = false", "items ≠ items ∧ allowEmpty = false"),
+        ("forget a failed subject", "if .fail ∈ items", "if .fail ∈ items ∧ covered = true"),
+        ("ignore missing subject", "else if .unknown ∈ items", "else if .fail ∈ items"),
         ("ack means success", "| .ack | .exit => b",
          "| .ack => { b with result := .success }\n  | .exit => b"),
         ("pre-barrier proof", "b.cut < id", "b.cut ≤ id"),

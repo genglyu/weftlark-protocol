@@ -221,6 +221,24 @@
         "programs"
       ]
     },
+    "completion-v1": {
+      "kind": "profile",
+      "title": "逐件目标验收 · Completion 1",
+      "document": "profiles/execution/completion-v1.md",
+      "assets": [
+        "profiles/execution/completion-v1-cases.json"
+      ],
+      "checks": [
+        "checks/test_completion.py"
+      ],
+      "related": [
+        "feedback",
+        "formal",
+        "programs",
+        "recovery-v1",
+        "spec"
+      ]
+    },
     "component-v1": {
       "kind": "profile",
       "title": "组件生命周期 · Component 1",
@@ -419,6 +437,7 @@
         "formal/mutations.py"
       ],
       "related": [
+        "completion-v1",
         "spec"
       ]
     },
@@ -657,6 +676,7 @@
       "checks": [],
       "related": [
         "co-simulation",
+        "completion-v1",
         "flow",
         "programs",
         "references",
@@ -674,6 +694,7 @@
         "capability-set-v1",
         "collective-v1",
         "comparison-v1",
+        "completion-v1",
         "coverage",
         "flow",
         "identification-v1",
@@ -739,11 +760,14 @@
         "abstraction-v1",
         "achievement",
         "adaptation",
+        "authoring-v1",
         "branches",
         "co-simulation",
         "comparison-v1",
+        "completion-v1",
         "coverage",
         "discrimination",
+        "feedback",
         "forecast-v1",
         "identification-v1",
         "program-sources",
@@ -892,6 +916,7 @@
       "related": [
         "capability-v1",
         "collective-v1",
+        "completion-v1",
         "component-v1",
         "coverage",
         "dimensions",

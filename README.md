@@ -23,6 +23,7 @@
 | 我想知道 | 先看 | 然后查 |
 | --- | --- | --- |
 | 指令发出后，怎样确认执行和结果 | [四个案例](guides/getting-started.md) | [接入指南](guides/README.md) · [信息流](guides/flow.md) |
+| 桌面上已找不到下一件，整单完成了吗 | [逐件目标验收](profiles/execution/completion-v1.md) | [真机案例与反例](research/references.md#completion) |
 | 独立实现必须遵守什么 | [基础规范](SPEC.md) | [字段和回放](base/README.md) · [核对实现](checks/README.md) |
 | 如何接入可替换设备、切换技能或共享经验 | [可选协议](profiles/README.md) | [应用案例](examples/README.md) · [只读同伴观测](examples/cooperation/peer.md) |
 | 哪些性质已有证明，设计依据是什么 | [数学语义与边界](FORMAL.md) | [Lean 证明](formal) · [研究对照](research/README.md) |

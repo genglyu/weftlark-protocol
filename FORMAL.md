@@ -108,6 +108,19 @@ $$
 
 一项已核实的 `violation` 在该代覆盖成功，失败维持到该代结束。任务结论和动作权限分别演进。例如 `running / failure` 可以继续持有写权。若危险条件要求立即阻断，平台需另行否决并按其约束处置。证明中 `ack` 和 `exit` 不修改任务结论。新一代不能借用本代的成功或退出证明。
 
+### 可选的逐件目标判定
+
+[Completion 1](profiles/execution/completion-v1.md) 在进入 `verify` 之前计算目标项。设 $I$ 为冻结的逐件评分列表，每个应验对象恰有一项，缺证补为未知。$C$ 表示点名清单成立或范围覆盖已证实，$E$ 表示工单允许空集。结构错误不进入本投影。对任意有限列表，目标项满足
+
+$$
+\begin{aligned}
+g=\mathrm{pass} &\iff C\land(I\ne []\lor E)\land(\forall x\in I,\ x=\mathrm{pass}),\\
+g=\mathrm{fail} &\iff \mathrm{fail}\in I\lor(C\land I=[]\land\neg E).
+\end{aligned}
+$$
+
+其他结果为未知。上述公式不读取候选数。证明假定投影如实保留清单及每项证据，无法证明传感器覆盖、来源独立或代码确实按投影生成了目标项。
+
 ## 4　证明清单
 
 | Lean 定理 | 可据此推断的性质 |
@@ -120,6 +133,7 @@ $$
 | `Evidence.success_origin` | 从非成功状态到成功的历史中，必有一次三项全通过的验收。该步之前已有写入、正常结束、最新且在屏障后取得的有效证明 |
 | `Evidence.failure_sticks` | 在本代任意位置加入一项已确认违规，其后任意多步的结论都为失败 |
 | `Evidence.need_new_effect` | 屏障后没有新效果记录时，任意多条后续事实都不能让旧证明通过最终检查 |
+| `Evidence.completion_pass`、`Evidence.completion_failure` | 对可选 Completion 1 的逐件评分列表，目标通过和失败分别满足上面的充要条件 |
 
 这些是两个投影各自的定理。完整报文到投影的转换、两个投影间的同步、具体实现对模型的精化仍需另证。定理约束允许发生的行为，未证明任务一定完成、求助必有响应、闭环稳定、真实设备及时制动或学习出的策略可靠。
 

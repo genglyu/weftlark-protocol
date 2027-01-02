@@ -6,7 +6,7 @@
 
 **先看一个区别。** 技能请求停止，设备确认收到，随后观测到机构停稳。三件事可能发生在三个时刻。任务也可能尚未达标。阅读各协议时，先问它回答的是哪一个问题，再看哪个角色能给出相应的证据。
 
-第 1–23 项按 2026-12-29 的 0.1 与 Scope 1 基线核阅，第 24 项起按 2027-01-01 的 0.2 可选接入例补充。早期提交没有逐项记录设计来源。列出的先例供对照，不表示依赖某个项目、实现其接口或通过其认证。符合性依据仍是本仓的规范、字段和案例。
+第 1–23 项按 2026-12-29 的 0.1 与 Scope 1 基线核阅，第 24–52 项按 2027-01-01 的 0.2 可选接入例补充，2027-01-02 增补第 48 项的配对结果和第 53–59 项。早期提交没有逐项记录设计来源。列出的先例供对照，不表示依赖某个项目、实现其接口或通过其认证。符合性依据仍是本仓的规范、字段和案例。
 
 | 要解决的问题 | 相关工作 | 本仓的核对入口 |
 | --- | --- | --- |
@@ -14,6 +14,7 @@
 | 求助返回后，什么时候可以继续 | [等待、建议与恢复](#c2) | 规范 §4 · `C2-01`、`C3-01`、`T-37` |
 | 谁能让动作生效，旧消息何时失效 | [执行权与时钟](#c3) | 规范 §2、§5 · `C3-02`、`T-02`、`T-36` |
 | 已收到、已退出和已达标分别由谁证明 | [完成与证据](#c4) | 规范 §6 · `C4-01`、`C4-03`、`C4-04` |
+| 候选耗尽时，怎样排除遗漏或误判 | [程序、真机反馈与验收](#completion) | [逐件验收](../profiles/execution/completion-v1.md) · [合成反例](../profiles/execution/completion-v1-cases.json) |
 | 仿真真值、预测、回放能否作为本次测量 | [来源与运行隔离](#scope) | Scope 1 · `S-04` 至 `S-06` |
 | 如何在不同实现间重复同一次检验 | [编码与实现工具](#tools) | 规范 §7 · `W-01`、`W-06` |
 | 达标后还要不要继续搜，换工况会丢掉哪些办法 | [达标与覆盖](#coverage) | [选择与复测](../examples/learning/coverage.md) · [删去兼顾两端的方案](../checks/test_coverage.py) |
@@ -153,12 +154,28 @@
 47. XuyangZz，[Does Heuristic Learning survive Sim-to-Real?](https://xuyangzz.github.io/writing/so101-sim-to-real.html)，2026-12-29，见关节摩擦、标定和重复执行各节及[作者讨论](https://www.reddit.com/r/robotics/comments/1ywt1qd/heuristic_learning_pass_sim2real/)。作者报告 SO-101 真机调整后，移杆往返 30/30，松动立柱上套双环 31/36。两项任务分别计数，不能用调整后的结果代替首次迁移成功率。
 48. Jiachen Zeng 与 Xiaoxiao Long，[Applications and Extensions of Heuristic Learning](https://arxiv.org/html/2612.48653v1#S3)，2026，预印本 v1 §3。用任务结果比较多个模块的组合，再在相同输入上替换单个决策。更贴近示范的参考姿势可能更难跟踪。可用于定位单项改善和全程退步为何并存。
 
+    [同文 §7 表 9–10](https://arxiv.org/html/2612.48653v1#S7)报告两版 Panda 规划器各通过 127/128，交集 126，故两版各有一例独自通过。交集上平均求解耗时减少 43.64%，仅有 45 例变快。另一组 H2 对照跟踪误差降低 10.2%，完成数从 150/197 降至 146/197。用[配对复核](../profiles/learning/comparison-v1.md)分开检查完成、按期完成和耗时分布。
+
 **工程先例与时钟边界**
 
 49. Jie Tan 等，[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots](https://arxiv.org/pdf/1804.10332#page=7)，2018，第 7 页。Minitaur 的消融试验分别检验执行器模型和延迟处理对迁移的影响。可借鉴实验设计，结果限于该机器人的学习控制器。
 50. Minhyun Cho，[A Modelica-Based Cyber-Physical Simulation Architecture for Firmware-in-the-Loop Testing of Robotic Vehicles](https://pretalx.com/amfc-2026/talk/PBC7AQ/)，American Modelica and FMI Conference 2026，报告摘要。用 FMI 3.0 连接车辆模型和在 QEMU 中运行的 ArduPilot 固件。与 zLLM 可比较同步方式，不能据此推断两者接口兼容。
 51. Modelica Association，[FMI 3.0.2](https://fmi-standard.org/docs/3.0.2/) §4，及 PX4 [Gazebo Classic · Lockstep](https://docs.px4.io/main/en/sim_gazebo_classic/index#lockstep)。前者描述子模型的通信点和独立推进，后者给出传感器输入、控制输出与仿真步进的具体次序。同步步进仍需单列传输和执行延迟。
 52. QEMU，[TCG Instruction Counting](https://www.qemu.org/docs/master/devel/tcg-icount.html)，开篇与虚拟时钟说明。指令计数可以推进虚拟时钟，无法由此推出目标芯片每条指令的实际耗时或最坏执行时间。
+
+<a id="completion"></a>
+
+## 程序、真机反馈与验收
+
+以下数字来自各团队的报告，未在本仓复现。项目演示、作者的定量试验、源码中的分支与织翎的合成用例分别取证。
+
+53. 翁家翌，[Beating Neural Nets with Code，机器人补记与案例表](https://github.com/Trinkle23897/beating-neural-nets/blob/03d967bee58caa0905c6925443251a72d97fabfd/beating-neural-nets.md#L334-L380)，2027-01-02 快照。汇集 8 组移动和 14 组操作演示，含使用神经网络的方案。把首次迁移、看到真机日志后改代码的轮数、冻结后的复测分开，避免把演示段数当作尝试总数。
+54. Yutian Zhang 团队，[S10 + PiPER 真机表及控制分工](https://github.com/Ytydt-Reuz/heuristic-learning-s10piper/blob/71750141d71f65c1417335d97cf8d5ebb892d70f/README.md#L43-L59)。操作者提供速度指令，程序控制运动。未据真机反馈调参时，30° 上下坡各 10/10，20 cm 上下台阶各 0/10。迁移结论要限定到工况和负责的子任务。
+55. Hongyu Ding 团队，[LaViRA × RSI 项目与评测](https://hongyuding.site/awesome-lavira/#bench)、[视频简介](https://www.bilibili.com/video/BV15r2UzaEUs/)和[公开代码分层](https://github.com/Darkness-hy/ultra-lavira-code/blob/ebb6a6e76be060b5dbccfde507083554f8e8fa59/README.md#L36-L49)。项目展示六种机体，另在一台双臂 Piper 上报告六项任务各十次，合计 50/60，其中插笔 10/10，插试管 6/10。评测列有在线视觉和语言模型，主任务代码大小无法代表全部运行开销。见[两次零计数的读法](program-sources.md#counts)。
+56. XuyangZz，[SO-101 套环与扶正](https://github.com/XuyangZz/xuyangZz.github.io/blob/10e0d7823ec680666616a00d71391c1ff4ccc266/projects/so101-ring-stack.md#L108-L152)，2026-12。套偏也可产生正确高度。作者在 13 组困难仿真中加入分段复核和重试，成功从 4 组增至 12 组，假成功从 2 次降到 0 次。另有底座翘起和旧图复用的真机记录。选择[证据来源](../examples/decisions/feedback.md)须说明能排除哪种误判。
+57. Piriyakulkij、Lehrach、Ellis 与 Murphy，[AgentOWL](https://arxiv.org/abs/2602.02799v3)，2026-11。部分 Atari 游戏中的分层技能与抽象世界模型共同学习。对照[表征复核](../profiles/planning/abstraction-v1.md)时应分别测量技能选择和模型预测。
+58. Koehler 等，[Playing ZendoWorld](https://arxiv.org/abs/2607.08233v2)，2026-11。交互式视觉归纳任务中，受测视觉语言模型设计的实验按作者信息增益指标弱于随机生成场景。[主动取证](../examples/decisions/discrimination.md)要检验新增观测能否改变判断。此例没有直接评测机器人。
+59. Zhang、Zhao、Yang、Foerster、Clune 等，[Hyperagents](https://arxiv.org/abs/2603.19461v2)，2026-11。报告改进程序的方法本身也可演进和跨任务迁移。织翎可将诊断工具、反例生成方法与执行程序分别[交付](../profiles/learning/authoring-v1.md)，采纳仍由独立接收方决定。
 
 ## 如何复核与维护
 

@@ -1,0 +1,23 @@
+{
+  "completion": "1",
+  "columns": ["case", "scope", "subjects", "coverage", "target", "basis", "passed", "failed", "unknown"],
+  "rows": [
+    ["in_rack",    "named",  ["pass", "pass", "pass"],    "none",      "pass",    "named",     3, 0, 0],
+    ["occluded",   "named",  ["pass", "pass", "missing"], "none",      "unknown", "named",     2, 0, 1],
+    ["skipped",    "named",  ["pass", "pass", "unknown"], "none",      "unknown", "named",     2, 0, 1],
+    ["slipped",    "named",  ["pass", "pass", "fail"],    "none",      "fail",    "named",     2, 1, 0],
+    ["stale",      "named",  ["pass", "pass", "expired"], "none",      "unknown", "named",     2, 0, 1],
+    ["same_zero",  "named",  ["pass", "pass", "shared"],  "none",      "unknown", "named",     2, 0, 1],
+    ["wrong_use",  "named",  ["pass", "pass", "wrong"],   "none",      "unknown", "named",     2, 0, 1],
+    ["only_a",     "named",  ["pass"],                    "none",      "pass",    "named",     1, 0, 0],
+    ["blind_spot", "survey", ["pass"],                    "none",      "unknown", "unproved",  1, 0, 0],
+    ["all_seen",   "survey", ["pass"],                    "complete",  "pass",    "confirmed", 1, 0, 0],
+    ["wrong_set",  "survey", ["pass"],                    "different", "unknown", "unproved",  1, 0, 0],
+    ["old_survey", "survey", ["pass"],                    "expired",   "unknown", "unproved",  1, 0, 0],
+    ["shared_map", "survey", ["pass"],                    "shared",    "unknown", "unproved",  1, 0, 0],
+    ["not_all",    "survey", ["missing", "fail"],         "none",      "fail",    "unproved",  0, 1, 1],
+    ["empty_ok",   "allow_empty", [],                    "complete",  "pass",    "confirmed", 0, 0, 0],
+    ["empty_gap",  "allow_empty", [],                    "none",      "unknown", "unproved",  0, 0, 0],
+    ["need_one",   "survey", [],                          "complete",  "fail",    "confirmed", 0, 0, 0]
+  ]
+}

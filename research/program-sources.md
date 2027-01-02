@@ -8,6 +8,14 @@
 
 核阅于 2026-12-30。以作者原文、指定提交、论文、项目文档为主。下文对照**谁提出改动、什么被优化、在线依赖和验收缺口**。带年份的预印本按所示版本理解。文章或项目自报成绩只在各自条件下成立，本页不对不同任务的分数作横向排名。
 
+<a id="counts"></a>
+
+## 读懂两次零计数
+
+2027-01-02 核阅[LaViRA 项目页](https://hongyuding.site/awesome-lavira/)和作者官网录像。以下是剪辑的播放位置。约 [29.7 秒](https://hongyuding.site/awesome-lavira/media/d_piper_tubes.mp4#t=29.73)时视觉模块在分辨管口，界面显示 `other`、`0 objects`，上层决定重试。约 [72.2 秒](https://hongyuding.site/awesome-lavira/media/d_piper_tubes.mp4#t=72.2)时显示 `inventory`、`0 objects`，上层同时判断三支管均在架中并宣布完成。两次问题和画面不同。抽出相同数字不足以复现决策，也无法凭此认定系统误判。
+
+另读该团队的 **Franka 抓放**代码。程序会[记住反复失败的位置](https://github.com/Darkness-hy/ultra-lavira-code/blob/ebb6a6e76be060b5dbccfde507083554f8e8fa59/ultra_lavira/agent.py#L630-L635)，在[排序时跳过相邻对象](https://github.com/Darkness-hy/ultra-lavira-code/blob/ebb6a6e76be060b5dbccfde507083554f8e8fa59/ultra_lavira/grasp_geom.py#L597-L612)。候选为空时，[一种分支结束循环](https://github.com/Darkness-hy/ultra-lavira-code/blob/ebb6a6e76be060b5dbccfde507083554f8e8fa59/ultra_lavira/agent.py#L506-L520)，[连续观察分支可以等待](https://github.com/Darkness-hy/ultra-lavira-code/blob/ebb6a6e76be060b5dbccfde507083554f8e8fa59/ultra_lavira/agent.py#L443-L470)。不能推断 Piper 使用了同一程序。[Completion 1](../profiles/execution/completion-v1.md)把这个边界转成可移植的合成反例，保留原工单中的被跳过对象。
+
 ## 一　沿着 365 字节找到原始实验
 
 **先看三个文件。** [任务说明](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/prompts/unitree/TASK.md)给出搜索可见的接口和规则，[策略](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree/365b.py)决定每拍发什么，[评测器](https://github.com/Trinkle23897/beating-neural-nets/blob/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree/eval.py)计算是否过关。三者的职责完全不同。

@@ -8,6 +8,8 @@ Use [the implementation directory](README.md#选择实现) for language-specific
 
 ## Answer an integration question
 
+If the last candidate disappears, query `python3 -B reference.py --topic completion-v1`. Look for the original roster, item evidence and any required coverage witness. Only the verifier can use that grade in C4.
+
 For a first application, query `python3 -B reference.py --topic feedback`. The [feedback case](examples/decisions/feedback.md) covers stalled motion, help, stale candidates and shared measurement errors. Its application table adds no required wire fields.
 
 Find sources by stable ID with `python3 -B reference.py --topic use-v2`. Use `--topics` or [topics.json](reference/topics.json) for all subjects. Each entry identifies its document, local assets, checks and related reading. Follow the document for exact dependencies and supported versions. [Profiles](profiles/README.md) and [application examples](examples/README.md) have different scopes.

@@ -63,6 +63,43 @@ def update (ttl : Nat) (b : Book) : Fact → Book
     if b.result = .unknown ∧ Eligible b id now ttl
     then { b with result := assess x y z } else b
 
+/-- Optional Completion 1 projects one grade per required subject, including
+missing evidence as unknown. A named, nonempty roster counts as covered. -/
+def completion (covered allowEmpty : Bool) (items : List Grade) : Grade :=
+  if .fail ∈ items then .fail
+  else if covered = false then .unknown
+  else if items = [] ∧ allowEmpty = false then .fail
+  else if .unknown ∈ items then .unknown
+  else .pass
+
+theorem completion_pass (covered allowEmpty : Bool) (items : List Grade) :
+    completion covered allowEmpty items = .pass ↔
+      covered = true ∧ (items ≠ [] ∨ allowEmpty = true) ∧
+      ∀ g ∈ items, g = .pass := by
+  have grades : (∀ g ∈ items, g = .pass) ↔
+      Grade.fail ∉ items ∧ Grade.unknown ∉ items := by
+    constructor
+    · intro h
+      constructor
+      · intro hf
+        cases h .fail hf
+      · intro hu
+        cases h .unknown hu
+    · intro h g hg
+      cases g with
+      | pass => rfl
+      | fail => exact False.elim (h.1 hg)
+      | unknown => exact False.elim (h.2 hg)
+  rw [grades]
+  unfold completion
+  grind
+
+theorem completion_failure (covered allowEmpty : Bool) (items : List Grade) :
+    completion covered allowEmpty items = .fail ↔
+      Grade.fail ∈ items ∨ (covered = true ∧ items = [] ∧ allowEmpty = false) := by
+  unfold completion
+  grind
+
 private theorem preserve_failure {ttl b} (failed : b.result = .failure) (xs : List Fact) :
     (xs.foldl (update ttl) b).result = .failure := by
   induction xs generalizing b with
@@ -159,4 +196,6 @@ example : replay [.dispatch 4, .barrier 4 true, .effect 1 4 true, .exit,
 #print axioms failure_sticks
 #print axioms success_origin
 #print axioms need_new_effect
+#print axioms completion_pass
+#print axioms completion_failure
 end Weftlark.Evidence
