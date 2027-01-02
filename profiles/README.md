@@ -24,6 +24,8 @@
 
 ## 推演和决策 · planning
 
+[Sensor View 1](planning/sensor-view-v1.md) 限定同步仿真中每个接收者能得到的仪器读数，隐藏世界参数，分开推演、传感验收和事后评分。
+
 [Forecast 1](planning/forecast-v1.md) 记录推演起点、候选、有效期和后续实测。[Abstraction 1](planning/abstraction-v1.md) 检查简化表征能否支持这次选择。任务变化时，需要复核省略的信息是否会改变结论。参见[表征研究](../research/references.md#abstraction)。
 
 [Reconsideration 1](planning/reconsideration-v1.md) 限制一条经验能让接收者把可选方法推迟多少次、多久。转发无权延长。保护最后一种可行组合，单列付不起和不知道。

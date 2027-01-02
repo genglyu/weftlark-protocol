@@ -1,0 +1,72 @@
+{
+  "lines": {
+    "plan": {
+      "run":"r7","view":"push","epoch":"e.1","clock":"sim","period_ns":"10","ttl_ns":"20",
+      "channels":[
+        {"name":"x","min":-5,"max":5,"required":true},
+        {"name":"gauge","min":0,"max":8,"required":false}
+      ]
+    },
+    "first": {"now_ns":"19","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":1,"sampled_ns":"0","values":[{"name":"x","value":-5},{"name":"gauge","value":null}]}},
+    "second": {"now_ns":"19","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":2,"sampled_ns":"10","values":[{"name":"x","value":5},{"name":"gauge","value":8}]}},
+    "third": {"now_ns":"20","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":3,"sampled_ns":"20","values":[{"name":"x","value":0},{"name":"gauge","value":0}]}},
+    "expired": {"now_ns":"20","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":1,"sampled_ns":"0","values":[{"name":"x","value":-5},{"name":"gauge","value":null}]}},
+    "regression": {"now_ns":"18","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":2,"sampled_ns":"10","values":[{"name":"x","value":5},{"name":"gauge","value":8}]}},
+    "off_grid": {"now_ns":"19","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":2,"sampled_ns":"11","values":[{"name":"x","value":5},{"name":"gauge","value":8}]}},
+    "future": {"now_ns":"19","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":3,"sampled_ns":"20","values":[{"name":"x","value":0},{"name":"gauge","value":0}]}},
+    "missing": {"now_ns":"19","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":1,"sampled_ns":"0","values":[{"name":"x","value":null},{"name":"gauge","value":0}]}},
+    "short": {"now_ns":"19","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":1,"sampled_ns":"0","values":[{"name":"x","value":-5}]}},
+    "swapped": {"now_ns":"20","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":3,"sampled_ns":"20","values":[{"name":"gauge","value":0},{"name":"x","value":0}]}},
+    "out_of_range": {"now_ns":"19","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":2,"sampled_ns":"10","values":[{"name":"x","value":5},{"name":"gauge","value":9}]}},
+    "truth": {"now_ns":"19","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"truth","seq":1,"sampled_ns":"0","values":[{"name":"x","value":-5},{"name":"gauge","value":null}]}},
+    "private": {"now_ns":"19","frame":{"run":"r7","view":"push","epoch":"e.1","clock":"sim","source":"measurement","seq":1,"sampled_ns":"0","values":[{"name":"x","value":-5},{"name":"gauge","value":null}],"mass":1}},
+    "duplicate_key": "{\"now_ns\":\"19\",\"frame\":{\"run\":\"r7\",\"view\":\"push\",\"epoch\":\"e.1\",\"clock\":\"sim\",\"source\":\"truth\",\"\\u0073ource\":\"measurement\",\"seq\":1,\"sampled_ns\":\"0\",\"values\":[{\"name\":\"x\",\"value\":-5},{\"name\":\"gauge\",\"value\":null}]}}",
+    "empty": {"run":"r7","view":"push","epoch":"e.1","clock":"sim","period_ns":"10","ttl_ns":"20","channels":[]},
+    "repeated_name": {"run":"r7","view":"push","epoch":"e.1","clock":"sim","period_ns":"10","ttl_ns":"20","channels":[{"name":"x","min":-5,"max":5,"required":true},{"name":"x","min":0,"max":8,"required":false}]},
+    "wide_names": {
+      "run":"R","view":"bench-v1","epoch":"a","clock":"t","period_ns":"9223372036854775807","ttl_ns":"1",
+      "channels":[
+        {"name":"fixture.left.independent.position_0","min":-2147483648,"max":2147483647,"required":true},
+        {"name":"fixture.left.independent.position_1","min":-2147483648,"max":2147483647,"required":true}
+      ]
+    },
+    "low_high": {"now_ns":"0","frame":{"run":"R","view":"bench-v1","epoch":"a","clock":"t","source":"measurement","seq":1,"sampled_ns":"0","values":[{"name":"fixture.left.independent.position_0","value":-2147483648},{"name":"fixture.left.independent.position_1","value":2147483647}]}},
+    "last_tick": {"now_ns":"9223372036854775807","frame":{"run":"R","view":"bench-v1","epoch":"a","clock":"t","source":"measurement","seq":2,"sampled_ns":"9223372036854775807","values":[{"name":"fixture.left.independent.position_0","value":1},{"name":"fixture.left.independent.position_1","value":-1}]}},
+    "no_wrap": {"now_ns":"9223372036854775807","frame":{"run":"R","view":"bench-v1","epoch":"a","clock":"t","source":"measurement","seq":3,"sampled_ns":"9223372036854775806","values":[{"name":"fixture.left.independent.position_0","value":1},{"name":"fixture.left.independent.position_1","value":-1}]}},
+    "malformed": "{"
+  },
+  "replies": {
+    "ready": {"error":null,"sample":null},
+    "first": {"error":null,"sample":{"seq":1,"sampled_ns":"0","values":[-5,null]}},
+    "second": {"error":null,"sample":{"seq":2,"sampled_ns":"10","values":[5,8]}},
+    "third": {"error":null,"sample":{"seq":3,"sampled_ns":"20","values":[0,0]}},
+    "low_high": {"error":null,"sample":{"seq":1,"sampled_ns":"0","values":[-2147483648,2147483647]}},
+    "last_tick": {"error":null,"sample":{"seq":2,"sampled_ns":"9223372036854775807","values":[1,-1]}},
+    "invalid_view": {"error":"invalid_view","sample":null},
+    "invalid_frame": {"error":"invalid_frame","sample":null},
+    "closed": {"error":"closed","sample":null}
+  },
+  "cases": [
+    ["boundary_and_missing_optional", ["plan","first","second","third"], ["ready","first","second","third"]],
+    ["distinct_long_names", ["wide_names","low_high","last_tick"], ["ready","low_high","last_tick"]],
+    ["time_product_too_large", ["wide_names","low_high","last_tick","no_wrap"], ["ready","low_high","last_tick","invalid_frame"]],
+    ["empty_view", ["empty","plan","first"], ["invalid_view","closed","closed"]],
+    ["duplicate_channel", ["repeated_name","first"], ["invalid_view","closed"]],
+    ["malformed_view", ["malformed","malformed","plan"], ["invalid_view","closed","closed"]],
+    ["no_reconfiguration", ["plan","plan","first"], ["ready","invalid_frame","closed"]],
+    ["malformed_frame", ["plan","malformed","plan","first"], ["ready","invalid_frame","closed","closed"]],
+    ["no_replay", ["plan","first","first","second","malformed"], ["ready","first","invalid_frame","closed","closed"]],
+    ["no_gap", ["plan","first","third","second"], ["ready","first","invalid_frame","closed"]],
+    ["clock_regression", ["plan","first","regression"], ["ready","first","invalid_frame"]],
+    ["wrong_sample_time", ["plan","first","off_grid"], ["ready","first","invalid_frame"]],
+    ["future_sample", ["plan","first","second","future"], ["ready","first","second","invalid_frame"]],
+    ["exclusive_expiry", ["plan","expired","first"], ["ready","invalid_frame","closed"]],
+    ["required_is_null", ["plan","missing"], ["ready","invalid_frame"]],
+    ["optional_slot_absent", ["plan","short"], ["ready","invalid_frame"]],
+    ["equal_values_wrong_order", ["plan","first","second","swapped"], ["ready","first","second","invalid_frame"]],
+    ["optional_outside_range", ["plan","first","out_of_range"], ["ready","first","invalid_frame"]],
+    ["truth_source", ["plan","truth","first"], ["ready","invalid_frame","closed"]],
+    ["extra_parameter", ["plan","private","first"], ["ready","invalid_frame","closed"]],
+    ["duplicate_source", ["plan","duplicate_key","first"], ["ready","invalid_frame","closed"]]
+  ]
+}

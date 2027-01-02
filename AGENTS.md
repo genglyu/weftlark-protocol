@@ -8,6 +8,8 @@ Use [the implementation directory](README.md#选择实现) for language-specific
 
 ## Answer an integration question
 
+For a simulated outside world, query `python3 -B reference.py --topic sensor-view-v1`. Bind each audience before the trial. Compare decisions on identical prefixes and score hidden truth only after closing the run.
+
 For shared advice to skip work, query `python3 -B reference.py --topic reconsideration-v1`. Preserve the receiver's local evidence, last available plan and review deadline. Count avoidable exits and displaced successes alongside cost.
 
 For active observation, query `python3 -B reference.py --topic active-observation`. Keep both off-diagonal decisions for each start. Account for additional observations and late answers separately.

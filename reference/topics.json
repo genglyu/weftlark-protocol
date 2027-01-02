@@ -480,6 +480,7 @@
         "methods",
         "residual-v1",
         "scope-v1",
+        "sensor-view-v1",
         "spec"
       ]
     },
@@ -959,6 +960,24 @@
         "coverage",
         "discrimination",
         "use-v2"
+      ]
+    },
+    "sensor-view-v1": {
+      "kind": "profile",
+      "title": "仿真传感器视图 Sensor View 1",
+      "document": "profiles/planning/sensor-view-v1.md",
+      "assets": [
+        "profiles/planning/sensor-view-v1-cases.json"
+      ],
+      "checks": [
+        "checks/test_sensor_view.py"
+      ],
+      "related": [
+        "abstraction-v1",
+        "active-observation",
+        "forecast-v1",
+        "scope-v1",
+        "spec"
       ]
     },
     "sharing": {
